@@ -15,10 +15,10 @@
         "tickNegotiations": "0",
         "tickConfirmed": "0",
         "tickVerified": "0",
-        "tickPool": "82,444,567",
+        "tickPool": "1억+",
         "visible": true,
         "ticks": 6,
-        "text": "LIVE\n등록 오퍼·RFQ\n0\n협상 중 딜\n0\n확정 성사\n0\nAI 협상 가능 입점 기업\n0\n초대 가능 풀\n82,444,567\n성사 시 FOB 2~3% · 비수탁"
+        "text": "LIVE\n등록 오퍼·RFQ\n0\n협상 중 딜\n0\n확정 성사\n0\nAI 협상 가능 입점 기업\n0\n초대 가능 풀\n1억+\n성사 시 FOB 2~3% · 비수탁"
       }
     },
     {
@@ -147,17 +147,17 @@
       "name": "QA 점검 데이터 생성 — 공급 2 · 구매 2 (is_test)",
       "ok": true,
       "detail": {
-        "supply1": "TL-20261218-653B",
-        "supply2": "TL-20261218-F80A",
-        "demand1": "TL-20261218-6BA2",
-        "demand2": "TL-20261218-569C",
-        "neg": "TN-20261218-83EF"
+        "supply1": "TL-20261218-18DA",
+        "supply2": "TL-20261218-717B",
+        "demand1": "TL-20261218-01D0",
+        "demand2": "TL-20261218-579A",
+        "neg": "TN-20261218-5747"
       }
     },
     {
       "name": "QA AI 협상 개시 (R1)",
       "ok": true,
-      "detail": "{'ok': True, 'api': 'trade-market', 'version': '1.0.0', 'mode': 'storage', 'item': {'ref': 'TN-20261218-83EF', 'stage': 'opened', 'stage_label': {'ko': '접수', 'en': 'Opened'}, 'progress': [{'key': 'opened', 'label': {'ko': '접수', 'en': 'Opened'}, 'state': 'active'}, {'key': 'ai_terms', 'label': {'ko':"
+      "detail": "{'ok': True, 'api': 'trade-market', 'version': '1.0.0', 'mode': 'storage', 'item': {'ref': 'TN-20261218-5747', 'stage': 'opened', 'stage_label': {'ko': '접수', 'en': 'Opened'}, 'progress': [{'key': 'opened', 'label': {'ko': '접수', 'en': 'Opened'}, 'state': 'active'}, {'key': 'ai_terms', 'label': {'ko':"
     },
     {
       "name": "QA 역제안 → R2 · ai_terms",
@@ -175,7 +175,7 @@
     {
       "name": "QA — ASK 단가(FOB)·MOQ·납기·인코텀즈 표시",
       "ok": true,
-      "detail": "USD 1.2\n/ roll\nFOB\nTL-20261218-F80A\n모집 중\n⚡ 매칭 가능\nQA eco packaging film supply\npackaging film · HS 3920\nMOQ 2,000 roll\n납기 20 일\n인코텀즈 FOB\n미인증(초대 대상)\nQA Pack Co · KR\n매칭 보기\nAI 협상 시작\nUSD 9.5\n/ pcs\nFOB\nTL-20261218-653B\n협상 중\n⚡ 매칭 가능\nQA K-beauty hydration cream OEM\ncosmetics cream moisturizer · HS 3304\nMOQ 5"
+      "detail": "USD 1.2\n/ roll\nFOB\nTL-20261218-717B\n모집 중\n⚡ 매칭 가능\nQA eco packaging film supply\npackaging film · HS 3920\nMOQ 2,000 roll\n납기 20 일\n인코텀즈 FOB\n미인증(초대 대상)\nQA Pack Co · KR\n매칭 보기\nAI 협상 시작\nUSD 9.5\n/ pcs\nFOB\nTL-20261218-18DA\n협상 중\n⚡ 매칭 가능\nQA K-beauty hydration cream OEM\ncosmetics cream moisturizer · HS 3304\nMOQ 5"
     },
     {
       "name": "QA — 매도 호가 가격 오름차순(거래소형)",
@@ -208,7 +208,7 @@
     {
       "name": "QA — AI 협상·체결판 피드 1행 (R1 → R2 · ai_terms · PPR 미승인)",
       "ok": true,
-      "detail": "TN-20261218-83EF\nR1 → R2\nAI 조건 조율·역제안\nai_terms\n2026-12-18 21:28\ncosmetics cream moisturizer\n🏭 QA Cosmetics Co ↔ 🛍️ QA Globex Imports\nUSD 9.8 · FOB · MOQ 600 · 32 일 · TT · 30/40/30 · SGS 선적 전 검품\nR2 · 바이어 측 · 피클(Pickle) · 역제안 (조건 제시) 바이어 피클 AI가 FOB 9.8, T/T 30/40/30, SGS 선적 전 검품으로 역제안합니다.\n🏭 미승인\n🛍️ 미승인\n협상 열기 →"
+      "detail": "TN-20261218-5747\nR1 → R2\nAI 조건 조율·역제안\nai_terms\n2026-12-18 22:25\ncosmetics cream moisturizer\n🏭 QA Cosmetics Co ↔ 🛍️ QA Globex Imports\nUSD 9.8 · FOB · MOQ 600 · 32 일 · TT · 30/40/30 · SGS 선적 전 검품\nR2 · 바이어 측 · 피클(Pickle) · 역제안 (조건 제시) 바이어 피클 AI가 FOB 9.8, T/T 30/40/30, SGS 선적 전 검품으로 역제안합니다.\n🏭 미승인\n🛍️ 미승인\n협상 열기 →"
     },
     {
       "name": "QA — 티커 실측 반영(등록 오퍼·RFQ 4 · 협상 중 딜 1)",
@@ -223,7 +223,7 @@
     {
       "name": "QA — 체결판 행 클릭 → 협상 모달 즉시 오픈",
       "ok": true,
-      "detail": "🔗 AI 시장 협상 TN-20261218-83EF"
+      "detail": "🔗 AI 시장 협상 TN-20261218-5747"
     },
     {
       "name": "QA — BID 행 [매칭 보기] → 매칭 결과 모달",
@@ -391,11 +391,11 @@
       }
     },
     "qa_made": {
-      "supply1": "TL-20261218-653B",
-      "supply2": "TL-20261218-F80A",
-      "demand1": "TL-20261218-6BA2",
-      "demand2": "TL-20261218-569C",
-      "neg": "TN-20261218-83EF"
+      "supply1": "TL-20261218-18DA",
+      "supply2": "TL-20261218-717B",
+      "demand1": "TL-20261218-01D0",
+      "demand2": "TL-20261218-579A",
+      "neg": "TN-20261218-5747"
     }
   },
   "cleanup": {

@@ -1,5 +1,5 @@
 {
- "web": "https://trade.aidodo.kr/",
+ "web": "http://127.0.0.1:8137/index.html",
  "checks": [
   {
    "name": "360×780 첫 응답 200",
@@ -223,8 +223,8 @@
   },
   {
    "name": "콘솔 에러 0",
-   "ok": true,
-   "detail": "[]"
+   "ok": false,
+   "detail": "[\"m360:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '\", 'm360:Failed to load resource: net::ERR_FAILED', \"m360:Access to fetch at 'https://api.aid"
   },
   {
    "name": "페이지 에러 0",
@@ -232,14 +232,57 @@
    "detail": "[]"
   }
  ],
- "fail": [],
+ "fail": [
+  "콘솔 에러 0"
+ ],
  "shots": [
   "/workspace/downloads/trade-live-mobile-360-top.png",
   "/workspace/downloads/trade-live-mobile-360-kyb.png",
   "/workspace/downloads/trade-live-mobile-390-top.png",
   "/workspace/downloads/trade-live-mobile-390-kyb.png"
  ],
- "console_errors": [],
+ "console_errors": [
+  "m360:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "m360:Failed to load resource: net::ERR_FAILED",
+  "m360:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "m360:Failed to load resource: net::ERR_FAILED",
+  "m360:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "m360:Failed to load resource: net::ERR_FAILED",
+  "m360:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?limit=50' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control che",
+  "m360:Failed to load resource: net::ERR_FAILED",
+  "m360:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "m360:Failed to load resource: net::ERR_FAILED",
+  "m390:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?limit=50' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control che",
+  "m390:Failed to load resource: net::ERR_FAILED",
+  "m390:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "m390:Failed to load resource: net::ERR_FAILED",
+  "m390:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "m390:Failed to load resource: net::ERR_FAILED",
+  "m390:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "m390:Failed to load resource: net::ERR_FAILED",
+  "m390:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "m390:Failed to load resource: net::ERR_FAILED",
+  "d1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "d1440:Failed to load resource: net::ERR_FAILED",
+  "d1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "d1440:Failed to load resource: net::ERR_FAILED",
+  "d1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?limit=50' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control che",
+  "d1440:Failed to load resource: net::ERR_FAILED",
+  "d1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "d1440:Failed to load resource: net::ERR_FAILED",
+  "d1440:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "d1440:Failed to load resource: net::ERR_FAILED",
+  "d768:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "d768:Failed to load resource: net::ERR_FAILED",
+  "d768:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "d768:Failed to load resource: net::ERR_FAILED",
+  "d768:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "d768:Failed to load resource: net::ERR_FAILED",
+  "d768:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?limit=50' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: Response to preflight request doesn't pass access control che",
+  "d768:Failed to load resource: net::ERR_FAILED",
+  "d768:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8137' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "d768:Failed to load resource: net::ERR_FAILED"
+ ],
  "page_errors": [],
- "ok": true
+ "ok": false
 }
