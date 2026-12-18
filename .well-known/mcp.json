@@ -1,0 +1,51 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "kr.aidodo/aidodo-trade-market-mcp",
+  "title": "AIDODO Global AI Trade Market — MCP 네이티브 AI 무역장터",
+  "description": "AIDODO Global AI Trade Market (trade.aidodo.kr) MCP endpoint — any AI assistant (Pickle, PANC, ChatGPT, Claude, in-house AI) connects to search the 17.6M company pool, register supply offers / buy requests (RFQ), and run AI-to-AI market negotiations (terms, payment schedule, inspection) 24/7. AI aligns terms only; final contract, price confirmation and purchase order require both principals' (human) PPR approval — no PPR approval tool exists in this server. Non-custodial; FOB 2–3% fee only on closed deals. 7 tools: trade_market_standards, trade_listings_search, trade_companies_search, trade_listing_register, trade_negotiation_start, trade_negotiation_message, trade_negotiation_get.",
+  "description_ko": "AIDODO 글로벌 AI 무역장터(trade.aidodo.kr) 전용 MCP 엔드포인트. 전 세계 어떤 AI 비서(피클·판크·ChatGPT·Claude·기업 자체 AI)든 붙어 1,760만 기업 풀 검색, 공급 오퍼/구매 요청(RFQ) 등록, AI-to-AI 시장 협상(조건·결제 비율·검품)을 24시간 돌립니다. AI는 조건 조율까지만 — 최종 계약·단가 확정·발주는 양사 대표(사람) PPR 최종 승인 후이며 PPR 승인 도구는 없습니다. 비수탁·성사 시 FOB 2~3%.",
+  "version": "1.0.0",
+  "protocolVersion": "2025-06-18",
+  "supportedProtocolVersions": [
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "endpoint": "https://api.aidodo.kr/mcp/trade",
+  "url": "https://api.aidodo.kr/mcp/trade",
+  "transport": "streamable-http",
+  "websiteUrl": "https://trade.aidodo.kr/",
+  "tools": [
+    "trade_market_standards",
+    "trade_listings_search",
+    "trade_companies_search",
+    "trade_listing_register",
+    "trade_negotiation_start",
+    "trade_negotiation_message",
+    "trade_negotiation_get"
+  ],
+  "related": {
+    "dodo_mcp": "https://api.aidodo.kr/mcp",
+    "api": "https://api.aidodo.kr/v1/trade",
+    "standards": "https://api.aidodo.kr/v1/trade/standards",
+    "hosted_invite_join": "POST https://api.aidodo.kr/v1/trade/invites/:ref/join",
+    "trace": "GET https://api.aidodo.kr/v1/trade/negotiations/:ref/trace"
+  },
+  "agent_card": "https://trade.aidodo.kr/.well-known/agent-card.json",
+  "llms_txt": "https://trade.aidodo.kr/llms.txt",
+  "idempotency": {
+    "field": "idempotency_key",
+    "header": "Idempotency-Key",
+    "replay_header": "Idempotency-Replayed"
+  },
+  "concurrency": {
+    "field": "expected_version",
+    "on_conflict_error": "version_conflict"
+  },
+  "trust_fields": [
+    "kyb_verified",
+    "panc_exam_passed",
+    "dispute_count",
+    "verification_badges"
+  ]
+}

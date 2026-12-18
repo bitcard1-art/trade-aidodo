@@ -1,0 +1,481 @@
+{
+  "checks": [
+    {
+      "name": "API /v1/trade/standards 5대 기준",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API 풀 카운트 ≈ 8,244만 (소상공인 포함)",
+      "ok": true,
+      "detail": {
+        "ko": "약 8,244만 기업 (Overture 소상공인 6,480만 + 글로벌 기업 1,638만 + 국내 126만)",
+        "en": "~82.44M businesses (Overture small business 64.80M + global B2B 16.38M + Korea 1.26M)"
+      }
+    },
+    {
+      "name": "첫 응답 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "히어로 철학 문구",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "진입 온보딩 — 판크(AI 명함)·피클(실행 비서)·대표(결정권자) 3카드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "법적 기준 링크·약관 페이지 존재",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "agent-card.json 기계 가독 진입점",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "llms.txt 에 agent-card·멱등·신뢰 필드 안내",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "히어로 검색창",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "5대 기준 카드 5개",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "스폰서 슬롯 4개(빈 슬롯 안내)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "빈 슬롯에 가짜 광고주 없음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MCP 안내 /mcp/trade",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "판크 검증 안내",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "BPO 위탁 CTA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "법적 기준 6 카드 + 이용약관 링크",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "데스크톱 가로 넘침 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "언어 전환 ko — h1·html lang",
+      "ok": true,
+      "detail": "AIDODO 글로벌 AI 무역장터 / ko"
+    },
+    {
+      "name": "언어 전환 en — h1·html lang",
+      "ok": true,
+      "detail": "AIDODO Global AI Trade Market / en"
+    },
+    {
+      "name": "언어 전환 ja — h1·html lang",
+      "ok": true,
+      "detail": "AIDODO グローバルAI貿易マーケット / ja"
+    },
+    {
+      "name": "언어 전환 vi — h1·html lang",
+      "ok": true,
+      "detail": "AIDODO Chợ thương mại AI toàn cầu / vi"
+    },
+    {
+      "name": "언어 전환 zh — h1·html lang",
+      "ok": true,
+      "detail": "AIDODO 全球AI贸易市场 / zh"
+    },
+    {
+      "name": "공급 오퍼 등록 → 카드 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "등록 직후 미인증(초대 대상) 배지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "연락처 원문 비노출(마스킹)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "구매 요청 등록 → 카드 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "매칭 결과 — 일치도·사유·검증 안내",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "AI 시장 협상 개시 — 접수·라운드1",
+      "ok": true,
+      "detail": "🔗 AI 시장 협상 TN-20261218-017F"
+    },
+    {
+      "name": "양쪽 AI 조합 라벨(제조사/바이어 판크×피클)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "비수탁·pay.aidodo.kr 안내",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "역제안 후 라운드2 · AI 조건 조율",
+      "ok": true,
+      "detail": "✕\n🔗 AI 시장 협상 TN-20261218-017F\n\n제조사 판크×피클 ↔ 바이어 판크×피클 시장 협상 — AI가 거래 조건(FOB/CIF 단가·MOQ·납기)과 결제 조건(선금/중도금/잔금·T/T·L/C·선적 전 검품)을 조율하고, 최종 승인은 양사 대표(사람)가 합니다.\n\n접수\nAI 조건 조율·역제안\n조건 합의\n양사 대표 PPR 최종 승인 대기\n확정\n🏭 제조사 (판크×피클)\nQA Cosmetics Co · cosmetics cream moisturizer TL-20261218-E288 미인증(초대 대상)\n↔\n🛍️ 바이어 (판크×피클)\nQA Globex Imports · cosmetics cream moisturizer TL-20261218-5331 미인증(초대 대상)\nAI 조건 조율·역제안\n라운드 2\n제"
+    },
+    {
+      "name": "조건 합의 단계 도달",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "PPR 승인 대기 전환",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "양사 대표 승인 → 확정",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "확정 카드 — 성사 시 FOB 2~3% 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "협상 보드에 확정 카드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "기업 풀 검색 결과 + 미인증 배지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "미가입 기업 초대 대기열 등록(근거 거래 요청 필수)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "스폰서 문의 접수(SP-…)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "문의만으로 광고 노출되지 않음",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "KYB 신청 → TP-… · KYB 확인 대기",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "영어 전환 — 동적 배지 번역",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "깨진 이미지 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "깨진 내부 앵커 0 · 빈 href 0",
+      "ok": true,
+      "detail": {
+        "imgs": [],
+        "anchors": [
+          "https://aidodo.kr/",
+          "https://b2b.aidodo.kr/",
+          "https://cloud.aidodo.kr/",
+          "https://bpo.aidodo.kr/",
+          "https://pro.aidodo.kr/",
+          "https://pay.aidodo.kr/",
+          "https://kamf.aidodo.kr/",
+          "https://geo.aidodo.kr/",
+          "https://showcase.aidodo.kr/",
+          "https://axc.aidodo.kr/",
+          "https://cs.aidodo.kr/",
+          "https://cloud.aidodo.kr/account/?site=trade",
+          "https://cs.aidodo.kr/",
+          "https://pro.aidodo.kr/",
+          "https://cloud.aidodo.kr/account/?site=trade",
+          "https://pay.aidodo.kr/",
+          "https://api.aidodo.kr/v1/edu/status",
+          "https://pro.aidodo.kr/",
+          "https://trade.aidodo.kr/",
+          "https://cloud.aidodo.kr/account/?site=trade",
+          "https://b2b.aidodo.kr/",
+          "https://pro.aidodo.kr/",
+          "https://bpo.aidodo.kr/",
+          "/terms.html",
+          "https://aidodo.kr/",
+          "https://trade.aidodo.kr/",
+          "https://b2b.aidodo.kr/",
+          "https://cloud.aidodo.kr/",
+          "https://bpo.aidodo.kr/",
+          "https://pro.aidodo.kr/",
+          "https://pay.aidodo.kr/",
+          "https://kamf.aidodo.kr/",
+          "https://geo.aidodo.kr/",
+          "https://showcase.aidodo.kr/",
+          "https://axc.aidodo.kr/",
+          "https://cs.aidodo.kr/",
+          "/terms.html",
+          "/privacy.html",
+          "https://cs.aidodo.kr/"
+        ],
+        "emptyHref": 0
+      }
+    },
+    {
+      "name": "외부 링크 응답 정상(4xx/5xx/무응답 0)",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "모바일 390 — 1줄 헤더(≤58px) + ☰ 노출",
+      "ok": true,
+      "detail": {
+        "h": 54,
+        "toggle": "flex",
+        "brand": "AIDODO Trade"
+      }
+    },
+    {
+      "name": "모바일 390 — 가로 넘침 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "모바일 390 — ☰ 사이드 드로어 열림",
+      "ok": true,
+      "detail": {
+        "open": true,
+        "w": 300,
+        "left": 0,
+        "links": 10
+      }
+    },
+    {
+      "name": "모바일 390 — 드로어 닫기",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "모바일 390 — 등록 모달 가로 넘침 없음",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "API 원장 — 협상 confirmed·양사 PPR 있음",
+      "ok": true,
+      "detail": "confirmed"
+    },
+    {
+      "name": "공개 목록에는 점검(is_test) 행 미노출",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "공개 협상 목록에도 점검 행 미노출",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "점검 행 삭제 완료",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "api": "trade-market",
+        "version": "1.0.0",
+        "removed": {
+          "listings": 3,
+          "negotiations": 1,
+          "partners": 1,
+          "invites": 1,
+          "sponsors": 1,
+          "policies": 0
+        },
+        "note": "is_test 점검 행만 삭제했습니다. 운영 데이터는 그대로입니다."
+      }
+    },
+    {
+      "name": "정리 후 운영/점검 카운트 0",
+      "ok": true,
+      "detail": {
+        "listings": 0,
+        "supply": 0,
+        "demand": 0,
+        "negotiations": 0,
+        "confirmed": 0,
+        "verified_partners": 0,
+        "pending_partners": 0,
+        "invites_queued": 0,
+        "sponsors_active": 0,
+        "sponsors_inquired": 0,
+        "suppressed": 0,
+        "test_rows": {
+          "listings": 0,
+          "negotiations": 0,
+          "partners": 0,
+          "invites": 0,
+          "sponsors": 0
+        }
+      }
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "broken_links": [],
+  "screens": [
+    "ko-1440-top.png",
+    "ko-1440-full.png",
+    "hero-1440-en.png",
+    "hero-1440-ja.png",
+    "hero-1440-vi.png",
+    "hero-1440-zh.png",
+    "ko-1440-match-modal.png",
+    "ko-1440-negotiation-modal.png",
+    "ko-1440-negotiation-confirmed.png",
+    "ko-1440-invite-done.png",
+    "ko-390-top.png",
+    "ko-390-full.png",
+    "ko-390-drawer.png",
+    "ko-390-listing-form.png"
+  ],
+  "e2e": {
+    "langs": {
+      "ko": {
+        "h1": "AIDODO 글로벌 AI 무역장터",
+        "html_lang": "ko"
+      },
+      "en": {
+        "h1": "AIDODO Global AI Trade Market",
+        "html_lang": "en"
+      },
+      "ja": {
+        "h1": "AIDODO グローバルAI貿易マーケット",
+        "html_lang": "ja"
+      },
+      "vi": {
+        "h1": "AIDODO Chợ thương mại AI toàn cầu",
+        "html_lang": "vi"
+      },
+      "zh": {
+        "h1": "AIDODO 全球AI贸易市场",
+        "html_lang": "zh"
+      }
+    },
+    "neg_ref": "TN-20261218-017F",
+    "invite_source_listing": "TL-20261218-0B42",
+    "external_links_checked": 13,
+    "test_listings_before_cleanup": 3,
+    "test_rows_before_cleanup": {
+      "listings": 3,
+      "negotiations": 1,
+      "partners": 1,
+      "invites": 1,
+      "sponsors": 1
+    }
+  },
+  "cleanup": {
+    "status": 200,
+    "removed": {
+      "listings": 3,
+      "negotiations": 1,
+      "partners": 1,
+      "invites": 1,
+      "sponsors": 1,
+      "policies": 0
+    },
+    "after": {
+      "listings": 0,
+      "supply": 0,
+      "demand": 0,
+      "negotiations": 0,
+      "confirmed": 0,
+      "verified_partners": 0,
+      "pending_partners": 0,
+      "invites_queued": 0,
+      "sponsors_active": 0,
+      "sponsors_inquired": 0,
+      "suppressed": 0,
+      "test_rows": {
+        "listings": 0,
+        "negotiations": 0,
+        "partners": 0,
+        "invites": 0,
+        "sponsors": 0
+      }
+    },
+    "api_reachable": true
+  },
+  "servers": {
+    "api": true,
+    "web": true
+  },
+  "baseline": {
+    "store": "storage",
+    "counts": {
+      "listings": 0,
+      "supply": 0,
+      "demand": 0,
+      "negotiations": 0,
+      "confirmed": 0,
+      "verified_partners": 0,
+      "pending_partners": 0,
+      "invites_queued": 0,
+      "sponsors_active": 0,
+      "sponsors_inquired": 0,
+      "suppressed": 0,
+      "test_rows": {
+        "listings": 0,
+        "negotiations": 0,
+        "partners": 0,
+        "invites": 0,
+        "sponsors": 0
+      }
+    }
+  }
+}
