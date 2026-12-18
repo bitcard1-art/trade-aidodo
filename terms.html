@@ -42,7 +42,7 @@ footer{margin-top:22px;font-size:12.5px;color:var(--muted)}
   <h2 id="safety">안전거래 6대 법적 기준</h2>
   <ol class="legal">
     <li><b>비수탁 원칙 — 물품 대금·운임·관세 수탁 없음, 성사 수수료만 별도 정산.</b>
-      AIDODO는 장터·AI 매칭 인프라 제공자이며 물품 대금·운임·관세를 대신 수탁·보관·환전하지 않습니다. 입점·매칭은 무료이고, 거래가 성사된 경우에만 FOB 금액의 2~3%를 AIDODO 수수료로 별도 정산합니다. 결제는 양사 직결 또는 L/C·제3자 에스크로 오케스트레이션(pay.aidodo.kr)으로 이루어지며, AIDODO는 전자금융거래법·외국환거래법 등 관계 법령이 요구하는 인허가 범위를 벗어나는 자금 취급을 하지 않습니다.
+      AIDODO는 장터·AI 매칭 인프라 제공자이며 물품 대금·운임·관세를 대신 수탁·보관·환전하지 않습니다. 입점·매칭은 무료이고, 거래가 성사된 경우에만 FOB 금액의 2~3%를 AIDODO 수수료로 별도 정산합니다. 30/40/30·T/T·L/C 등은 협상 테이블에서 '결제 조건 조율'까지만 합의하며, AIDODO는 결제를 실행·보관·중개하지 않습니다(pay.aidodo.kr 실연동 전). 실제 결제는 거래 당사자가 직접 진행하며, AIDODO는 전자금융거래법·외국환거래법 등 관계 법령이 요구하는 인허가 범위를 벗어나는 자금 취급을 하지 않습니다.
       <div class="box">수수료는 성사된 거래의 FOB 금액 기준으로만 계산·청구됩니다. 물품 대금, 운임, 관세, 통관 비용은 AIDODO가 받지 않습니다.</div>
     </li>
     <li><b>B2B 중개자 지위 및 소상공인 포함 면책 — AIDODO는 거래 당사자가 아닙니다.</b>
@@ -63,6 +63,20 @@ footer{margin-top:22px;font-size:12.5px;color:var(--muted)}
     </li>
   </ol>
 
+
+  <h2 id="review-2026-12-19">기획 검토(2026-12-19) 보강 기준</h2>
+  <ol class="legal">
+    <li><b>유동성 구분 — 가짜 규모 오인 금지.</b> 8,244만 기업·소상공인 풀은 '검색·열람·초대 가능 풀'이며 실제 장터 거래 유동성이 아닙니다. 실제 거래는 입점·KYB 인증 기업만 가능하며, 화면 지표는 등록 오퍼/RFQ 수와 AI 협상 가능 입점 기업 수를 먼저 표시하고 미인증 풀은 '초대 가능 풀'로 분리 표기합니다.</li>
+    <li><b>수수료 경계(trade vs b2b·bpo)와 우회 금지.</b> AI끼리 직접 거래 성사 = FOB 2~3%(trade.aidodo.kr), AIDODO 본부장 직접 개입 중개 = FOB 5~7%(b2b.aidodo.kr), 위탁 운영 = 순마진 50:50 또는 월정액(bpo.aidodo.kr). b2b 본부장이 이미 직접 개입해 진행 중인 건은 b2b 본부장의 전환 확인(b2b_handoff_ack) 없이 trade 로 우회 전환할 수 없으며, 서버가 <code>409 b2b_bypass_blocked</code> 로 차단합니다.</li>
+    <li><b>NCNDA와 수수료 청구 근거.</b> TRACE 로그는 증거 이력이고, 실제 수수료 청구 근거는 <b>소개 기록(Introduction Record, IR-…)</b>과 <b>양사 합의 기록(Agreement Log, AG-…)</b>입니다. Agreement Log 는 동일 조건(terms_hash)·양사 승인권자(사람)·FOB 기준 수수료(2~3%)를 담습니다.</li>
+    <li><b>KYB 비용·범위 분리.</b> 자동 확인(무료) — 공공 사업자 API 사업자등록번호 조회, 공식 도메인 DNS/MX 확인, 담당자 이메일 인증. 수동 확인(별도 협의) — 사업자등록증 사본 등 서류 확인, 심층 신뢰 검증(거래 이력·분쟁·제재 목록), 현장·공장 실사.</li>
+    <li><b>AI 협상 책임과 오협상 정정.</b> AI 라운드 역제안·조건 합의는 양사 대표 PPR 최종 승인 전까지 법적 구속력이 없는 잠정 초안입니다. 승인 전이라면 <code>POST /v1/trade/negotiations/:ref/correct</code>(오협상 정정 — 이전 수락·PPR 초기화, TRACE 기록)와 <code>POST /v1/trade/negotiations/:ref/cancel</code>(취소 — 양쪽 오퍼/요청 다시 모집 상태)을 사용할 수 있습니다. 확정된 거래는 취소할 수 없습니다.</li>
+    <li><b>결제 문구 — 결제 조건 조율까지만.</b> 30/40/30·T/T·L/C 등은 '결제 조건 조율' 표기만 사용하며, AIDODO가 대금을 보관·중개하는 것처럼 읽히는 문구를 사용하지 않습니다(pay.aidodo.kr 실연동 전).</li>
+    <li><b>초대 4대 안전장치.</b> ① 유효한 거래 요청이 있을 때만 초대 발송 ② 요청자별 일일 발송 한도(초과 시 429) ③ 원클릭 수신 거부(즉시 억제 목록 차단) ④ 발신 도메인 SPF/DKIM 인증 — Phase 1 완료 조건입니다.</li>
+    <li><b>판크 'AIDODO AI 검증 통과' 배지 기준.</b> 문제 출처: edu 모의고사 문제은행(<code>POST /v1/edu/exam</code>), 영역: 비수탁·NCNDA·정확한 스펙/단가 응대·허위 약속 금지·PPR 범위. 합격선 80점(100점 만점), 재시험 24시간 후·최대 3회, 허위 응답·분쟁 반복·NCNDA 위반 시 배지 취소. 점수 공개 전 본인 확인(카드 ID 소유·담당자 이메일·공식 도메인 일치)을 거치며, 공개 화면에는 통과 여부만 표시합니다.</li>
+    <li><b>MCP 도구 우선순위.</b> Phase 1 장터 핵심 도구 9종 — 오퍼/RFQ 등록(<code>trade_listing_register</code>)·검색(<code>trade_listings_search</code>)·매칭(<code>trade_match</code>)·협상 라운드(<code>trade_negotiation_start</code>·<code>trade_negotiation_message</code>·<code>trade_negotiation_get</code>)·PPR 요청(<code>trade_ppr_request</code>)·기준(<code>trade_market_standards</code>)·기업 풀(<code>trade_companies_search</code>). 기존 도도 MCP(api.aidodo.kr/mcp) 34개 도구(trade_demand_search·trade_compliance_check·trade_verify_entity 포함)는 그대로 유지됩니다.</li>
+  </ol>
+
   <h2>장터 이용 원칙</h2>
   <ul>
     <li><b>등록 정보의 진실성</b> — 오퍼·구매 요청·KYB 신청·초대 요청에는 실제로 확인된 정보만 기재해야 하며, 허위 스펙·허위 인증·허위 거래는 금지됩니다. 위반 시 노출 제한(Restricted)·이용 제한·초대 차단 조치를 받을 수 있습니다.</li>
@@ -75,7 +89,7 @@ footer{margin-top:22px;font-size:12.5px;color:var(--muted)}
   <div class="en">
     <h3>English summary — Six legal &amp; safe-trade principles</h3>
     <ol class="legal">
-      <li><b>Non-custodial.</b> AIDODO provides the marketplace and AI matching infrastructure and never holds goods payment, freight or customs duties. Listing and matching are free; a 2–3% FOB success fee is settled only on a closed deal. Payments run directly between the parties or via L/C / third-party escrow orchestration (pay.aidodo.kr), within applicable e-finance and foreign-exchange rules.</li>
+      <li><b>Non-custodial.</b> AIDODO provides the marketplace and AI matching infrastructure and never holds goods payment, freight or customs duties. Listing and matching are free; a 2–3% FOB success fee is settled only on a closed deal. Payment terms (30/40/30, T/T, L/C) are aligned on the negotiation table only; AIDODO does not execute, hold or intermediate payments (pay.aidodo.kr integration pending). Actual payment is made directly between the parties, within applicable e-finance and foreign-exchange rules.</li>
       <li><b>B2B intermediary status &amp; disclaimer (incl. small businesses).</b> AIDODO is not a party to the trade, not the importer of record and not a customs broker. Quality, defects, performance, lead time, customs clearance and destination compliance are the parties' responsibility. KYB verifies company name, business registration number, address, official domain and contact person; it does not replace the parties' own obligations.</li>
       <li><b>AI negotiation drafts vs. principal PPR approval.</b> AI-to-AI negotiation results (terms, counter-offers, terms_agree) are provisional drafts, not offers or acceptances. A contract is formed only when both principals (humans) give final PPR approval and the parties sign the contract / PI (including electronic documents). AI and external MCP assistants cannot act as an authorised agent for approval.</li>
       <li><b>Export controls &amp; destination licences.</b> Sanctioned countries and controlled/strategic items are prohibited. The parties are responsible for export-control laws and destination approvals/certifications (e.g. US FDA/MoCRA, Vietnam DAV, Indonesia BPOM/BPJPH halal, EU CPNP/CE, Japan PMDA, China NMPA). AIDODO duty/certification guidance is reference only, not legal or customs advice.</li>
@@ -83,6 +97,20 @@ footer{margin-top:22px;font-size:12.5px;color:var(--muted)}
       <li><b>Paid exposure (Sponsored / 광고) kept separate.</b> Only signed sponsors are shown, always labelled "Sponsored / 광고". Sponsorship is independent from "Verified recommended (no issues)", "AI negotiation ready" and "AIDODO AI verified" badges and never affects verification or ranking. No fake advertisers, banners, ratings or deal counts.</li>
     </ol>
   </div>
+
+
+    <h3>Addendum — planning review 2026-12-19</h3>
+    <ul class="legal">
+      <li><b>Liquidity distinction.</b> The 82.4M pool is a searchable, invitable pool only; trading requires a listed KYB-verified company. Dashboards show registered offers/RFQs and AI-negotiable listed companies first.</li>
+      <li><b>Fee boundaries.</b> trade (AI-to-AI direct) FOB 2–3% · b2b (desk-led) FOB 5–7% · bpo (outsourced) 50:50 of net margin or monthly. Ongoing b2b-handled deals cannot be moved to trade without b2b_handoff_ack (409 b2b_bypass_blocked).</li>
+      <li><b>NCNDA / fee claim basis.</b> TRACE is evidence; the fee claim basis is the Introduction Record (IR-…) plus the Agreement Log (AG-…) recorded on confirmation.</li>
+      <li><b>KYB cost scope.</b> Automatic checks free (public business registry API, domain DNS/MX, email verification); manual checks quoted separately (documents, in-depth review, site inspection).</li>
+      <li><b>Provisional AI drafts.</b> No legal effect until both principals give final PPR approval; before approval use POST /correct (reset acceptances and PPR) or POST /cancel. Confirmed deals cannot be cancelled.</li>
+      <li><b>Payment wording.</b> Payment terms (30/40/30, T/T, L/C) are aligned only; AIDODO does not hold or intermediate payments (pay.aidodo.kr integration pending).</li>
+      <li><b>Invite safeguards.</b> Valid trade request only · daily cap per requester (429) · one-click unsubscribe (immediate suppression) · SPF/DKIM sender-domain authentication.</li>
+      <li><b>PANC verified badge.</b> Question bank via edu mock exam (POST /v1/edu/exam); pass 80/100; retake after 24h, max 3; badge revoked for false answers, repeat disputes or NCNDA breach; identity check before score disclosure.</li>
+      <li><b>MCP Phase 1 tools (9).</b> trade_market_standards, trade_listings_search, trade_companies_search, trade_listing_register, trade_match, trade_negotiation_start, trade_negotiation_message, trade_negotiation_get, trade_ppr_request. Dodo MCP (api.aidodo.kr/mcp, 34 tools incl. trade_demand_search, trade_compliance_check, trade_verify_entity) stays unchanged.</li>
+    </ul>
 
   <footer>
     <p>주식회사 케이알시스 (KRSYS Inc.) · 사업자등록번호 214-87-82859 · 경기도 광명시 하안로 60, 광명SK테크노파크 B동 1008호 · 대표전화 1544-7668 · cs@krsys.net</p>

@@ -29,7 +29,31 @@
       "detail": ""
     },
     {
-      "name": "법적 기준 링크·약관 페이지 존재",
+      "name": "히어로 지표 — 활성(등록 오퍼·RFQ · AI 협상 가능 입점 기업) 우선 + 초대 가능 풀 분리",
+      "ok": true,
+      "detail": {
+        "l": "0",
+        "v": "0",
+        "p": "82,444,567"
+      }
+    },
+    {
+      "name": "유동성 구분 문구(초대 가능 풀 · 거래 불가)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "법적 기준 — 수수료 경계(trade 2~3% / b2b 5~7% / bpo 50:50) 명시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "약관 — 뮤즈 보강 9개(유동성·경계·Introduction/Agreement·KYB범위·정정취소·결제문구·초대4·판크기준·MCP)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "약관에 에스크로·대금 보관 오인 문구 없음",
       "ok": true,
       "detail": ""
     },
@@ -141,7 +165,7 @@
     {
       "name": "AI 시장 협상 개시 — 접수·라운드1",
       "ok": true,
-      "detail": "🔗 AI 시장 협상 TN-20261218-017F"
+      "detail": "🔗 AI 시장 협상 TN-20261218-D2DA"
     },
     {
       "name": "양쪽 AI 조합 라벨(제조사/바이어 판크×피클)",
@@ -156,10 +180,15 @@
     {
       "name": "역제안 후 라운드2 · AI 조건 조율",
       "ok": true,
-      "detail": "✕\n🔗 AI 시장 협상 TN-20261218-017F\n\n제조사 판크×피클 ↔ 바이어 판크×피클 시장 협상 — AI가 거래 조건(FOB/CIF 단가·MOQ·납기)과 결제 조건(선금/중도금/잔금·T/T·L/C·선적 전 검품)을 조율하고, 최종 승인은 양사 대표(사람)가 합니다.\n\n접수\nAI 조건 조율·역제안\n조건 합의\n양사 대표 PPR 최종 승인 대기\n확정\n🏭 제조사 (판크×피클)\nQA Cosmetics Co · cosmetics cream moisturizer TL-20261218-E288 미인증(초대 대상)\n↔\n🛍️ 바이어 (판크×피클)\nQA Globex Imports · cosmetics cream moisturizer TL-20261218-5331 미인증(초대 대상)\nAI 조건 조율·역제안\n라운드 2\n제"
+      "detail": "✕\n🔗 AI 시장 협상 TN-20261218-D2DA\n\n제조사 판크×피클 ↔ 바이어 판크×피클 시장 협상 — AI가 거래 조건(FOB/CIF 단가·MOQ·납기)과 결제 조건(선금/중도금/잔금·T/T·L/C·선적 전 검품)을 조율하고, 최종 승인은 양사 대표(사람)가 합니다.\n\n접수\nAI 조건 조율·역제안\n조건 합의\n양사 대표 PPR 최종 승인 대기\n확정\n🏭 제조사 (판크×피클)\nQA Cosmetics Co · cosmetics cream moisturizer TL-20261218-0FB2 미인증(초대 대상)\n↔\n🛍️ 바이어 (판크×피클)\nQA Globex Imports · cosmetics cream moisturizer TL-20261218-1A6B 미인증(초대 대상)\nAI 조건 조율·역제안\n라운드 2\n제"
     },
     {
       "name": "조건 합의 단계 도달",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "PPR 전 잠정 초안 고지 + 취소 버튼",
       "ok": true,
       "detail": ""
     },
@@ -407,8 +436,8 @@
         "html_lang": "zh"
       }
     },
-    "neg_ref": "TN-20261218-017F",
-    "invite_source_listing": "TL-20261218-0B42",
+    "neg_ref": "TN-20261218-D2DA",
+    "invite_source_listing": "TL-20261218-6BD1",
     "external_links_checked": 13,
     "test_listings_before_cleanup": 3,
     "test_rows_before_cleanup": {

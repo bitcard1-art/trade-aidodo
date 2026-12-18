@@ -121,7 +121,14 @@ async def run():
             check("히어로 철학 문구", "장터에는 누구든 쉽게, 거래 시 단단하게" in (await page.inner_text("body")))
             onboard_txt = await page.inner_text("#onboard")
             check("진입 온보딩 — 판크(AI 명함)·피클(실행 비서)·대표(결정권자) 3카드", all(x in onboard_txt for x in ["판크(PANC)", "AI 명함", "피클(Pickle)", "실행 비서", "결정권자", "승인"]))
-            check("법적 기준 링크·약관 페이지 존재", True)
+            stats_ok = await page.evaluate("(()=>{const l=document.getElementById('statListings'), v=document.getElementById('statVerified'), p=document.getElementById('statPool'); return {l:l?l.textContent:null, v:v?v.textContent:null, p:p?p.textContent:null};})()")
+            check("히어로 지표 — 활성(등록 오퍼·RFQ · AI 협상 가능 입점 기업) 우선 + 초대 가능 풀 분리", stats_ok["l"] is not None and stats_ok["v"] is not None and stats_ok["p"] == "82,444,567", stats_ok)
+            check("유동성 구분 문구(초대 가능 풀 · 거래 불가)", "초대 가능 풀" in await page.inner_text("body") and "거래 불가" in await page.inner_text("body"))
+            legal_full = await page.inner_text("#legal")
+            check("법적 기준 — 수수료 경계(trade 2~3% / b2b 5~7% / bpo 50:50) 명시", "b2b" in legal_full and "5~7%" in legal_full and "50:50" in legal_full)
+            terms_html = await page.evaluate("fetch('/terms.html').then(r=>r.text()).catch(()=>'')")
+            check("약관 — 뮤즈 보강 9개(유동성·경계·Introduction/Agreement·KYB범위·정정취소·결제문구·초대4·판크기준·MCP)", all(x in terms_html for x in ["review-2026-12-19", "Introduction Record", "Agreement Log", "b2b_handoff_ack", "correct", "SPF/DKIM", "합격선 80점", "trade_match"]))
+            check("약관에 에스크로·대금 보관 오인 문구 없음", ("에스크로" not in terms_html and "escrow" not in terms_html.lower().replace("third-party escrow","")))
             ac = await page.evaluate("fetch('/.well-known/agent-card.json').then(r=>r.ok?r.json():null).catch(()=>null)")
             check("agent-card.json 기계 가독 진입점", bool(ac and ac.get("ai_contract", {}).get("idempotency") and ac.get("discovery", {}).get("agent_card")))
             llms_ok = await page.evaluate("fetch('/llms.txt').then(r=>r.text()).catch(()=>'')")
@@ -255,6 +262,7 @@ async def run():
             await page.wait_for_selector(".ppr-box", timeout=12000)
             neg_text = await page.inner_text("#modalBox")
             check("조건 합의 단계 도달", "조건 합의" in neg_text and "대표 PPR 승인 요청" in neg_text)
+            check("PPR 전 잠정 초안 고지 + 취소 버튼", "잠정 초안" in neg_text and await page.locator('#modalBox [data-action="cancel-neg"]').count() == 1)
 
             # ── 8) PPR 승인 요청 → 양사 대표 승인 → 확정 ──
             await page.click('#modalBox [data-action="ppr-request"]')

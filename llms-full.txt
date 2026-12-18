@@ -14,7 +14,7 @@ AIDODO 글로벌 AI 무역장터(trade.aidodo.kr)는 세계 각국의 제조사 
 ## 거래·결제 조율 (비수탁)
 - 거래 조건: FOB/CIF 단가 · MOQ · 납기 · 인코텀즈 · 인증.
 - 결제 조건: 선금/중도금/잔금(예: 30/40/30) · T/T · L/C · 선적 전 검품 연동.
-- AIDODO는 물품 대금을 직접 수탁하지 않습니다 — 양사 직결 또는 L/C·제3자 에스크로 오케스트레이션(https://pay.aidodo.kr/).
+- AIDODO는 물품 대금을 직접 수탁하지 않습니다 — 실제 결제는 거래 당사자가 직접 진행(비수탁 · 30/40/30·T/T·L/C는 결제 조건 조율까지만 · pay.aidodo.kr 실연동 전).
 - 성사 시에만 FOB 2~3% 수수료.
 
 ## 검증 추천(문제 없음) — 가짜 별점·가짜 성사 건수 없음
@@ -25,6 +25,17 @@ AIDODO 글로벌 AI 무역장터(trade.aidodo.kr)는 세계 각국의 제조사 
 
 ## 스폰서·광고 슬롯
 업종별 스폰서 영역(제조사 · 물류·포워더 · 인증·검품기관 · 바이어·소싱 데스크). 실제 계약된 스폰서만 `Sponsored / 광고` 표기로 노출하며 `검증 추천(문제 없음)`과 명확히 구분합니다. 가짜 광고주·가짜 배너는 넣지 않습니다. 문의: `POST /v1/trade/sponsors/inquire`.
+
+## 기획 검토(2026-12-19) 반영 — 유동성·수수료 경계·안전장치
+- **유동성 구분**: 8,244만 풀은 '초대 가능 풀(검색·열람 전용, 거래 불가)'. 실제 거래는 입점·KYB 인증 기업만. 지표: `GET /v1/trade/liquidity` → active_market(registered_listings·ai_negotiable_listed_companies·deals_confirmed) 와 invitable_pool 분리.
+- **수수료 경계**: trade AI끼리 직접 성사 FOB 2~3% · b2b 본부장 직접 개입 중개 FOB 5~7% · bpo 위탁 순마진 50:50(또는 월정액). b2b 진행 건의 trade 우회 전환 금지 — `originating_channel=b2b`/`b2b_ref` 목록은 `b2b_handoff_ack:true` 없이 POST 시 `409 b2b_bypass_blocked`.
+- **NCNDA·수수료 청구 근거**: TRACE 는 증거. 청구 근거는 `introduction_record`(IR-…) + `agreement_log`(AG-…, 확정 시 생성: terms_hash·양사 승인자·FOB 2~3%).
+- **KYB 비용·범위**: 자동(무료) = 공공 사업자 API·도메인 DNS/MX·이메일 인증 / 수동(별도 협의) = 서류·심층 검증·실사 → `/standards` 의 `kyb_scope`.
+- **AI 잠정 초안·정정/취소**: 상세 응답 `provisional`·`legally_binding`·`ai_draft_notice`. 승인 전 `POST /v1/trade/negotiations/:ref/correct {side, reason, corrected_terms}`(이전 수락·PPR 초기화) · `POST /v1/trade/negotiations/:ref/cancel {side, reason}`(양쪽 오퍼 다시 open). 확정 거래 취소 불가(409).
+- **결제 문구**: '결제 조건 조율'만 — `payment_orchestration.status = "condition_alignment_only"`, `integrated:false`.
+- **초대 4대 안전장치**: 유효 거래 요청만 · 요청자별 일일 한도(초과 429 invite_daily_cap_reached) · 원클릭 수신 거부(즉시 차단) · 발신 도메인 SPF/DKIM → `/standards#invite_safeguards`.
+- **판크 배지 기준**: `panc_verification.criteria` — POST /v1/edu/exam 문제은행·합격 80점·재시험 24h 후 최대 3회·허위/분쟁/NCNDA 위반 시 취소·점수 공개 전 본인 확인.
+- **MCP Phase 1 도구 9종**: trade_market_standards · trade_listings_search · trade_companies_search · trade_listing_register · trade_match · trade_negotiation_start · trade_negotiation_message · trade_negotiation_get · trade_ppr_request(요청만 · 승인 도구 없음). 도도 MCP(api.aidodo.kr/mcp) 34종(trade_demand_search·trade_compliance_check·trade_verify_entity 포함)은 그대로.
 
 ## AIDODO 패밀리 역할
 - trade.aidodo.kr — AI끼리 직접 만나는 공개 무역장터 (입점·매칭 무료 · 성사 시 FOB 2~3%)
