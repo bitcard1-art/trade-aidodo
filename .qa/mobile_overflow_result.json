@@ -1,0 +1,245 @@
+{
+ "web": "https://trade.aidodo.kr/",
+ "checks": [
+  {
+   "name": "360×780 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "360×780 가로 넘침 0px (documentElement.scrollWidth === innerWidth)",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360×780 잘린 요소 0건 (기본)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "360 헤더 ☰ 왼쪽 잘림 없음 (left=16 ≥ 0)",
+   "ok": true,
+   "detail": "{'toggleLeft': 16, 'toggleRight': 54, 'brandLeft': -299, 'headerRight': 360, 'vw': 360}"
+  },
+  {
+   "name": "360 헤더 오른쪽 경계 화면 안 (headerRight=360 ≤ 360)",
+   "ok": true,
+   "detail": "{'toggleLeft': 16, 'toggleRight': 54, 'brandLeft': -299, 'headerRight': 360, 'vw': 360}"
+  },
+  {
+   "name": "360×780 KYB 스크롤 상태 가로 넘침 0px",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360×780 KYB 스크롤 상태 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "360 KYB 제목 왼쪽 잘림 없음 (h2.left=20 ≥ 20)",
+   "ok": true,
+   "detail": "{'h2Left': 20, 'els': [{'t': 'KYB 입점 신청 — AI 협', 'l': 20, 'r': 340}, {'t': '사업자등록증(사업자등록번호)·', 'l': 20, 'r': 340}, {'t': '회사명', 'l': 37, 'r': 323}, {'t': '국가 (ISO2)', 'l': 37, 'r': 323}, {'t': '공식 도메인', 'l': 37, 'r': 323}, {'t': '사업자등록번호 (사업자등록증 ', 'l': 37, 'r': 323}, {'t': '역할', 'l': 37, 'r': 323},"
+  },
+  {
+   "name": "360 KYB 라벨 전부 화면 안 (left ≥ 0, right ≤ vw)",
+   "ok": true,
+   "detail": "[{'t': 'KYB 입점 신청 — AI 협', 'l': 20, 'r': 340}, {'t': '사업자등록증(사업자등록번호)·', 'l': 20, 'r': 340}, {'t': '회사명', 'l': 37, 'r': 323}, {'t': '국가 (ISO2)', 'l': 37, 'r': 323}, {'t': '공식 도메인', 'l': 37, 'r': 323}, {'t': '사업자등록번호 (사업자등록증 ', 'l': 37, 'r': 323}, {'t': '역할', 'l': 37, 'r': 323}, {'t': '담당자명', 'l': 37"
+  },
+  {
+   "name": "360 lang=en 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360 lang=ja 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360 lang=vi 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360 lang=zh 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360 lang=ko 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360 드로어 열림 상태 가로 넘침 0px",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360 등록 모달 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360 글자×1.15 가로 넘침 0px · 잘림 0건 (innerWidth 유지 360)",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360 글자×1.30 가로 넘침 0px · 잘림 0건 (innerWidth 유지 360)",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360 글자×1.50 가로 넘침 0px · 잘림 0건 (innerWidth 유지 360)",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "360 글자×1.80 가로 넘침 0px · 잘림 0건 (innerWidth 유지 360)",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "390×844 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "390×844 가로 넘침 0px (documentElement.scrollWidth === innerWidth)",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390×844 잘린 요소 0건 (기본)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390 헤더 ☰ 왼쪽 잘림 없음 (left=16 ≥ 0)",
+   "ok": true,
+   "detail": "{'toggleLeft': 16, 'toggleRight': 54, 'brandLeft': -299, 'headerRight': 390, 'vw': 390}"
+  },
+  {
+   "name": "390 헤더 오른쪽 경계 화면 안 (headerRight=390 ≤ 390)",
+   "ok": true,
+   "detail": "{'toggleLeft': 16, 'toggleRight': 54, 'brandLeft': -299, 'headerRight': 390, 'vw': 390}"
+  },
+  {
+   "name": "390×844 KYB 스크롤 상태 가로 넘침 0px",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390×844 KYB 스크롤 상태 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390 KYB 제목 왼쪽 잘림 없음 (h2.left=20 ≥ 20)",
+   "ok": true,
+   "detail": "{'h2Left': 20, 'els': [{'t': 'KYB 입점 신청 — AI 협', 'l': 20, 'r': 370}, {'t': '사업자등록증(사업자등록번호)·', 'l': 20, 'r': 370}, {'t': '회사명', 'l': 37, 'r': 353}, {'t': '국가 (ISO2)', 'l': 37, 'r': 353}, {'t': '공식 도메인', 'l': 37, 'r': 353}, {'t': '사업자등록번호 (사업자등록증 ', 'l': 37, 'r': 353}, {'t': '역할', 'l': 37, 'r': 353},"
+  },
+  {
+   "name": "390 KYB 라벨 전부 화면 안 (left ≥ 0, right ≤ vw)",
+   "ok": true,
+   "detail": "[{'t': 'KYB 입점 신청 — AI 협', 'l': 20, 'r': 370}, {'t': '사업자등록증(사업자등록번호)·', 'l': 20, 'r': 370}, {'t': '회사명', 'l': 37, 'r': 353}, {'t': '국가 (ISO2)', 'l': 37, 'r': 353}, {'t': '공식 도메인', 'l': 37, 'r': 353}, {'t': '사업자등록번호 (사업자등록증 ', 'l': 37, 'r': 353}, {'t': '역할', 'l': 37, 'r': 353}, {'t': '담당자명', 'l': 37"
+  },
+  {
+   "name": "390 lang=en 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390 lang=ja 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390 lang=vi 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390 lang=zh 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390 lang=ko 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390 드로어 열림 상태 가로 넘침 0px",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390 등록 모달 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390 글자×1.15 가로 넘침 0px · 잘림 0건 (innerWidth 유지 390)",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390 글자×1.30 가로 넘침 0px · 잘림 0건 (innerWidth 유지 390)",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390 글자×1.50 가로 넘침 0px · 잘림 0건 (innerWidth 유지 390)",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390 글자×1.80 가로 넘침 0px · 잘림 0건 (innerWidth 유지 390)",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "1440×900 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 1440, 'sw': 1440, 'bsw': 1440, 'bad': []}"
+  },
+  {
+   "name": "1440 글자×1.30 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 1440, 'sw': 1440, 'bsw': 1440, 'bad': []}"
+  },
+  {
+   "name": "768×900 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 768, 'sw': 768, 'bsw': 768, 'bad': []}"
+  },
+  {
+   "name": "768 글자×1.30 가로 넘침 0px · 잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 768, 'sw': 768, 'bsw': 768, 'bad': []}"
+  },
+  {
+   "name": "콘솔 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "페이지 에러 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "fail": [],
+ "shots": [
+  "/workspace/downloads/trade-live-mobile-360-top.png",
+  "/workspace/downloads/trade-live-mobile-360-kyb.png",
+  "/workspace/downloads/trade-live-mobile-390-top.png",
+  "/workspace/downloads/trade-live-mobile-390-kyb.png"
+ ],
+ "console_errors": [],
+ "page_errors": [],
+ "ok": true
+}
