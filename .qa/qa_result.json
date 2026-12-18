@@ -73,6 +73,44 @@
       "detail": ""
     },
     {
+      "name": "상단 마켓 티커 스트립 — 실측 6항목",
+      "ok": true,
+      "detail": {
+        "tickListings": "0",
+        "tickNegotiations": "0",
+        "tickConfirmed": "0",
+        "tickVerified": "0",
+        "tickPool": "82,444,567",
+        "visible": true,
+        "ticks": 6
+      }
+    },
+    {
+      "name": "히어로 KPI 5열 균일 그리드(1440)",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "name": "초기 0건 — 가짜 호가 없이 빈 상태(ASK)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "초기 0건 — 가짜 호가 없이 빈 상태(BID)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "협상·체결판 빈 상태",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "호가창 컬럼 헤더 ASK·BID",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "5대 기준 카드 5개",
       "ok": true,
       "detail": ""
@@ -165,7 +203,7 @@
     {
       "name": "AI 시장 협상 개시 — 접수·라운드1",
       "ok": true,
-      "detail": "🔗 AI 시장 협상 TN-20261218-D2DA"
+      "detail": "🔗 AI 시장 협상 TN-20261218-C700"
     },
     {
       "name": "양쪽 AI 조합 라벨(제조사/바이어 판크×피클)",
@@ -180,7 +218,7 @@
     {
       "name": "역제안 후 라운드2 · AI 조건 조율",
       "ok": true,
-      "detail": "✕\n🔗 AI 시장 협상 TN-20261218-D2DA\n\n제조사 판크×피클 ↔ 바이어 판크×피클 시장 협상 — AI가 거래 조건(FOB/CIF 단가·MOQ·납기)과 결제 조건(선금/중도금/잔금·T/T·L/C·선적 전 검품)을 조율하고, 최종 승인은 양사 대표(사람)가 합니다.\n\n접수\nAI 조건 조율·역제안\n조건 합의\n양사 대표 PPR 최종 승인 대기\n확정\n🏭 제조사 (판크×피클)\nQA Cosmetics Co · cosmetics cream moisturizer TL-20261218-0FB2 미인증(초대 대상)\n↔\n🛍️ 바이어 (판크×피클)\nQA Globex Imports · cosmetics cream moisturizer TL-20261218-1A6B 미인증(초대 대상)\nAI 조건 조율·역제안\n라운드 2\n제"
+      "detail": "✕\n🔗 AI 시장 협상 TN-20261218-C700\n\n제조사 판크×피클 ↔ 바이어 판크×피클 시장 협상 — AI가 거래 조건(FOB/CIF 단가·MOQ·납기)과 결제 조건(선금/중도금/잔금·T/T·L/C·선적 전 검품)을 조율하고, 최종 승인은 양사 대표(사람)가 합니다.\n\n접수\nAI 조건 조율·역제안\n조건 합의\n양사 대표 PPR 최종 승인 대기\n확정\n🏭 제조사 (판크×피클)\nQA Cosmetics Co · cosmetics cream moisturizer TL-20261218-6D90 미인증(초대 대상)\n↔\n🛍️ 바이어 (판크×피클)\nQA Globex Imports · cosmetics cream moisturizer TL-20261218-F457 미인증(초대 대상)\nAI 조건 조율·역제안\n라운드 2\n제"
     },
     {
       "name": "조건 합의 단계 도달",
@@ -209,6 +247,16 @@
     },
     {
       "name": "협상 보드에 확정 카드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "실시간 협상·체결판 행 — 라운드·단계·PPR 칩",
+      "ok": true,
+      "detail": "TN-20261218-C700\nR1 → R6\n확정\nconfirmed\n2026-12-18 21:26\ncosmetics cream moisturizer\n🏭 QA Cosmetics Co ↔ 🛍️ QA Globex Imports\nUSD 9.2 · FOB · MOQ 600 · 32 일 · TT · 30/40/30 · SGS 선적 전 검품\nR6 · 바이어 측 · 사람 담당자 · 메모 바이어 대표(Ana Ruiz) 최종 승인 완료\n🏭 ✅ 승인됨 (Youngdo Lee)\n🛍️ ✅ 승인됨 (Ana Ruiz)\n협상 열기 →"
+    },
+    {
+      "name": "호가창 행 — 가격 하이라이트·깊이 바",
       "ok": true,
       "detail": ""
     },
@@ -316,6 +364,30 @@
       "detail": ""
     },
     {
+      "name": "모바일 390 — 호가창/협상판 탭 노출",
+      "ok": true,
+      "detail": {
+        "vis": true,
+        "bookTxt": "매도·매수 호가창",
+        "feedTxt": "AI 협상·체결판"
+      }
+    },
+    {
+      "name": "모바일 390 — 탭 전환(협상·체결판)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "모바일 390 — 협상·체결판 탭 가로 넘침 0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "모바일 390 — 탭 전환(호가창)",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "모바일 390 — ☰ 사이드 드로어 열림",
       "ok": true,
       "detail": {
@@ -408,6 +480,7 @@
     "ko-1440-negotiation-modal.png",
     "ko-1440-negotiation-confirmed.png",
     "ko-1440-invite-done.png",
+    "ko-390-feed-tab.png",
     "ko-390-top.png",
     "ko-390-full.png",
     "ko-390-drawer.png",
@@ -436,8 +509,8 @@
         "html_lang": "zh"
       }
     },
-    "neg_ref": "TN-20261218-D2DA",
-    "invite_source_listing": "TL-20261218-6BD1",
+    "neg_ref": "TN-20261218-C700",
+    "invite_source_listing": "TL-20261218-EDB0",
     "external_links_checked": 13,
     "test_listings_before_cleanup": 3,
     "test_rows_before_cleanup": {
