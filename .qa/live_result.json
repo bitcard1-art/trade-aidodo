@@ -1,0 +1,486 @@
+{
+  "web": "https://trade.aidodo.kr",
+  "api": "https://api.aidodo.kr",
+  "checks": [
+    {
+      "name": "라이브 첫 응답 200",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "상단 마켓 티커 스트립 — 실측 6항목",
+      "ok": true,
+      "detail": {
+        "tickListings": "0",
+        "tickNegotiations": "0",
+        "tickConfirmed": "0",
+        "tickVerified": "0",
+        "tickPool": "82,444,567",
+        "visible": true,
+        "ticks": 6,
+        "text": "LIVE\n등록 오퍼·RFQ\n0\n협상 중 딜\n0\n확정 성사\n0\nAI 협상 가능 입점 기업\n0\n초대 가능 풀\n82,444,567\n성사 시 FOB 2~3% · 비수탁"
+      }
+    },
+    {
+      "name": "히어로 KPI 5열 균일 그리드 (1440)",
+      "ok": true,
+      "detail": 5
+    },
+    {
+      "name": "라이브 0건 — 가짜 호가 0행",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브 0건 — ASK 빈 상태 + [공급 오퍼(ASK) 등록] CTA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "라이브 0건 — BID 빈 상태 + [구매 요청(BID) 등록] CTA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "협상·체결판 빈 상태(가짜 체결 0건)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "호가창 ASK·BID 대칭 컬럼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "데스크톱 1440 가로 넘침 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "5개국어 전환 ko — h1·html lang·티커 라벨·넘침 0",
+      "ok": true,
+      "detail": {
+        "h1": "AIDODO 글로벌 AI 무역장터",
+        "html_lang": "ko",
+        "tickConfirmed": "확정 성사",
+        "overflow": 0
+      }
+    },
+    {
+      "name": "5개국어 전환 en — h1·html lang·티커 라벨·넘침 0",
+      "ok": true,
+      "detail": {
+        "h1": "AIDODO Global AI Trade Market",
+        "html_lang": "en",
+        "tickConfirmed": "Deals confirmed",
+        "overflow": 0
+      }
+    },
+    {
+      "name": "5개국어 전환 ja — h1·html lang·티커 라벨·넘침 0",
+      "ok": true,
+      "detail": {
+        "h1": "AIDODO グローバルAI貿易マーケット",
+        "html_lang": "ja",
+        "tickConfirmed": "成約確定",
+        "overflow": 0
+      }
+    },
+    {
+      "name": "5개국어 전환 vi — h1·html lang·티커 라벨·넘침 0",
+      "ok": true,
+      "detail": {
+        "h1": "AIDODO Chợ thương mại AI toàn cầu",
+        "html_lang": "vi",
+        "tickConfirmed": "Đã chốt thành công",
+        "overflow": 0
+      }
+    },
+    {
+      "name": "5개국어 전환 zh — h1·html lang·티커 라벨·넘침 0",
+      "ok": true,
+      "detail": {
+        "h1": "AIDODO 全球AI贸易市场",
+        "html_lang": "zh",
+        "tickConfirmed": "确认成交",
+        "overflow": 0
+      }
+    },
+    {
+      "name": "모바일 390 — 1줄 헤더(≤58px) + ☰",
+      "ok": true,
+      "detail": {
+        "h": 54,
+        "toggle": "flex"
+      }
+    },
+    {
+      "name": "모바일 390 — 가로 넘침 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "모바일 390 — 탭 '매도·매수 호가창 | AI 협상·체결판' + 기본 호가창 탭",
+      "ok": true,
+      "detail": {
+        "vis": true,
+        "bookTxt": "매도·매수 호가창",
+        "feedTxt": "AI 협상·체결판",
+        "bookVis": true,
+        "feedVis": false
+      }
+    },
+    {
+      "name": "모바일 390 — 탭 전환(협상·체결판) · 넘침 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "모바일 390 — 영어 전환·넘침 0",
+      "ok": true,
+      "detail": {
+        "h1": "AIDODO Global AI Trade Market",
+        "overflow": 0
+      }
+    },
+    {
+      "name": "QA 점검 데이터 생성 — 공급 2 · 구매 2 (is_test)",
+      "ok": true,
+      "detail": {
+        "supply1": "TL-20261218-653B",
+        "supply2": "TL-20261218-F80A",
+        "demand1": "TL-20261218-6BA2",
+        "demand2": "TL-20261218-569C",
+        "neg": "TN-20261218-83EF"
+      }
+    },
+    {
+      "name": "QA AI 협상 개시 (R1)",
+      "ok": true,
+      "detail": "{'ok': True, 'api': 'trade-market', 'version': '1.0.0', 'mode': 'storage', 'item': {'ref': 'TN-20261218-83EF', 'stage': 'opened', 'stage_label': {'ko': '접수', 'en': 'Opened'}, 'progress': [{'key': 'opened', 'label': {'ko': '접수', 'en': 'Opened'}, 'state': 'active'}, {'key': 'ai_terms', 'label': {'ko':"
+    },
+    {
+      "name": "QA 역제안 → R2 · ai_terms",
+      "ok": true,
+      "detail": {
+        "stage": "ai_terms",
+        "round": 2
+      }
+    },
+    {
+      "name": "QA — 호가창 ASK 2행 · BID 2행",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QA — ASK 단가(FOB)·MOQ·납기·인코텀즈 표시",
+      "ok": true,
+      "detail": "USD 1.2\n/ roll\nFOB\nTL-20261218-F80A\n모집 중\n⚡ 매칭 가능\nQA eco packaging film supply\npackaging film · HS 3920\nMOQ 2,000 roll\n납기 20 일\n인코텀즈 FOB\n미인증(초대 대상)\nQA Pack Co · KR\n매칭 보기\nAI 협상 시작\nUSD 9.5\n/ pcs\nFOB\nTL-20261218-653B\n협상 중\n⚡ 매칭 가능\nQA K-beauty hydration cream OEM\ncosmetics cream moisturizer · HS 3304\nMOQ 5"
+    },
+    {
+      "name": "QA — 매도 호가 가격 오름차순(거래소형)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QA — 미인증(초대 대상) 신뢰 배지",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QA — BID 희망 단가·수량 + 매칭 보기·AI 협상 시작 버튼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QA — 호가창 깊이 바(실수량 기반)",
+      "ok": true,
+      "detail": [
+        "100%",
+        "25%"
+      ]
+    },
+    {
+      "name": "QA — 매칭 가능 조건 하이라이트(is-match)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QA — AI 협상·체결판 피드 1행 (R1 → R2 · ai_terms · PPR 미승인)",
+      "ok": true,
+      "detail": "TN-20261218-83EF\nR1 → R2\nAI 조건 조율·역제안\nai_terms\n2026-12-18 21:28\ncosmetics cream moisturizer\n🏭 QA Cosmetics Co ↔ 🛍️ QA Globex Imports\nUSD 9.8 · FOB · MOQ 600 · 32 일 · TT · 30/40/30 · SGS 선적 전 검품\nR2 · 바이어 측 · 피클(Pickle) · 역제안 (조건 제시) 바이어 피클 AI가 FOB 9.8, T/T 30/40/30, SGS 선적 전 검품으로 역제안합니다.\n🏭 미승인\n🛍️ 미승인\n협상 열기 →"
+    },
+    {
+      "name": "QA — 티커 실측 반영(등록 오퍼·RFQ 4 · 협상 중 딜 1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QA — 1440 가로 넘침 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QA — 체결판 행 클릭 → 협상 모달 즉시 오픈",
+      "ok": true,
+      "detail": "🔗 AI 시장 협상 TN-20261218-83EF"
+    },
+    {
+      "name": "QA — BID 행 [매칭 보기] → 매칭 결과 모달",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QA 모바일 390 — 호가창 탭 가로 넘침 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "QA 모바일 390 — 협상·체결판 탭 가로 넘침 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "DELETE /v1/admin/trade/test — 점검 행 삭제 완료",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "api": "trade-market",
+        "version": "1.0.0",
+        "removed": {
+          "listings": 4,
+          "negotiations": 1,
+          "partners": 0,
+          "invites": 0,
+          "sponsors": 0,
+          "policies": 0
+        },
+        "note": "is_test 점검 행만 삭제했습니다. 운영 데이터는 그대로입니다."
+      }
+    },
+    {
+      "name": "삭제 후 라이브 원복 — 운영·점검 카운트 baseline 복귀",
+      "ok": true,
+      "detail": {
+        "before": {
+          "listings": 0,
+          "supply": 0,
+          "demand": 0,
+          "negotiations": 0,
+          "confirmed": 0,
+          "verified_partners": 0,
+          "pending_partners": 0,
+          "invites_queued": 0,
+          "sponsors_active": 0,
+          "sponsors_inquired": 0,
+          "suppressed": 0,
+          "test_rows": {
+            "listings": 0,
+            "negotiations": 0,
+            "partners": 0,
+            "invites": 0,
+            "sponsors": 0
+          }
+        },
+        "after": {
+          "listings": 0,
+          "supply": 0,
+          "demand": 0,
+          "negotiations": 0,
+          "confirmed": 0,
+          "verified_partners": 0,
+          "pending_partners": 0,
+          "invites_queued": 0,
+          "sponsors_active": 0,
+          "sponsors_inquired": 0,
+          "suppressed": 0,
+          "test_rows": {
+            "listings": 0,
+            "negotiations": 0,
+            "partners": 0,
+            "invites": 0,
+            "sponsors": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "삭제 후 유동성 지표 0건 원복",
+      "ok": true,
+      "detail": {
+        "registered_listings": 0,
+        "supply_offers": 0,
+        "buy_requests": 0,
+        "ai_negotiable_listed_companies": 0,
+        "verified_recommended_companies": 0,
+        "negotiations_open": 0,
+        "deals_confirmed": 0
+      }
+    },
+    {
+      "name": "삭제 후 라이브 페이지 — 호가 0행 · 빈 상태 · 티커 0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "콘솔 에러 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "페이지 에러 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "HTTP 에러 0",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "실패 요청 0",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "http_errors": [],
+  "failed_requests": [],
+  "shots": [
+    "/workspace/downloads/trade-exchange-1440.png",
+    "/workspace/downloads/trade-exchange-1440-market.png",
+    "/workspace/downloads/trade-exchange-390-feed.png",
+    "/workspace/downloads/trade-exchange-390.png",
+    "/workspace/downloads/trade-exchange-390-market.png",
+    "/workspace/downloads/trade-exchange-orderbook-qa.png",
+    "/workspace/downloads/trade-exchange-orderbook-qa-390-book.png",
+    "/workspace/downloads/trade-exchange-orderbook-qa-390-feed.png"
+  ],
+  "e2e": {
+    "langs": {
+      "ko": {
+        "h1": "AIDODO 글로벌 AI 무역장터",
+        "html_lang": "ko",
+        "tickConfirmed": "확정 성사",
+        "overflow": 0
+      },
+      "en": {
+        "h1": "AIDODO Global AI Trade Market",
+        "html_lang": "en",
+        "tickConfirmed": "Deals confirmed",
+        "overflow": 0
+      },
+      "ja": {
+        "h1": "AIDODO グローバルAI貿易マーケット",
+        "html_lang": "ja",
+        "tickConfirmed": "成約確定",
+        "overflow": 0
+      },
+      "vi": {
+        "h1": "AIDODO Chợ thương mại AI toàn cầu",
+        "html_lang": "vi",
+        "tickConfirmed": "Đã chốt thành công",
+        "overflow": 0
+      },
+      "zh": {
+        "h1": "AIDODO 全球AI贸易市场",
+        "html_lang": "zh",
+        "tickConfirmed": "确认成交",
+        "overflow": 0
+      }
+    },
+    "qa_made": {
+      "supply1": "TL-20261218-653B",
+      "supply2": "TL-20261218-F80A",
+      "demand1": "TL-20261218-6BA2",
+      "demand2": "TL-20261218-569C",
+      "neg": "TN-20261218-83EF"
+    }
+  },
+  "cleanup": {
+    "test_rows_before": {
+      "listings": 4,
+      "negotiations": 1,
+      "partners": 0,
+      "invites": 0,
+      "sponsors": 0
+    },
+    "delete_status": 200,
+    "removed": {
+      "listings": 4,
+      "negotiations": 1,
+      "partners": 0,
+      "invites": 0,
+      "sponsors": 0,
+      "policies": 0
+    },
+    "after_counts": {
+      "listings": 0,
+      "supply": 0,
+      "demand": 0,
+      "negotiations": 0,
+      "confirmed": 0,
+      "verified_partners": 0,
+      "pending_partners": 0,
+      "invites_queued": 0,
+      "sponsors_active": 0,
+      "sponsors_inquired": 0,
+      "suppressed": 0,
+      "test_rows": {
+        "listings": 0,
+        "negotiations": 0,
+        "partners": 0,
+        "invites": 0,
+        "sponsors": 0
+      }
+    },
+    "active_market_after": {
+      "registered_listings": 0,
+      "supply_offers": 0,
+      "buy_requests": 0,
+      "ai_negotiable_listed_companies": 0,
+      "verified_recommended_companies": 0,
+      "negotiations_open": 0,
+      "deals_confirmed": 0
+    }
+  },
+  "baseline": {
+    "counts": {
+      "listings": 0,
+      "supply": 0,
+      "demand": 0,
+      "negotiations": 0,
+      "confirmed": 0,
+      "verified_partners": 0,
+      "pending_partners": 0,
+      "invites_queued": 0,
+      "sponsors_active": 0,
+      "sponsors_inquired": 0,
+      "suppressed": 0,
+      "test_rows": {
+        "listings": 0,
+        "negotiations": 0,
+        "partners": 0,
+        "invites": 0,
+        "sponsors": 0
+      }
+    },
+    "active_market": {
+      "registered_listings": 0,
+      "supply_offers": 0,
+      "buy_requests": 0,
+      "ai_negotiable_listed_companies": 0,
+      "verified_recommended_companies": 0,
+      "negotiations_open": 0,
+      "deals_confirmed": 0
+    },
+    "invitable_pool": 82444567
+  },
+  "errors": {
+    "console": 0,
+    "page": 0,
+    "http": 0,
+    "failed_requests": 0
+  }
+}
