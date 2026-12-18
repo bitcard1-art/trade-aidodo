@@ -1,0 +1,184 @@
+{
+ "checks": [
+  {
+   "name": "1440 가로 넘침 0",
+   "ok": true,
+   "detail": "1440"
+  },
+  {
+   "name": "첫 화면 — 히어로 검색 → 이용방법 4단계 → 호가창(시장) 순서",
+   "ok": true,
+   "detail": "['hero', 'howto', 'market', 'companies', 'team', 'guide', 'how', 'legal', 'sponsors', 'kyb', 'install']"
+  },
+  {
+   "name": "이용방법 4단계 카드",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "외국인 담당 본부 4명",
+   "ok": true,
+   "detail": "['Marcus Vance', 'Elena Rostova', 'Kenji Takahashi', 'Minh Nguyen']"
+  },
+  {
+   "name": "PC ☰ 버튼 표시",
+   "ok": true,
+   "detail": "flex"
+  },
+  {
+   "name": "긴 가이드(#guide)는 기본 접힘",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "DB 1억+ 표기(티커·KPI·검색탭)",
+   "ok": true,
+   "detail": "['1억+', '1억+', '초대 가능 풀 1억+']"
+  },
+  {
+   "name": "종합선물세트(#suite) 보류 반영",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "우측 하단 플로팅 AI 상담 버튼(fixed)",
+   "ok": true,
+   "detail": "{'iw': 1440, 'sw': 1440, 'order': ['hero', 'howto', 'market', 'companies', 'team', 'guide', 'how', 'legal', 'sponsors', 'kyb', 'install'], 'howto': 4, 'team': ['Marcus Vance', 'Elena Rostova', 'Kenji Takahashi', 'Minh Nguyen'], 'toggle': 'flex', 'guideOpen': False, 'tickPool': '1억+', 'statPool': '1억"
+  },
+  {
+   "name": "첫 스크린 — 호가창(#market) 시작 위치 ≤ 1200px",
+   "ok": true,
+   "detail": "{'top': 897, 'vh': 900}"
+  },
+  {
+   "name": "PC ☰ 드로어 열림·항목 8종 정리",
+   "ok": true,
+   "detail": "{'open': True, 'has': ['장터 호가창', 'AI 협상·체결판', '이용방법 4단계', '내 판크 만들기', '마이페이지 (MY)', '담당 본부 (외국인)', 'AI 상담', 'AIDODO 패밀리'], 'panc': True, 'my': True, 'suite': False}"
+  },
+  {
+   "name": "가이드 펼치면 온보딩·5대 기준 표시",
+   "ok": true,
+   "detail": "{'onboard': 509, 'std': 623}"
+  },
+  {
+   "name": "AI 상담 패널 열림 → cs.aidodo.kr 연결",
+   "ok": true,
+   "detail": "{'open': True, 'href': 'https://cs.aidodo.kr/?lang=ko', 'txt': '✕\\nTrade AI 상담\\n외국인 본부장실 · 도리(cs.aidodo.kr)\\n\\n안녕하세요. AIDODO Trade 전담 외국인 본부장실 AI 상담입니다. 입점·호가·AI 협상·결제 조건을 물어보세요.\\n\\nCS 상담 창구 열기 (cs.aidodo.kr) →\\n\\n통합 고객센터 도리(cs.aidodo.kr)로 연결됩니다. 전화 02-1544-7668 · cs@krsy'}"
+  },
+  {
+   "name": "MY(로그인 전) — 모달 + 통합 계정 로그인 링크(site=trade&next=my=1)",
+   "ok": true,
+   "detail": "{'open': True, 'txt': '✕\\n내 MY — Trade 입점 기업\\n\\n로그인 후 내 MY를 사용할 수 있습니다\\n\\n통합 계정(SSO)으로 로그인하면 내 입점·호가·AI 협상·PPR 승인·정책 한도·수수료 내역이 이 화면에 모입니다.\\n\\n통합 계정으로 로그인 →', 'link': 'https://cloud.aidodo.kr/account/?site=trade&next=https%3A%2F%2Ftrade.aidodo.kr%2F%3Fmy%3D1'}"
+  },
+  {
+   "name": "MY(로그인 후, ?my=1) — 5탭 모달 열림",
+   "ok": true,
+   "detail": "{'open': True, 'txt': '✕\\n내 MY — Trade 입점 기업\\n\\n김대표 님의 Trade MY · qa-trade@example.com\\n\\n① 입점·KYB·판크\\n② 내 호가 (ASK·BID)\\n③ AI 협상·PPR 승인함\\n④ 비공개 정책 한도\\n⑤ 결제 조건·수수료\\n내 입점·KYB 상태\\nKYB 인증 완료 — AI 협상 가능\\n1건\\n\\n입점·KYB·판크 상태는 공개 호가와 파트너 확인 기준으로 표시합니다.\\n\\nKYB 입점 신청 →\\n내 판크 명함 · AIDODO AI 검증\\nAIDODO AI 검증 통과"
+  },
+  {
+   "name": "MY — 입점·KYB·판크 배지",
+   "ok": true,
+   "detail": "✕\n내 MY — Trade 입점 기업\n\n김대표 님의 Trade MY · qa-trade@example.com\n\n① 입점·KYB·판크\n② 내 호가 (ASK·BID)\n③ AI 협상·PPR 승인함\n④ 비공개 정책 한도\n⑤ 결제 조건·수수료\n내 입점·KYB 상태\nKYB 인증 완료 — AI 협상 가능\n1건\n\n입점·KYB·판크 상태는 공개 호가와 파트너 확인 기준으로"
+  },
+  {
+   "name": "MY — 내 호가 관리(목록 + 등록 버튼)",
+   "ok": true,
+   "detail": "✕\n내 MY — Trade 입점 기업\n\n김대표 님의 Trade MY · qa-trade@example.com\n\n① 입점·KYB·판크\n② 내 호가 (ASK·BID)\n③ AI 협상·PPR 승인함\n④ 비공개 정책 한도\n⑤ 결제 조건·수수료\n+ 공급 오퍼(ASK) 등록\n+ 구매 요청(BID) 등록\nTL-QA0001\nASK\n협상 중\nK-뷰티 세럼 30ml OEM 공"
+  },
+  {
+   "name": "MY — AI 협상·PPR 최종 승인함",
+   "ok": true,
+   "detail": "✕\n내 MY — Trade 입점 기업\n\n김대표 님의 Trade MY · qa-trade@example.com\n\n① 입점·KYB·판크\n② 내 호가 (ASK·BID)\n③ AI 협상·PPR 승인함\n④ 비공개 정책 한도\n⑤ 결제 조건·수수료\n\nAI는 조건 조율·초안까지만 — AI 협상 결과는 양사 대표(사람) PPR 최종 승인 전까지 법적 구속력이 없는 잠정 초안"
+  },
+  {
+   "name": "MY — 비공개 정책 한도 5필드",
+   "ok": true,
+   "detail": "✕\n내 MY — Trade 입점 기업\n\n김대표 님의 Trade MY · qa-trade@example.com\n\n① 입점·KYB·판크\n② 내 호가 (ASK·BID)\n③ AI 협상·PPR 승인함\n④ 비공개 정책 한도\n⑤ 결제 조건·수수료\n\n최소 단가·최대 예산·최소 MOQ·최대 납기·최대 선금%를 정해 두면 AI 협상이 이 범위를 벗어나는 조건을 서버에서 감지"
+  },
+  {
+   "name": "MY — 결제 조건·수수료(비수탁)",
+   "ok": true,
+   "detail": "✕\n내 MY — Trade 입점 기업\n\n김대표 님의 Trade MY · qa-trade@example.com\n\n① 입점·KYB·판크\n② 내 호가 (ASK·BID)\n③ AI 협상·PPR 승인함\n④ 비공개 정책 한도\n⑤ 결제 조건·수수료\n💳 자금거래·결제 조건 조율 & 수수료 내역\n\n비수탁 원칙 — AIDODO는 물품 대금·운임·관세를 수탁·보관하지 않으며 에"
+  },
+  {
+   "name": "5개국어 ko — h1·4단계·본부 4명·1억+ 넘침 0",
+   "ok": true,
+   "detail": "{'h1': 'AIDODO 글로벌 AI 무역장터', 'iw': 1440, 'sw': 1440, 'howto': 4, 'team': 4, 'pool': '1억+', 'cand': '초대 가능 풀\\n1억+'}"
+  },
+  {
+   "name": "5개국어 en — h1·4단계·본부 4명·1억+ 넘침 0",
+   "ok": true,
+   "detail": "{'h1': 'AIDODO Global AI Trade Market', 'iw': 1440, 'sw': 1440, 'howto': 4, 'team': 4, 'pool': '100M+', 'cand': 'Invitable pool\\n100M+'}"
+  },
+  {
+   "name": "5개국어 ja — h1·4단계·본부 4명·1억+ 넘침 0",
+   "ok": true,
+   "detail": "{'h1': 'AIDODO グローバルAI貿易マーケット', 'iw': 1440, 'sw': 1440, 'howto': 4, 'team': 4, 'pool': '1億+', 'cand': '招待可能プール\\n1億+'}"
+  },
+  {
+   "name": "5개국어 vi — h1·4단계·본부 4명·1억+ 넘침 0",
+   "ok": true,
+   "detail": "{'h1': 'AIDODO Chợ thương mại AI toàn cầu', 'iw': 1440, 'sw': 1440, 'howto': 4, 'team': 4, 'pool': '100 triệu+', 'cand': 'Kho có thể mời\\n100 triệu+'}"
+  },
+  {
+   "name": "5개국어 zh — h1·4단계·본부 4명·1억+ 넘침 0",
+   "ok": true,
+   "detail": "{'h1': 'AIDODO 全球AI贸易市场', 'iw': 1440, 'sw': 1440, 'howto': 4, 'team': 4, 'pool': '1亿+', 'cand': '可邀请库\\n1亿+'}"
+  },
+  {
+   "name": "모바일 390 — 가로 넘침 0 · ☰ 표시 · AI 상담 우하단 고정",
+   "ok": true,
+   "detail": "{'iw': 390, 'sw': 390, 'toggle': 'flex', 'fab': {'x': 274.234375, 'y': 780, 'width': 99.765625, 'height': 48, 'top': 780, 'right': 374, 'bottom': 828, 'left': 274.234375}, 'vw': 390, 'vh': 844}"
+  },
+  {
+   "name": "모바일 390 — ☰ 드로어 항목",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일 390 — 드로어 닫은 뒤 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "모바일 360 — 가로 넘침 0 · ☰ 표시 · AI 상담 우하단 고정",
+   "ok": true,
+   "detail": "{'iw': 360, 'sw': 360, 'toggle': 'flex', 'fab': {'x': 244.234375, 'y': 716, 'width': 99.765625, 'height': 48, 'top': 716, 'right': 344, 'bottom': 764, 'left': 244.234375}, 'vw': 360, 'vh': 780}"
+  },
+  {
+   "name": "모바일 360 — ☰ 드로어 항목",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "모바일 360 — 드로어 닫은 뒤 넘침 0",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "PWA — manifest 링크·name·standalone·아이콘",
+   "ok": true,
+   "detail": "{'manifest': True, 'ok': True, 'name': 'AIDODO Trade', 'display': 'standalone', 'icons': 3, 'sw': 200, 'ico': 200, 'ico5': 200, 'apple': 200, 'reg': True, 'meta': True, 'theme': True}"
+  },
+  {
+   "name": "PWA — sw.js·아이콘 응답 200",
+   "ok": true,
+   "detail": "{'manifest': True, 'ok': True, 'name': 'AIDODO Trade', 'display': 'standalone', 'icons': 3, 'sw': 200, 'ico': 200, 'ico5': 200, 'apple': 200, 'reg': True, 'meta': True, 'theme': True}"
+  },
+  {
+   "name": "콘솔 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "페이지 에러 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "shots": [],
+ "ok": true
+}

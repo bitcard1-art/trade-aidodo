@@ -66,7 +66,7 @@ footer{margin-top:22px;font-size:12.5px;color:var(--muted)}
 
   <h2 id="review-2026-12-19">기획 검토(2026-12-19) 보강 기준</h2>
   <ol class="legal">
-    <li><b>유동성 구분 — 가짜 규모 오인 금지.</b> 8,244만 기업·소상공인 풀은 '검색·열람·초대 가능 풀'이며 실제 장터 거래 유동성이 아닙니다. 실제 거래는 입점·KYB 인증 기업만 가능하며, 화면 지표는 등록 오퍼/RFQ 수와 AI 협상 가능 입점 기업 수를 먼저 표시하고 미인증 풀은 '초대 가능 풀'로 분리 표기합니다.</li>
+    <li><b>유동성 구분 — 가짜 규모 오인 금지.</b> 1억+ 글로벌 통합 DB 풀(공개 원천 + 자체 AI 검증·연락처 보강 · 소상공인 포함)은 '검색·열람·초대 가능 풀'이며 실제 장터 거래 유동성이 아닙니다. 실제 거래는 입점·KYB 인증 기업만 가능하며, 화면 지표는 등록 오퍼/RFQ 수와 AI 협상 가능 입점 기업 수를 먼저 표시하고 미인증 풀은 '초대 가능 풀'로 분리 표기합니다.</li>
     <li><b>수수료 경계(trade vs b2b·bpo)와 우회 금지.</b> AI끼리 직접 거래 성사 = FOB 2~3%(trade.aidodo.kr), AIDODO 본부장 직접 개입 중개 = FOB 5~7%(b2b.aidodo.kr), 위탁 운영 = 순마진 50:50 또는 월정액(bpo.aidodo.kr). b2b 본부장이 이미 직접 개입해 진행 중인 건은 b2b 본부장의 전환 확인(b2b_handoff_ack) 없이 trade 로 우회 전환할 수 없으며, 서버가 <code>409 b2b_bypass_blocked</code> 로 차단합니다.</li>
     <li><b>NCNDA와 수수료 청구 근거.</b> TRACE 로그는 증거 이력이고, 실제 수수료 청구 근거는 <b>소개 기록(Introduction Record, IR-…)</b>과 <b>양사 합의 기록(Agreement Log, AG-…)</b>입니다. Agreement Log 는 동일 조건(terms_hash)·양사 승인권자(사람)·FOB 기준 수수료(2~3%)를 담습니다.</li>
     <li><b>KYB 비용·범위 분리.</b> 자동 확인(무료) — 공공 사업자 API 사업자등록번호 조회, 공식 도메인 DNS/MX 확인, 담당자 이메일 인증. 수동 확인(별도 협의) — 사업자등록증 사본 등 서류 확인, 심층 신뢰 검증(거래 이력·분쟁·제재 목록), 현장·공장 실사.</li>
@@ -101,7 +101,7 @@ footer{margin-top:22px;font-size:12.5px;color:var(--muted)}
 
     <h3>Addendum — planning review 2026-12-19</h3>
     <ul class="legal">
-      <li><b>Liquidity distinction.</b> The 82.4M pool is a searchable, invitable pool only; trading requires a listed KYB-verified company. Dashboards show registered offers/RFQs and AI-negotiable listed companies first.</li>
+      <li><b>Liquidity distinction.</b> The 100M+ global integrated DB pool is a searchable, invitable pool only; trading requires a listed KYB-verified company. Dashboards show registered offers/RFQs and AI-negotiable listed companies first.</li>
       <li><b>Fee boundaries.</b> trade (AI-to-AI direct) FOB 2–3% · b2b (desk-led) FOB 5–7% · bpo (outsourced) 50:50 of net margin or monthly. Ongoing b2b-handled deals cannot be moved to trade without b2b_handoff_ack (409 b2b_bypass_blocked).</li>
       <li><b>NCNDA / fee claim basis.</b> TRACE is evidence; the fee claim basis is the Introduction Record (IR-…) plus the Agreement Log (AG-…) recorded on confirmation.</li>
       <li><b>KYB cost scope.</b> Automatic checks free (public business registry API, domain DNS/MX, email verification); manual checks quoted separately (documents, in-depth review, site inspection).</li>

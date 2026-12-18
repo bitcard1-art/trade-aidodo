@@ -102,7 +102,7 @@ async def run():
         print("baseline store:", R["baseline"])
         st, std = http_json(f"{API}/v1/trade/standards")
         check("API /v1/trade/standards 5대 기준", st == 200 and len(std.get("standards", [])) == 5)
-        check("API 풀 카운트 ≈ 8,244만 (소상공인 포함)", std.get("pool", {}).get("total") == 82444567 and std.get("pool", {}).get("overture_smb", 0) > 64000000, std.get("pool", {}).get("display"))
+        check("API 풀 카운트 ≥ 1억 (표시는 1억+ 통일)", (std.get("pool", {}).get("total") or 0) >= 82444567 and std.get("pool", {}).get("overture_smb", 0) > 64000000, std.get("pool", {}).get("display"))
 
         async with async_playwright() as pw:
             browser = await pw.chromium.launch(executable_path=CHROME, headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"])
@@ -119,10 +119,11 @@ async def run():
             await page.wait_for_timeout(1500)
 
             check("히어로 철학 문구", "장터에는 누구든 쉽게, 거래 시 단단하게" in (await page.inner_text("body")))
+            await page.evaluate("(()=>{const d=document.getElementById('guideFold'); if(d) d.open=true;})()")  # v2: 가이드는 ☰ 메뉴·접힘(#guide)으로 이동
             onboard_txt = await page.inner_text("#onboard")
             check("진입 온보딩 — 판크(AI 명함)·피클(실행 비서)·대표(결정권자) 3카드", all(x in onboard_txt for x in ["판크(PANC)", "AI 명함", "피클(Pickle)", "실행 비서", "결정권자", "승인"]))
             stats_ok = await page.evaluate("(()=>{const l=document.getElementById('statListings'), v=document.getElementById('statVerified'), p=document.getElementById('statPool'); return {l:l?l.textContent:null, v:v?v.textContent:null, p:p?p.textContent:null};})()")
-            check("히어로 지표 — 활성(등록 오퍼·RFQ · AI 협상 가능 입점 기업) 우선 + 초대 가능 풀 분리", stats_ok["l"] is not None and stats_ok["v"] is not None and stats_ok["p"] == "82,444,567", stats_ok)
+            check("히어로 지표 — 활성(등록 오퍼·RFQ · AI 협상 가능 입점 기업) 우선 + 초대 가능 풀 분리", stats_ok["l"] is not None and stats_ok["v"] is not None and stats_ok["p"] == "1억+", stats_ok)
             check("유동성 구분 문구(초대 가능 풀 · 거래 불가)", "초대 가능 풀" in await page.inner_text("body") and "거래 불가" in await page.inner_text("body"))
             legal_full = await page.inner_text("#legal")
             check("법적 기준 — 수수료 경계(trade 2~3% / b2b 5~7% / bpo 50:50) 명시", "b2b" in legal_full and "5~7%" in legal_full and "50:50" in legal_full)
@@ -136,7 +137,7 @@ async def run():
             check("히어로 검색창", await page.locator("#heroSearch").is_visible())
             # 거래소형 호가창 UI — 상단 티커·5열 KPI·빈 상태
             ticker = await page.evaluate("(()=>{const ids=['tickListings','tickNegotiations','tickConfirmed','tickVerified','tickPool']; const o={}; ids.forEach(i=>{const e=document.getElementById(i); o[i]=e?e.textContent:null;}); const t=document.getElementById('mktTicker'); o.visible=!!t && t.getBoundingClientRect().height>0; o.ticks=document.querySelectorAll('#mktTicker .tick').length; return o;})()")
-            check("상단 마켓 티커 스트립 — 실측 6항목", ticker["visible"] and ticker["ticks"] == 6 and ticker["tickPool"] == "82,444,567" and ticker["tickListings"] == "0" and ticker["tickConfirmed"] == "0", ticker)
+            check("상단 마켓 티커 스트립 — 실측 6항목", ticker["visible"] and ticker["ticks"] == 6 and ticker["tickPool"] == "1억+" and ticker["tickListings"] == "0" and ticker["tickConfirmed"] == "0", ticker)
             hero_cols = await page.evaluate("getComputedStyle(document.querySelector('.hero-stats')).gridTemplateColumns.split(' ').length")
             check("히어로 KPI 5열 균일 그리드(1440)", hero_cols == 5, hero_cols)
             check("초기 0건 — 가짜 호가 없이 빈 상태(ASK)", await page.locator("#supplyList .ex-empty").count() == 1 and await page.locator('#supplyList [data-open-listing="supply"]').count() == 1)

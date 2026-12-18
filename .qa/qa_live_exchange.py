@@ -121,7 +121,7 @@ async def run():
         })()""")
         fmt = lambda v: format(int(v or 0), ",")
         check("상단 마켓 티커 스트립 — 실측 6항목",
-              tk["visible"] and tk["ticks"] == 6 and tk["tickPool"] == fmt(R["baseline"]["invitable_pool"] or 0)
+              tk["visible"] and tk["ticks"] == 6 and tk["tickPool"] == "1억+"
               and tk["tickListings"] == fmt(am0.get("registered_listings")) and tk["tickNegotiations"] == fmt(am0.get("negotiations_open"))
               and tk["tickConfirmed"] == fmt(am0.get("deals_confirmed")) and tk["tickVerified"] == fmt(am0.get("ai_negotiable_listed_companies"))
               and ("FOB 2~3%" in tk["text"]) and ("비수탁" in tk["text"]), tk)
