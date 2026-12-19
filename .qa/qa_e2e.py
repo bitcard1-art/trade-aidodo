@@ -61,11 +61,20 @@ def wait_http(url, tries=80):
 
 
 def start_servers():
+    use_prod = os.environ.get("QA_USE_PROD") == "1"
+    local_store = "/tmp/trade-market-e2e-local.json"
+    if not use_prod:
+        try:
+            os.remove(local_store)
+        except OSError:
+            pass
     env = dict(os.environ)
     env.update({
         "PORT": str(API_PORT), "NODE_ENV": "development", "LOG_LEVEL": "warn",
-        "SUPABASE_URL": "https://gpuqbakwiktozqaidzck.supabase.co",
-        "SUPABASE_SERVICE_ROLE_KEY": os.environ.get("SUPABASE_SERVICE_ROLE_KEY", ""),
+        # 기본은 로컬 파일 저장소 — 운영 Supabase 스냅샷(suite-state)을 QA 가 덮어쓰지 않는다(QA_USE_PROD=1 로만 운영 저장소).
+        "SUPABASE_URL": "https://gpuqbakwiktozqaidzck.supabase.co" if use_prod else "",
+        "SUPABASE_SERVICE_ROLE_KEY": os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "") if use_prod else "",
+        "TRADE_MARKET_STORE_FILE": "" if use_prod else local_store,
         "ALLOWED_ORIGINS": f"http://127.0.0.1:{WEB_PORT},http://localhost:{WEB_PORT}",
         "PLATFORM_ADMIN_KEY": ADMIN_KEY,
         "AIDODO_API_BASE_URL": API,
@@ -274,8 +283,10 @@ async def run():
             await page.select_option(f + ' [name="agent"]', "pickle")
             await page.select_option(f + ' [name="type"]', "terms_accept")
             await page.fill(f + ' [name="body"]', "바이어 피클 AI 비서가 제조사 조건을 수락합니다.")
-            await page.click(f + ' button[type="submit"]')
-            await page.wait_for_timeout(900)
+            async with page.expect_response(lambda r: "/messages" in r.url and r.request.method == "POST", timeout=15000) as _ri:
+                await page.click(f + ' button[type="submit"]')
+            await _ri.value
+            await page.wait_for_timeout(600)
             neg_text = await page.inner_text("#modalBox")
             check("단독 terms_accept — 요청한 쪽(buyer)만 수락·ai_terms 유지", "AI 조건 조율" in neg_text)
             # 제안 측(제조사)도 실제 terms_accept 를 남겨야 조건 합의 (양측 각각 수락)
@@ -283,25 +294,37 @@ async def run():
             await page.select_option(f + ' [name="agent"]', "panc")
             await page.select_option(f + ' [name="type"]', "terms_accept")
             await page.fill(f + ' [name="body"]', "제조사 판크 AI 비서가 조건을 확인·수락합니다.")
-            await page.click(f + ' button[type="submit"]')
+            async with page.expect_response(lambda r: "/messages" in r.url and r.request.method == "POST", timeout=15000) as _ri2:
+                await page.click(f + ' button[type="submit"]')
+            await _ri2.value
+            await page.wait_for_timeout(600)
             await page.wait_for_selector(".ppr-box", timeout=12000)
             neg_text = await page.inner_text("#modalBox")
             check("조건 합의 단계 도달", "조건 합의" in neg_text and "대표 PPR 승인 요청" in neg_text)
             check("PPR 전 잠정 초안 고지 + 취소 버튼", "잠정 초안" in neg_text and await page.locator('#modalBox [data-action="cancel-neg"]').count() == 1)
 
             # ── 8) PPR 승인 요청 → 양사 대표 승인 → 확정 ──
-            await page.click('#modalBox [data-action="ppr-request"]')
+            async with page.expect_response(lambda r: "/ppr-request" in r.url and r.request.method == "POST", timeout=15000) as _ri3:
+                await page.click('#modalBox [data-action="ppr-request"]')
+            await _ri3.value
+            await page.wait_for_timeout(700)
             await wait_text(page, "양사 대표 PPR 최종 승인 대기")
             check("PPR 승인 대기 전환", "양사 대표 PPR 최종 승인 대기" in await page.inner_text("#modalBox"))
             box = '.ppr-box[data-side="supplier"]'
             await page.fill(box + ' [data-ppr="name"]', "Youngdo Lee")
             await page.fill(box + ' [data-ppr="title"]', "Chairman")
-            await page.click(box + ' [data-action="ppr"][data-decision="approved"]')
+            async with page.expect_response(lambda r: r.url.endswith("/ppr") and r.request.method == "POST", timeout=15000) as _ri4:
+                await page.click(box + ' [data-action="ppr"][data-decision="approved"]')
+            await _ri4.value
+            await page.wait_for_timeout(700)
             await wait_text(page, "승인됨 (Youngdo Lee)")
             box2 = '.ppr-box[data-side="buyer"]'
             await page.fill(box2 + ' [data-ppr="name"]', "Ana Ruiz")
             await page.fill(box2 + ' [data-ppr="title"]', "CEO")
-            await page.click(box2 + ' [data-action="ppr"][data-decision="approved"]')
+            async with page.expect_response(lambda r: r.url.endswith("/ppr") and r.request.method == "POST", timeout=15000) as _ri5:
+                await page.click(box2 + ' [data-action="ppr"][data-decision="approved"]')
+            await _ri5.value
+            await page.wait_for_timeout(700)
             await wait_text(page, "양사 대표 최종 승인 완료 — 거래 확정")
             await page.wait_for_timeout(500)
             neg_text = await page.inner_text("#modalBox")

@@ -63,12 +63,12 @@
   {
    "name": "AI 상담 패널 열림 → cs.aidodo.kr 연결",
    "ok": true,
-   "detail": "{'open': True, 'href': 'https://cs.aidodo.kr/?lang=ko', 'txt': '✕\\nTrade AI 상담\\n외국인 본부장실 · 도리(cs.aidodo.kr)\\n\\n안녕하세요. AIDODO Trade 전담 외국인 본부장실 AI 상담입니다. 입점·호가·AI 협상·결제 조건을 물어보세요.\\n\\nCS 상담 창구 열기 (cs.aidodo.kr) →\\n\\n통합 고객센터 도리(cs.aidodo.kr)로 연결됩니다. 전화 02-1544-7668 · cs@krsy'}"
+   "detail": "{'open': True, 'href': 'https://cs.aidodo.kr/?lang=ko', 'txt': '✕\\nTrade AI 상담\\n외국인 본부장실 · 도리(cs.aidodo.kr)\\n안녕하세요. AIDODO Trade 전담 외국인 본부장실 AI 상담입니다. 입점·호가·AI 협상·결제 조건을 물어보세요.\\nKYB 입점\\n호가 등록\\n수수료·결제\\nAI 협상·PPR\\n보내기\\nCS 상담 창구 열기 (cs.aidodo.kr) →\\n\\n통합 고객센터 도리(cs.aidodo.kr)로 연결됩니다. 전화 02-1544-7668 · "
   },
   {
-   "name": "MY(로그인 전) — 모달 + 통합 계정 로그인 링크(site=trade&next=my=1)",
+   "name": "MY(로그인 전) — 통합 계정 로그인으로 바로 이동(site=trade&next=my=1)",
    "ok": true,
-   "detail": "{'open': True, 'txt': '✕\\n내 MY — Trade 입점 기업\\n\\n로그인 후 내 MY를 사용할 수 있습니다\\n\\n통합 계정(SSO)으로 로그인하면 내 입점·호가·AI 협상·PPR 승인·정책 한도·수수료 내역이 이 화면에 모입니다.\\n\\n통합 계정으로 로그인 →', 'link': 'https://cloud.aidodo.kr/account/?site=trade&next=https%3A%2F%2Ftrade.aidodo.kr%2F%3Fmy%3D1'}"
+   "detail": "https://cloud.aidodo.kr/account/?site=trade&next=https%3A%2F%2Ftrade.aidodo.kr%2F%3Fmy%3D1"
   },
   {
    "name": "MY(로그인 후, ?my=1) — 5탭 모달 열림",
@@ -128,7 +128,7 @@
   {
    "name": "모바일 390 — 가로 넘침 0 · ☰ 표시 · AI 상담 우하단 고정",
    "ok": true,
-   "detail": "{'iw': 390, 'sw': 390, 'toggle': 'flex', 'fab': {'x': 274.234375, 'y': 780, 'width': 99.765625, 'height': 48, 'top': 780, 'right': 374, 'bottom': 828, 'left': 274.234375}, 'vw': 390, 'vh': 844}"
+   "detail": "{'iw': 390, 'sw': 390, 'toggle': 'flex', 'fab': {'x': 283.578125, 'y': 782, 'width': 90.421875, 'height': 46, 'top': 782, 'right': 374, 'bottom': 828, 'left': 283.578125}, 'vw': 390, 'vh': 844}"
   },
   {
    "name": "모바일 390 — ☰ 드로어 항목",
@@ -143,7 +143,7 @@
   {
    "name": "모바일 360 — 가로 넘침 0 · ☰ 표시 · AI 상담 우하단 고정",
    "ok": true,
-   "detail": "{'iw': 360, 'sw': 360, 'toggle': 'flex', 'fab': {'x': 244.234375, 'y': 716, 'width': 99.765625, 'height': 48, 'top': 716, 'right': 344, 'bottom': 764, 'left': 244.234375}, 'vw': 360, 'vh': 780}"
+   "detail": "{'iw': 360, 'sw': 360, 'toggle': 'flex', 'fab': {'x': 253.578125, 'y': 718, 'width': 90.421875, 'height': 46, 'top': 718, 'right': 344, 'bottom': 764, 'left': 253.578125}, 'vw': 360, 'vh': 780}"
   },
   {
    "name": "모바일 360 — ☰ 드로어 항목",

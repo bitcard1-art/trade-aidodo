@@ -9,8 +9,8 @@
       "name": "API 풀 카운트 ≥ 1억 (표시는 1억+ 통일)",
       "ok": true,
       "detail": {
-        "ko": "약 8,244만 기업 (Overture 소상공인 6,480만 + 글로벌 기업 1,638만 + 국내 126만)",
-        "en": "~82.44M businesses (Overture small business 64.80M + global B2B 16.38M + Korea 1.26M)"
+        "ko": "1억+ 글로벌 통합 DB 풀 (원천 113,470,000+ 레코드 · 분류 인덱스 82,444,567+ = Overture 소상공인 6,480만 + 글로벌 기업 1,638만 + 국내 126만)",
+        "en": "100M+ global integrated DB pool (113,470,000+ raw records · 82,444,567+ classified index = Overture small business 64.80M + global B2B 16.38M + Korea 1.26M)"
       }
     },
     {
@@ -203,7 +203,7 @@
     {
       "name": "AI 시장 협상 개시 — 접수·라운드1",
       "ok": true,
-      "detail": "🔗 AI 시장 협상 TN-20261219-5613"
+      "detail": "🔗 AI 시장 협상 TN-20261219-296A"
     },
     {
       "name": "양쪽 AI 조합 라벨(제조사/바이어 판크×피클)",
@@ -218,7 +218,12 @@
     {
       "name": "역제안 후 라운드2 · AI 조건 조율",
       "ok": true,
-      "detail": "✕\n🔗 AI 시장 협상 TN-20261219-5613\n\n제조사 판크×피클 ↔ 바이어 판크×피클 시장 협상 — AI가 거래 조건(FOB/CIF 단가·MOQ·납기)과 결제 조건(선금/중도금/잔금·T/T·L/C·선적 전 검품)을 조율하고, 최종 승인은 양사 대표(사람)가 합니다.\n\n접수\nAI 조건 조율·역제안\n조건 합의\n양사 대표 PPR 최종 승인 대기\n확정\n🏭 제조사 (판크×피클)\nQA Cosmetics Co · cosmetics cream moisturizer TL-20261219-D390 미인증(초대 대상)\n↔\n🛍️ 바이어 (판크×피클)\nQA Globex Imports · cosmetics cream moisturizer TL-20261219-9A68 미인증(초대 대상)\nAI 조건 조율·역제안\n라운드 2\n제"
+      "detail": "✕\n🔗 AI 시장 협상 TN-20261219-296A\n\n제조사 판크×피클 ↔ 바이어 판크×피클 시장 협상 — AI가 거래 조건(FOB/CIF 단가·MOQ·납기)과 결제 조건(선금/중도금/잔금·T/T·L/C·선적 전 검품)을 조율하고, 최종 승인은 양사 대표(사람)가 합니다.\n\n접수\nAI 조건 조율·역제안\n조건 합의\n양사 대표 PPR 최종 승인 대기\n확정\n🏭 제조사 (판크×피클)\nQA Cosmetics Co · cosmetics cream moisturizer TL-20261219-9B1C 미인증(초대 대상)\n↔\n🛍️ 바이어 (판크×피클)\nQA Globex Imports · cosmetics cream moisturizer TL-20261219-ADB9 미인증(초대 대상)\nAI 조건 조율·역제안\n라운드 2\n제"
+    },
+    {
+      "name": "단독 terms_accept — 요청한 쪽(buyer)만 수락·ai_terms 유지",
+      "ok": true,
+      "detail": ""
     },
     {
       "name": "조건 합의 단계 도달",
@@ -253,7 +258,7 @@
     {
       "name": "실시간 협상·체결판 행 — 라운드·단계·PPR 칩",
       "ok": true,
-      "detail": "TN-20261219-5613\nR1 → R6\n확정\nconfirmed\n2026-12-19 00:25\ncosmetics cream moisturizer\n🏭 QA Cosmetics Co ↔ 🛍️ QA Globex Imports\nUSD 9.2 · FOB · MOQ 600 · 32 일 · TT · 30/40/30 · SGS 선적 전 검품\nR6 · 바이어 측 · 사람 담당자 · 메모 바이어 대표(Ana Ruiz) 최종 승인 완료\n🏭 ✅ 승인됨 (Youngdo Lee)\n🛍️ ✅ 승인됨 (Ana Ruiz)\n협상 열기 →"
+      "detail": "TN-20261219-296A\nR1 → R7\n확정\nconfirmed\n2026-12-19 01:27\ncosmetics cream moisturizer\n🏭 QA Cosmetics Co ↔ 🛍️ QA Globex Imports\nUSD 9.2 · FOB · MOQ 600 · 32 일 · TT · 30/40/30 · SGS 선적 전 검품\nR7 · 바이어 측 · 사람 담당자 · 메모 바이어 대표(Ana Ruiz) 최종 승인 완료\n🏭 ✅ 승인됨 (Youngdo Lee)\n🛍️ ✅ 승인됨 (Ana Ruiz)\n협상 열기 →"
     },
     {
       "name": "호가창 행 — 가격 하이라이트·깊이 바",
@@ -320,6 +325,10 @@
           "https://cloud.aidodo.kr/account/?site=trade&next=https%3A%2F%2Ftrade.aidodo.kr%2F%3Fmy%3D1",
           "https://cloud.aidodo.kr/account/?site=trade",
           "https://panc.krsys.net/",
+          "https://panc.krsys.net/c/cmxtj7t2h01eliuvecjv0b7vi",
+          "https://panc.krsys.net/c/cmxtjinam01ftiuvex7hzcw8z",
+          "https://panc.krsys.net/c/cmxtjjknp01g7iuve8jwudr1a",
+          "https://panc.krsys.net/c/cmxtjjogp01gliuvegvih3i14",
           "https://pay.aidodo.kr/",
           "https://api.aidodo.kr/v1/edu/status",
           "https://pro.aidodo.kr/",
@@ -514,9 +523,9 @@
         "html_lang": "zh"
       }
     },
-    "neg_ref": "TN-20261219-5613",
-    "invite_source_listing": "TL-20261219-4159",
-    "external_links_checked": 16,
+    "neg_ref": "TN-20261219-296A",
+    "invite_source_listing": "TL-20261219-38DC",
+    "external_links_checked": 20,
     "test_listings_before_cleanup": 3,
     "test_rows_before_cleanup": {
       "listings": 3,

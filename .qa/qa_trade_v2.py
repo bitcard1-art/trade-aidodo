@@ -200,20 +200,24 @@ async def main():
         await page.click("#aiFab")
         await page.wait_for_timeout(250)
         ai = await page.evaluate("""() => { const p = document.getElementById('aiPanel'); const a = document.getElementById('consultCsLink');
-          return { open: !p.classList.contains('hidden'), href: a.href, txt: p.innerText.slice(0, 200) }; }""")
+          return { open: !p.classList.contains('hidden'), href: a.href, txt: p.innerText.slice(0, 600) }; }""")
         check("AI 상담 패널 열림 → cs.aidodo.kr 연결", ai["open"] and "cs.aidodo.kr" in ai["href"] and "연결" in ai["txt"], ai)
         await page.screenshot(path=os.path.join(OUT, "trade-v2-1440-consult.png"))
         await page.click("#aiPanelX")
 
-        # ── 5) MY — 로그인 전 ───────────────────────────────
+        # ── 5) MY — 로그인 전: 비로그인 시 통합 계정(SSO) 로그인으로 바로 이동 ──
+        async def _sso_stub(route):
+            await route.fulfill(status=200, content_type="text/html; charset=utf-8", body="<html><body>SSO login stub</body></html>")
+        await page.route("https://cloud.aidodo.kr/**", _sso_stub)
         await page.click("#railOpen")
         await page.wait_for_timeout(250)
         await page.click("#railMy")
-        await page.wait_for_timeout(500)
-        my0 = await page.evaluate("""() => { const b = document.getElementById('modalBox'); return { open: !document.getElementById('modalVeil').classList.contains('hidden'), txt: b.innerText.slice(0, 300), link: (b.querySelector('a.btn.primary') || {}).href || '' }; }""")
-        check("MY(로그인 전) — 모달 + 통합 계정 로그인 링크(site=trade&next=my=1)", my0["open"] and "cloud.aidodo.kr/account/?site=trade" in my0["link"] and "next=" in my0["link"], my0)
-        await page.keyboard.press("Escape")
-        await page.wait_for_timeout(200)
+        await page.wait_for_timeout(800)
+        cur = page.url
+        check("MY(로그인 전) — 통합 계정 로그인으로 바로 이동(site=trade&next=my=1)", "cloud.aidodo.kr/account/?site=trade" in cur and "next=" in cur, cur)
+        await page.unroute("https://cloud.aidodo.kr/**")
+        await page.goto(f"http://127.0.0.1:{PORT}/index.html?api=https://api.aidodo.kr", wait_until="domcontentloaded")
+        await page.wait_for_timeout(900)
 
         # ── 6) MY — 로그인 후 ───────────────────────────────
         state["logged"] = True
