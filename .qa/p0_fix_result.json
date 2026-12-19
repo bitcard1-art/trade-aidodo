@@ -1,0 +1,278 @@
+{
+ "checks": [
+  {
+   "name": "P0-1 loginBtn [ko] = 로그인",
+   "ok": true,
+   "detail": "로그인"
+  },
+  {
+   "name": "P0-1 loginBtn [ko] no raw key",
+   "ok": true,
+   "detail": "로그인"
+  },
+  {
+   "name": "P0-1 loginBtn [en] = Sign in",
+   "ok": true,
+   "detail": "Sign in"
+  },
+  {
+   "name": "P0-1 loginBtn [en] no raw key",
+   "ok": true,
+   "detail": "Sign in"
+  },
+  {
+   "name": "P0-1 loginBtn [ja] = ログイン",
+   "ok": true,
+   "detail": "ログイン"
+  },
+  {
+   "name": "P0-1 loginBtn [ja] no raw key",
+   "ok": true,
+   "detail": "ログイン"
+  },
+  {
+   "name": "P0-1 loginBtn [vi] = Đăng nhập",
+   "ok": true,
+   "detail": "Đăng nhập"
+  },
+  {
+   "name": "P0-1 loginBtn [vi] no raw key",
+   "ok": true,
+   "detail": "Đăng nhập"
+  },
+  {
+   "name": "P0-1 loginBtn [zh] = 登录",
+   "ok": true,
+   "detail": "登录"
+  },
+  {
+   "name": "P0-1 loginBtn [zh] no raw key",
+   "ok": true,
+   "detail": "登录"
+  },
+  {
+   "name": "P0-2 페르소나 배지 4장",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "P0-2 배지 문구 'AI 페르소나 · PANC AI 명함'",
+   "ok": true,
+   "detail": "AI 페르소나 · PANC AI 명함"
+  },
+  {
+   "name": "P0-2 고지 문구(실존 임원 오인 방지)",
+   "ok": true,
+   "detail": "이 4명은 AI 페르소나입니다 — 실존 임원이 아니며 얼굴 사진도 AI로 생성한 가상 인물입니다. 법적 대표"
+  },
+  {
+   "name": "P0-2 판크 명함 링크 4개",
+   "ok": true,
+   "detail": "['https://panc.krsys.net/c/cmxtj7t2h01eliuvecjv0b7vi', 'https://panc.krsys.net/c/cmxtjinam01ftiuvex7hzcw8z', 'https://panc.krsys.net/c/cmxtjjknp01g7iuve8jwudr1a', 'https://panc.krsys.net/c/cmxtjjogp01gliuvegvih3i14']"
+  },
+  {
+   "name": "P0-2 판크 ID 4명 일치",
+   "ok": true,
+   "detail": "['https://panc.krsys.net/c/cmxtj7t2h01eliuvecjv0b7vi', 'https://panc.krsys.net/c/cmxtjinam01ftiuvex7hzcw8z', 'https://panc.krsys.net/c/cmxtjjknp01g7iuve8jwudr1a', 'https://panc.krsys.net/c/cmxtjjogp01gliuvegvih3i14']"
+  },
+  {
+   "name": "P0-2 페르소나 고지 [en] 번역",
+   "ok": true,
+   "detail": "These four are AI personas — not real executives, "
+  },
+  {
+   "name": "P0-2 페르소나 고지 [ja] 번역",
+   "ok": true,
+   "detail": "この4名はAIペルソナです — 実在の役員ではなく、顔写真もAI生成の仮想人物です。法的な代表者は会"
+  },
+  {
+   "name": "P0-2 페르소나 고지 [vi] 번역",
+   "ok": true,
+   "detail": "Bốn người này là AI persona — không phải lãnh đạo "
+  },
+  {
+   "name": "P0-2 페르소나 고지 [zh] 번역",
+   "ok": true,
+   "detail": "这四位是AI人格——并非真实高管，照片亦为AI生成的虚拟人物。法定代表人为会长李英道（作家Lino）"
+  },
+  {
+   "name": "P1-4 AI 상담 패널 열림",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "P1-4 질문 입력창 존재",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "P1-4 상담 즉답(수수료)",
+   "ok": true,
+   "detail": "['안녕하세요. AIDODO Trade 전담 외국인 본부장실 AI 상담입니다. 입점·호가·AI 협상·결제 조건을 물어보세요.', '입점·매칭은 무료이고 거래 성사 시에만 FOB 2~3% 수수료(비수탁)입니다. b2b 본부장이 직접 개입하는 중개는 FOB 5~7%, BPO 위탁은 순마진 50:50입니다.']"
+  },
+  {
+   "name": "P1-4 빠른질문 즉답(KYB)",
+   "ok": true,
+   "detail": "KYB 입점은 사업자등록증·공식 도메인·담당자 확인을 통과하면 'AI 협상 가능' 배지가 붙습니다. 입점·매"
+  },
+  {
+   "name": "P1-4 플로팅 버튼 대비 하단 여백",
+   "ok": true,
+   "detail": "96px"
+  },
+  {
+   "name": "P1-5 title EN",
+   "ok": true,
+   "detail": "AIDODO Global AI Trade Market — Global AI Trade Marketplace | trade.aidodo.kr"
+  },
+  {
+   "name": "P1-5 footer privacy EN",
+   "ok": true,
+   "detail": "Privacy notice"
+  },
+  {
+   "name": "P1-5 footer api EN no 한국어",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "P1-5 title JA",
+   "ok": true,
+   "detail": "AIDODO グローバルAI貿易マーケット — 24時間AI交渉の貿易取引所 | trade.aidodo.kr"
+  },
+  {
+   "name": "P1-5 JA 気配 잔존 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "P1-5 JA Sponsored 잔존 0",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "P1-5 JA spSub 자연어",
+   "ok": true,
+   "detail": "業種別のスポンサー枠です。実際に契約したスポンサーのみ「スポンサー（広告）」バッジで表示し、「検証おすすめ(問題なし)」とは明確に区別します"
+  },
+  {
+   "name": "P1-5 [vi] 한글 잔존 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "P1-5 [zh] 한글 잔존 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "P2 티커 마지막 틱 잘림 없음(1440)",
+   "ok": true,
+   "detail": "{'sw': 1133, 'cw': 1133, 'lastRight': 887, 'trackRight': 1320, 'padRight': '8px'}"
+  },
+  {
+   "name": "P2 앵커 scroll-margin-top 적용",
+   "ok": true,
+   "detail": "{'headerBottom': 59, 'sectionTop': 78, 'sm': '78px'}"
+  },
+  {
+   "name": "P2 체크박스 수직 정렬",
+   "ok": true,
+   "detail": "{'dy': 0, 'ih': 16, 'overflow': 11}"
+  },
+  {
+   "name": "P2 광고 표기 통일(ko 배지 키)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "추가 로딩 스피너/disabled 표시",
+   "ok": true,
+   "detail": "{'disabled': True, 'cls': 'btn primary busy', 'spin': True}"
+  },
+  {
+   "name": "추가 등록 직후 AI 자동 매칭 모달",
+   "ok": true,
+   "detail": "✕\n🤖 AI 자동 매칭 후보\n\n등록한 호가를 우리 AI가 자동으로 탐색·매칭한 결과입니다 — ① 장터의 반대"
+  },
+  {
+   "name": "추가 등록 직후 티커 통계 즉시 갱신",
+   "ok": true,
+   "detail": "0 -> 1"
+  },
+  {
+   "name": "추가 등록 직후 히어로 통계 즉시 갱신",
+   "ok": true,
+   "detail": "stat=1 before=0"
+  },
+  {
+   "name": "추가 무조건 보장 경고 배지 표시",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "name": "추가 무조건 보장 경고 문구",
+   "ok": true,
+   "detail": "⚠ AI 사전 조율 대상 · 무조건 보장 불가(대표 PPR 확인 필요)"
+  },
+  {
+   "name": "P2 VI 390px 가로 넘침 없음",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390, 'pillWS': 'normal'}"
+  },
+  {
+   "name": "P2 VI 배지 줄바꿈 허용",
+   "ok": true,
+   "detail": "{'sw': 390, 'iw': 390, 'pillWS': 'normal'}"
+  },
+  {
+   "name": "P0-1 loginBtn [vi·390] = Đăng nhập",
+   "ok": true,
+   "detail": "Đăng nhập"
+  },
+  {
+   "name": "콘솔 오류 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "페이지 오류 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "console_errors": [],
+ "page_errors": [],
+ "listing_responses": [
+  {
+   "url": "http://127.0.0.1:10091/v1/trade/listings?limit=50",
+   "status": 200
+  },
+  {
+   "url": "http://127.0.0.1:10091/v1/trade/listings",
+   "status": 201
+  },
+  {
+   "url": "http://127.0.0.1:10091/v1/trade/listings?limit=50",
+   "status": 200
+  },
+  {
+   "url": "http://127.0.0.1:10091/v1/trade/listings/TL-20261219-C1FA/matches?limit_market=8&limit_pool=6",
+   "status": 200
+  },
+  {
+   "url": "http://127.0.0.1:10091/v1/trade/listings",
+   "status": 201
+  },
+  {
+   "url": "http://127.0.0.1:10091/v1/trade/listings?limit=50",
+   "status": 200
+  },
+  {
+   "url": "http://127.0.0.1:10091/v1/trade/listings/TL-20261219-8037/matches?limit_market=8&limit_pool=6",
+   "status": 200
+  }
+ ],
+ "passed": 48,
+ "total": 48
+}
