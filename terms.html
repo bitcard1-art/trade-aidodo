@@ -74,7 +74,7 @@ footer{margin-top:22px;font-size:12.5px;color:var(--muted)}
     <li><b>결제 문구 — 결제 조건 조율까지만.</b> 30/40/30·T/T·L/C 등은 '결제 조건 조율' 표기만 사용하며, AIDODO가 대금을 보관·중개하는 것처럼 읽히는 문구를 사용하지 않습니다(pay.aidodo.kr 실연동 전).</li>
     <li><b>초대 4대 안전장치.</b> ① 유효한 거래 요청이 있을 때만 초대 발송 ② 요청자별 일일 발송 한도(초과 시 429) ③ 원클릭 수신 거부(즉시 억제 목록 차단) ④ 발신 도메인 SPF/DKIM 인증 — Phase 1 완료 조건입니다.</li>
     <li><b>판크 'AIDODO AI 검증 통과' 배지 기준.</b> 문제 출처: edu 모의고사 문제은행(<code>POST /v1/edu/exam</code>), 영역: 비수탁·NCNDA·정확한 스펙/단가 응대·허위 약속 금지·PPR 범위. 합격선 80점(100점 만점), 재시험 24시간 후·최대 3회, 허위 응답·분쟁 반복·NCNDA 위반 시 배지 취소. 점수 공개 전 본인 확인(카드 ID 소유·담당자 이메일·공식 도메인 일치)을 거치며, 공개 화면에는 통과 여부만 표시합니다.</li>
-    <li><b>MCP 도구 우선순위.</b> Phase 1 장터 핵심 도구 9종 — 오퍼/RFQ 등록(<code>trade_listing_register</code>)·검색(<code>trade_listings_search</code>)·매칭(<code>trade_match</code>)·협상 라운드(<code>trade_negotiation_start</code>·<code>trade_negotiation_message</code>·<code>trade_negotiation_get</code>)·PPR 요청(<code>trade_ppr_request</code>)·기준(<code>trade_market_standards</code>)·기업 풀(<code>trade_companies_search</code>). 기존 도도 MCP(api.aidodo.kr/mcp) 34개 도구(trade_demand_search·trade_compliance_check·trade_verify_entity 포함)는 그대로 유지됩니다.</li>
+    <li><b>MCP 도구 우선순위.</b> Phase 1 장터 핵심 도구 10종 — 오퍼/RFQ 등록(<code>trade_listing_register</code>)·검색(<code>trade_listings_search</code>)·매칭(<code>trade_match</code>·<code>trade_listing_matches</code>)·협상 라운드(<code>trade_negotiation_start</code>·<code>trade_negotiation_message</code>·<code>trade_negotiation_get</code>)·PPR 요청(<code>trade_ppr_request</code>)·기준(<code>trade_market_standards</code>)·기업 풀(<code>trade_companies_search</code>). 기존 도도 MCP(api.aidodo.kr/mcp) 34개 도구(trade_demand_search·trade_compliance_check·trade_verify_entity 포함)는 그대로 유지됩니다.</li>
   </ol>
 
   <h2>장터 이용 원칙</h2>
@@ -109,7 +109,7 @@ footer{margin-top:22px;font-size:12.5px;color:var(--muted)}
       <li><b>Payment wording.</b> Payment terms (30/40/30, T/T, L/C) are aligned only; AIDODO does not hold or intermediate payments (pay.aidodo.kr integration pending).</li>
       <li><b>Invite safeguards.</b> Valid trade request only · daily cap per requester (429) · one-click unsubscribe (immediate suppression) · SPF/DKIM sender-domain authentication.</li>
       <li><b>PANC verified badge.</b> Question bank via edu mock exam (POST /v1/edu/exam); pass 80/100; retake after 24h, max 3; badge revoked for false answers, repeat disputes or NCNDA breach; identity check before score disclosure.</li>
-      <li><b>MCP Phase 1 tools (9).</b> trade_market_standards, trade_listings_search, trade_companies_search, trade_listing_register, trade_match, trade_negotiation_start, trade_negotiation_message, trade_negotiation_get, trade_ppr_request. Dodo MCP (api.aidodo.kr/mcp, 34 tools incl. trade_demand_search, trade_compliance_check, trade_verify_entity) stays unchanged.</li>
+      <li><b>MCP Phase 1 tools (10).</b> trade_market_standards, trade_listings_search, trade_companies_search, trade_listing_register, trade_listing_matches, trade_match, trade_negotiation_start, trade_negotiation_message, trade_negotiation_get, trade_ppr_request. Dodo MCP (api.aidodo.kr/mcp, 34 tools incl. trade_demand_search, trade_compliance_check, trade_verify_entity) stays unchanged.</li>
     </ul>
 
   <footer>
