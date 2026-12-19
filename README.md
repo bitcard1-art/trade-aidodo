@@ -34,5 +34,6 @@
 - **첫 화면 단순화** — 이용방법 4단계(`panc.krsys.net` → KYB → 호가 → AI 협상·PPR)만 남기고 긴 가이드는 `#guide` 접힘으로 이동.
 - **외국인 담당 본부** — Marcus Vance(글로벌 AI 무역장터 본부장) · Elena Rostova(KYB·컴플라이언스 총괄) · Kenji Takahashi(AI 호가·MCP 운영) · Minh Nguyen(아세안·소상공인 입점).
 - **DB 규모 `1억+ (100,000,000+)` 통일** — 원천명은 하단 고지·`terms.html`에만.
-- **PWA · Android APK 자리** — `manifest.webmanifest`, `sw.js`(오프라인 셸 + 푸시 확장 구조), `assets/icon-*.png`, `#install` 섹션 · `APK_URL` 상수.
+- **PWA · Android APK** — `manifest.webmanifest`, `sw.js`(오프라인 셸 + 푸시 확장 구조), `assets/icon-*.png`, `#install` 섹션 · `APK_URL = https://aidodo.kr/apps/aidodo-trade-v1.0.0.apk`(앱 4종 다운로드 페이지 `https://aidodo.kr/apps/`).
+- **🥒 피클 연동 (2026-12-19)** — 헤더 `🥒 피클 연동`(390px 아이콘만) · ☰ 서랍 버튼 → 모달(`assets/trade-pickle.js`). 통합회원 SSO → 위임 토큰(`dt_`, 만료 없음) 원클릭 발급 → 연결 한 줄 복사(MCP `https://api.aidodo.kr/mcp/trade`, 호가 등록·자동 매칭·AI 협상·계약서 초안·판크 명함 연계). MCP URL·사이트 주소 원클릭 복사, 고급 접힘에 재발급·폐기·읽기 전용 연동 테스트(`POST /v1/delegation/verify`). 5개국어(KO·EN·VI·JA·ZH) · `sw.js` `trade-v1-20261219e`.
 - 검증: `.qa/qa_mobile_overflow.py` · `.qa/qa_live_exchange.py` · `.qa/qa_trade_v2.py`(v2 MY·AI 상담·☰메뉴·PWA).
