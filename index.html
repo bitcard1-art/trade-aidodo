@@ -1305,7 +1305,13 @@ Content-Type: application/json
   }
   function amPoolCard(ref, c){
     var cl = c.classification || {};
-    var seenCls = {}; var clsBits = [cl.category || c.category, cl.vertical, cl.industry, cl.sub_industry, cl.b2b_group, cl.ksic ? "KSIC " + cl.ksic : null].filter(Boolean).filter(function(x){ var k = String(x).toLowerCase().replace(/\s+/g, ""); if (seenCls[k]) return false; seenCls[k] = true; return true; });
+    var catTxt = cl.category || c.category || ""; var seenCls = {}; var catKey = String(catTxt).toLowerCase().replace(/\s+/g, "");
+    // 카테고리에 이미 들어 있는 분류(업종·세부업종)는 접어서 중복을 줄인다 — vertical·KSIC·Overture 분류만 따로 보인다.
+    var clsBits = [catTxt].concat([cl.vertical, cl.ksic ? "KSIC " + cl.ksic : null, cl.b2b_group, cl.business_type_label].filter(Boolean).filter(function(x){
+      var k = String(x).toLowerCase().replace(/\s+/g, "");
+      if (!k || seenCls[k] || (catKey && catKey.indexOf(k) >= 0)) return false;
+      seenCls[k] = true; return true;
+    })).filter(Boolean);
     var reasons = c.match_reasons || [];
     var badge = c.kyb_verified ? '<span class="pill green">' + esc(t("badgeAi")) + '</span>' : '<span class="pill gray">' + esc(t("badgeUnverified")) + '</span>';
     var act = c.invite_only

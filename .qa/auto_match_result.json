@@ -13,7 +13,7 @@
     {
       "name": "1440 품목 분류(HS 3304 · k_beauty) 표시",
       "ok": true,
-      "detail": "✕\n🤖 AI 자동 매칭 후보\n\n등록한 호가를 우리 AI가 자동으로 탐색·매칭한 결과입니다 — ① 장터의 반대쪽 활성 호가(매칭 점수·사유) ② 1억+ 글로벌 통합 DB 초대 후보(기존 업종 분류·HS 품목 분류·국가 기준). 점수는 사전 일치도이며 계약이 아닙니다.\n\nTL-20261219-D0E1\nQA K-뷰티 수분 크림 OEM 공급\n모집 중\n화장품 크림\n"
+      "detail": "✕\n🤖 AI 자동 매칭 후보\n\n등록한 호가를 우리 AI가 자동으로 탐색·매칭한 결과입니다 — ① 장터의 반대쪽 활성 호가(매칭 점수·사유) ② 1억+ 글로벌 통합 DB 초대 후보(기존 업종 분류·HS 품목 분류·국가 기준). 점수는 사전 일치도이며 계약이 아닙니다.\n\nTL-20261219-3E78\nQA K-뷰티 수분 크림 OEM 공급\n모집 중\n화장품 크림\n"
     },
     {
       "name": "1440 DB 후보 카드가 표시된다(실제 정적 중소기업 스냅샷)",
@@ -38,12 +38,12 @@
     {
       "name": "API supply 상세에 auto_match 저장 요약",
       "ok": true,
-      "detail": "{'version': '1.0.0', 'generated_at': '2026-12-19T00:24:18.404Z', 'listing_ref': 'TL-20261219-D0E1', 'kind': 'supply', 'listing_classification': {'hs_code': '3304', 'hs_name_ko': '화장품·기초화장품(스킨케어)', 'vertical': 'k_beauty'}, 'marketplace_count': 0, 'pool_count': 6, 'pool_status': 'ok', 'top_marketplace"
+      "detail": "{'version': '1.0.0', 'generated_at': '2026-12-19T00:29:50.120Z', 'listing_ref': 'TL-20261219-3E78', 'kind': 'supply', 'listing_classification': {'hs_code': '3304', 'hs_name_ko': '화장품·기초화장품(스킨케어)', 'vertical': 'k_beauty'}, 'marketplace_count': 0, 'pool_count': 6, 'pool_status': 'ok', 'top_marketplace"
     },
     {
       "name": "1440 구매 요청 등록 → 반대쪽 활성 호가 매칭 카드 표시",
       "ok": true,
-      "detail": "✕\n🤖 AI 자동 매칭 후보\n\n등록한 호가를 우리 AI가 자동으로 탐색·매칭한 결과입니다 — ① 장터의 반대쪽 활성 호가(매칭 점수·사유) ② 1억+ 글로벌 통합 DB 초대 후보(기존 업종 분류·HS 품목 분류·국가 기준). 점수는 사전 일치도이며 계약이 아닙니다.\n\nTL-20261219-8F3E\nQA cosmetics cream moisturizer 600 pcs buyer\n모집 중\ncosmetics cream moisturizer\n미인증(초대 대상)\n장터 호가 1건 · 1억+ DB 초대 후보 6건\n품목 분류: HS 3304 화장"
+      "detail": "✕\n🤖 AI 자동 매칭 후보\n\n등록한 호가를 우리 AI가 자동으로 탐색·매칭한 결과입니다 — ① 장터의 반대쪽 활성 호가(매칭 점수·사유) ② 1억+ 글로벌 통합 DB 초대 후보(기존 업종 분류·HS 품목 분류·국가 기준). 점수는 사전 일치도이며 계약이 아닙니다.\n\nTL-20261219-C0E1\nQA cosmetics cream moisturizer 600 pcs buyer\n모집 중\ncosmetics cream moisturizer\n미인증(초대 대상)\n장터 호가 1건 · 1억+ DB 초대 후보 6건\n품목 분류: HS 3304 화장"
     },
     {
       "name": "1440 매칭 사유 표시(HS·검증 등)",
@@ -88,7 +88,7 @@
     {
       "name": "390 DB 후보 [거래 요청·초대] → 근거 거래 요청 자동 선택",
       "ok": true,
-      "detail": "TL-20261219-8F3E"
+      "detail": "TL-20261219-C0E1"
     },
     {
       "name": "390 모바일 초대 모달 가로 넘침 0px",
