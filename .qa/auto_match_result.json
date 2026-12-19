@@ -1,0 +1,154 @@
+{
+  "checks": [
+    {
+      "name": "1440 공급 등록 직후 AI 자동 매칭 후보 모달 자동 열림",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1440 1억+ DB 초대 후보 섹션 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1440 품목 분류(HS 3304 · k_beauty) 표시",
+      "ok": true,
+      "detail": "✕\n🤖 AI 자동 매칭 후보\n\n등록한 호가를 우리 AI가 자동으로 탐색·매칭한 결과입니다 — ① 장터의 반대쪽 활성 호가(매칭 점수·사유) ② 1억+ 글로벌 통합 DB 초대 후보(기존 업종 분류·HS 품목 분류·국가 기준). 점수는 사전 일치도이며 계약이 아닙니다.\n\nTL-20261219-D0E1\nQA K-뷰티 수분 크림 OEM 공급\n모집 중\n화장품 크림\n"
+    },
+    {
+      "name": "1440 DB 후보 카드가 표시된다(실제 정적 중소기업 스냅샷)",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "1440 DB 후보는 '초대 후보'로 표시(자동 발송 없음 안내)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1440 모달 가로 넘침 0px",
+      "ok": true,
+      "detail": "{'doc': 0, 'vw': 1440, 'modal': 0, 'modalVisible': True}"
+    },
+    {
+      "name": "1440 문서 가로 넘침 0px",
+      "ok": true,
+      "detail": "{'doc': 0, 'vw': 1440, 'modal': 0, 'modalVisible': True}"
+    },
+    {
+      "name": "API supply 상세에 auto_match 저장 요약",
+      "ok": true,
+      "detail": "{'version': '1.0.0', 'generated_at': '2026-12-19T00:24:18.404Z', 'listing_ref': 'TL-20261219-D0E1', 'kind': 'supply', 'listing_classification': {'hs_code': '3304', 'hs_name_ko': '화장품·기초화장품(스킨케어)', 'vertical': 'k_beauty'}, 'marketplace_count': 0, 'pool_count': 6, 'pool_status': 'ok', 'top_marketplace"
+    },
+    {
+      "name": "1440 구매 요청 등록 → 반대쪽 활성 호가 매칭 카드 표시",
+      "ok": true,
+      "detail": "✕\n🤖 AI 자동 매칭 후보\n\n등록한 호가를 우리 AI가 자동으로 탐색·매칭한 결과입니다 — ① 장터의 반대쪽 활성 호가(매칭 점수·사유) ② 1억+ 글로벌 통합 DB 초대 후보(기존 업종 분류·HS 품목 분류·국가 기준). 점수는 사전 일치도이며 계약이 아닙니다.\n\nTL-20261219-8F3E\nQA cosmetics cream moisturizer 600 pcs buyer\n모집 중\ncosmetics cream moisturizer\n미인증(초대 대상)\n장터 호가 1건 · 1억+ DB 초대 후보 6건\n품목 분류: HS 3304 화장"
+    },
+    {
+      "name": "1440 매칭 사유 표시(HS·검증 등)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1440 원클릭 [AI 협상 시작] 버튼",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1440 구매 매칭 모달 가로 넘침 0px",
+      "ok": true,
+      "detail": "{'doc': 0, 'vw': 1440, 'modal': 0, 'modalVisible': True}"
+    },
+    {
+      "name": "1440 [AI 협상 시작] → 협상 모달 열림(라운드 접수)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 모바일 AI 자동 매칭 모달 — 호가 매칭·DB 후보 모두 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 모바일 [AI 협상 시작] 버튼 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "390 모바일 모달 가로 넘침 0px",
+      "ok": true,
+      "detail": "{'doc': 0, 'vw': 390, 'modal': 0, 'modalVisible': True}"
+    },
+    {
+      "name": "390 모바일 문서 가로 넘침 0px",
+      "ok": true,
+      "detail": "{'doc': 0, 'vw': 390, 'modal': 0, 'modalVisible': True}"
+    },
+    {
+      "name": "390 DB 후보 [거래 요청·초대] → 근거 거래 요청 자동 선택",
+      "ok": true,
+      "detail": "TL-20261219-8F3E"
+    },
+    {
+      "name": "390 모바일 초대 모달 가로 넘침 0px",
+      "ok": true,
+      "detail": "{'doc': 0, 'vw': 390, 'modal': 0, 'modalVisible': True}"
+    },
+    {
+      "name": "EN 전환 시 자동 매칭 모달 영문 표시",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API GET /listings/:ref/matches — 장터 호가 + DB 초대 후보 구분",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API 응답 marketplace_matches[0].kyb_verified 필드",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "API 응답 pool_candidates[0].invite_only·auto_outreach=false",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "원클릭으로 협상 1건 생성됨",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "QA 저장소는 로컬 파일 모드(라이브 Supabase 미사용)",
+      "ok": true,
+      "detail": "file"
+    },
+    {
+      "name": "자동 초대(이메일 발송) 없음 — invites_queued 0",
+      "ok": true,
+      "detail": "{'listings': 0, 'supply': 0, 'demand': 0, 'negotiations': 0, 'confirmed': 0, 'verified_partners': 0, 'pending_partners': 0, 'invites_queued': 0, 'sponsors_active': 0, 'sponsors_inquired': 0, 'suppressed': 0, 'test_rows': {'listings': 2, 'negotiations': 1, 'partners': 0, 'invites': 0, 'sponsors': 0}}"
+    },
+    {
+      "name": "콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "페이지 에러 0",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "fail": [],
+  "console_errors": [],
+  "page_errors": [],
+  "shots": [
+    "/workspace/downloads/trade-automatch-qa/1440_supply_automatch.png",
+    "/workspace/downloads/trade-automatch-qa/1440_demand_automatch.png",
+    "/workspace/downloads/trade-automatch-qa/1440_negotiation_opened.png",
+    "/workspace/downloads/trade-automatch-qa/390_automatch_modal.png",
+    "/workspace/downloads/trade-automatch-qa/390_invite_from_pool.png"
+  ]
+}

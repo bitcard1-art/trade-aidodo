@@ -196,6 +196,9 @@ async def run():
             await page.fill('#listingForm [name="contact_email"]', "kim@qa-cosmetics.example")
             await page.fill('#listingForm [name="panc_card_id"]', "panc-qa")
             await page.click('#listingForm button[type="submit"]')
+            # 🤖 등록 직후 AI 자동 매칭 후보 모달이 자동으로 열린다 — 확인 후 닫는다.
+            await page.wait_for_function("() => document.querySelector('#modalBox') && document.querySelector('#modalBox').textContent.includes('AI 자동 매칭 후보')", timeout=20000)
+            await page.click('#modalBox [data-modal-close]', timeout=10000)
             await wait_selector_count(page, "#supplyList .ob-row", 1)
             supply_text = await page.inner_text("#supplyList")
             check("공급 오퍼 등록 → 카드 표시", "QA K-beauty hydration cream OEM" in supply_text)
@@ -221,6 +224,9 @@ async def run():
             await page.fill('#listingForm [name="contact_email"]', "ana@qa-globex.example")
             await page.select_option('#listingForm [name="ai_assistant"]', "pickle")
             await page.click('#listingForm button[type="submit"]')
+            # 🤖 등록 직후 AI 자동 매칭 후보 모달 — 확인 후 닫고 아래 매칭 흐름으로 이어간다.
+            await page.wait_for_function("() => document.querySelector('#modalBox') && document.querySelector('#modalBox').textContent.includes('AI 자동 매칭 후보') && document.querySelectorAll('#modalBox [data-action=\"confirm-neg\"]').length >= 1", timeout=20000)
+            await page.click('#modalBox [data-modal-close]', timeout=10000)
             await wait_selector_count(page, "#demandList .ob-row", 1)
             check("구매 요청 등록 → 카드 표시", "QA buying cosmetics cream moisturizer" in await page.inner_text("#demandList"))
 

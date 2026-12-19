@@ -203,7 +203,7 @@
     {
       "name": "AI 시장 협상 개시 — 접수·라운드1",
       "ok": true,
-      "detail": "🔗 AI 시장 협상 TN-20261218-5818"
+      "detail": "🔗 AI 시장 협상 TN-20261219-5613"
     },
     {
       "name": "양쪽 AI 조합 라벨(제조사/바이어 판크×피클)",
@@ -218,7 +218,7 @@
     {
       "name": "역제안 후 라운드2 · AI 조건 조율",
       "ok": true,
-      "detail": "✕\n🔗 AI 시장 협상 TN-20261218-5818\n\n제조사 판크×피클 ↔ 바이어 판크×피클 시장 협상 — AI가 거래 조건(FOB/CIF 단가·MOQ·납기)과 결제 조건(선금/중도금/잔금·T/T·L/C·선적 전 검품)을 조율하고, 최종 승인은 양사 대표(사람)가 합니다.\n\n접수\nAI 조건 조율·역제안\n조건 합의\n양사 대표 PPR 최종 승인 대기\n확정\n🏭 제조사 (판크×피클)\nQA Cosmetics Co · cosmetics cream moisturizer TL-20261218-0783 미인증(초대 대상)\n↔\n🛍️ 바이어 (판크×피클)\nQA Globex Imports · cosmetics cream moisturizer TL-20261218-46EE 미인증(초대 대상)\nAI 조건 조율·역제안\n라운드 2\n제"
+      "detail": "✕\n🔗 AI 시장 협상 TN-20261219-5613\n\n제조사 판크×피클 ↔ 바이어 판크×피클 시장 협상 — AI가 거래 조건(FOB/CIF 단가·MOQ·납기)과 결제 조건(선금/중도금/잔금·T/T·L/C·선적 전 검품)을 조율하고, 최종 승인은 양사 대표(사람)가 합니다.\n\n접수\nAI 조건 조율·역제안\n조건 합의\n양사 대표 PPR 최종 승인 대기\n확정\n🏭 제조사 (판크×피클)\nQA Cosmetics Co · cosmetics cream moisturizer TL-20261219-D390 미인증(초대 대상)\n↔\n🛍️ 바이어 (판크×피클)\nQA Globex Imports · cosmetics cream moisturizer TL-20261219-9A68 미인증(초대 대상)\nAI 조건 조율·역제안\n라운드 2\n제"
     },
     {
       "name": "조건 합의 단계 도달",
@@ -253,7 +253,7 @@
     {
       "name": "실시간 협상·체결판 행 — 라운드·단계·PPR 칩",
       "ok": true,
-      "detail": "TN-20261218-5818\nR1 → R6\n확정\nconfirmed\n2026-12-18 22:32\ncosmetics cream moisturizer\n🏭 QA Cosmetics Co ↔ 🛍️ QA Globex Imports\nUSD 9.2 · FOB · MOQ 600 · 32 일 · TT · 30/40/30 · SGS 선적 전 검품\nR6 · 바이어 측 · 사람 담당자 · 메모 바이어 대표(Ana Ruiz) 최종 승인 완료\n🏭 ✅ 승인됨 (Youngdo Lee)\n🛍️ ✅ 승인됨 (Ana Ruiz)\n협상 열기 →"
+      "detail": "TN-20261219-5613\nR1 → R6\n확정\nconfirmed\n2026-12-19 00:25\ncosmetics cream moisturizer\n🏭 QA Cosmetics Co ↔ 🛍️ QA Globex Imports\nUSD 9.2 · FOB · MOQ 600 · 32 일 · TT · 30/40/30 · SGS 선적 전 검품\nR6 · 바이어 측 · 사람 담당자 · 메모 바이어 대표(Ana Ruiz) 최종 승인 완료\n🏭 ✅ 승인됨 (Youngdo Lee)\n🛍️ ✅ 승인됨 (Ana Ruiz)\n협상 열기 →"
     },
     {
       "name": "호가창 행 — 가격 하이라이트·깊이 바",
@@ -318,6 +318,7 @@
           "https://cs.aidodo.kr/",
           "https://pro.aidodo.kr/",
           "https://cloud.aidodo.kr/account/?site=trade&next=https%3A%2F%2Ftrade.aidodo.kr%2F%3Fmy%3D1",
+          "https://cloud.aidodo.kr/account/?site=trade",
           "https://panc.krsys.net/",
           "https://pay.aidodo.kr/",
           "https://api.aidodo.kr/v1/edu/status",
@@ -513,8 +514,8 @@
         "html_lang": "zh"
       }
     },
-    "neg_ref": "TN-20261218-5818",
-    "invite_source_listing": "TL-20261218-257D",
+    "neg_ref": "TN-20261219-5613",
+    "invite_source_listing": "TL-20261219-4159",
     "external_links_checked": 16,
     "test_listings_before_cleanup": 3,
     "test_rows_before_cleanup": {
@@ -562,7 +563,7 @@
     "web": true
   },
   "baseline": {
-    "store": "storage",
+    "store": "file",
     "counts": {
       "listings": 0,
       "supply": 0,

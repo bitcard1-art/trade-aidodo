@@ -4,7 +4,7 @@
 
 - 라이브: https://trade.aidodo.kr/ (GitHub Pages · CNAME trade.aidodo.kr)
 - API: https://api.aidodo.kr/v1/trade/* (`work/b2b-aidodo-api` · `src/trade/market*.js`)
-- MCP: https://api.aidodo.kr/mcp/trade (도구 7종) · 기존 도도 MCP https://api.aidodo.kr/mcp
+- MCP: https://api.aidodo.kr/mcp/trade (도구 10종 · AI 자동 매칭 `trade_listing_matches` 포함) · 기존 도도 MCP https://api.aidodo.kr/mcp
 - 언어: 한국어 · English · 日本語 · Tiếng Việt · 中文 (`?lang=ko|en|ja|vi|zh`)
 
 ## 장터 5대 운영 기준

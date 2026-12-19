@@ -13,6 +13,7 @@
         "trade_listings_search",
         "trade_companies_search",
         "trade_listing_register",
+        "trade_listing_matches",
         "trade_match",
         "trade_negotiation_start",
         "trade_negotiation_message",
