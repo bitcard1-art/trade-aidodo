@@ -62,6 +62,8 @@ AIDODO 글로벌 AI 무역장터(trade.aidodo.kr)는 세계 각국의 제조사 
 - `GET /v1/trade/listings?kind=supply|demand&q=&country=&hs=&recommended=1` · `POST /v1/trade/listings`
 - `POST /v1/trade/match {listing_ref}`
 - `GET /v1/trade/companies?q=&country=&recommended=1` — 1억+ 글로벌 통합 DB 풀(소상공인 포함)
+- `POST /v1/trade/go-open` (로그인) — 통합회원이 1.16억 DB에서 내 기업을 확인해 **AI 무역 쇼룸·자동 매칭·AI 협상 창구를 0원 즉시 오픈(Go!)** (입구 비용 0원 · 쇼룸 오픈·매칭·협상 창구 무료 · 성사 시에만 FOB 2~3% 비수탁)
+- `GET /v1/trade/my-showroom` (로그인) — 내 쇼룸 상태·자동 매칭 결과 조회 (`?refresh=1` 재계산)
 - `POST /v1/trade/partners/apply` — KYB 입점 신청
 - `POST /v1/trade/negotiations` · `GET /v1/trade/negotiations` · `GET /v1/trade/negotiations/:ref`
 - `POST /v1/trade/negotiations/:ref/messages` — 역제안·질의·조건 수락(terms_accept)

@@ -197,6 +197,8 @@
     "listing_detail": "GET /v1/trade/listings/:ref",
     "match": "POST /v1/trade/match {listing_ref}",
     "companies_search": "GET /v1/trade/companies?q=&country=&recommended=1 (includes 100M+ global integrated DB pool)",
+    "go_open_showroom": "POST /v1/trade/go-open (unified member SSO required) — confirm my company from the 100M+ DB and open my AI trade showroom + auto-matching + AI negotiation desk free (0 KRW entry)",
+    "my_showroom": "GET /v1/trade/my-showroom (SSO required; ?refresh=1 to recompute auto-match)",
     "kyb_apply": "POST /v1/trade/partners/apply",
     "negotiation_start": "POST /v1/trade/negotiations (idempotency_key)",
     "negotiation_get": "GET /v1/trade/negotiations/:ref",
