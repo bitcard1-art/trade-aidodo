@@ -1,8 +1,9 @@
 /*!
- * AIDODO brand identity v1.0.0 (2026-12-21)
+ * AIDODO brand identity v1.0.1 (2026-12-21) — static logo in HTML, JS only binds modal/slogan
+ * v1.0.1: 정적 로고(img.aidodo-brand-img) 중복 삽입 방지 + 클릭 모달 연결
  * — 두 톤 오렌지 DO(∞) 로고 · 공식 슬로건 "당신과 함께 갑니다." · 로고의 의미 모달(5개국어)
  * 파일: /assets/aidodo-brand.js · /assets/aidodo-logo-mark.png · /assets/aidodo-logo-full.png
- * 사용: 모든 페이지 </body> 직전 <script src="/assets/aidodo-brand.js?v=20261221a" defer></script>
+ * 사용: 모든 페이지 </body> 직전 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
  *       대표 허브의 본문 브랜드 섹션은 script 에 data-brand-story="1" 을 준다.
  */
 (function () {
@@ -10,7 +11,7 @@
   if (window.__aidodoBrandLoaded) return;
   window.__aidodoBrandLoaded = true;
 
-  var VER = '1.0.0';
+  var VER = '1.0.1';
   var SCRIPT_EL = document.currentScript;
   var LOGO_MARK = '/assets/aidodo-logo-mark.png';
   var LOGO_FULL = '/assets/aidodo-logo-full.png';
@@ -408,10 +409,19 @@
   function upgradeBrand(elx) {
     if (!elx || elx.getAttribute('data-aidodo-branded') === '1') return;
     elx.setAttribute('data-aidodo-branded', '1');
-    var old = elx.querySelector('.brand-mark, .brand-dot, .pl-logo');
-    var img = markImg();
-    if (old) { old.parentNode.replaceChild(img, old); }
-    else { elx.insertBefore(img, elx.firstChild); }
+    /* 2026-12-21: 로고를 HTML에 정적으로 박아 두었다(첫 프레임부터 새 로고).
+       이미 정적 img 가 있으면 다시 만들지 않고 클릭 모달만 연결한다. */
+    var img = elx.querySelector('img.aidodo-brand-img');
+    if (!img) {
+      var old = elx.querySelector('.brand-mark, .brand-dot, .pl-logo, .logo, .mark');
+      img = markImg();
+      if (old) { old.parentNode.replaceChild(img, old); }
+      else { elx.insertBefore(img, elx.firstChild); }
+    } else {
+      if (!img.hasAttribute('role')) img.setAttribute('role', 'button');
+      if (!img.hasAttribute('tabindex')) img.setAttribute('tabindex', '0');
+      if (img.getAttribute('alt') === null) img.setAttribute('alt', '');
+    }
     // cs.aidodo.kr: .brand 안에 h1 + p 가 세로로 쌓여 있음 → 텍스트 묶음으로 감싸 로고 옆에 세운다
     var h1 = elx.querySelector(':scope > h1');
     if (h1) {
