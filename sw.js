@@ -5,7 +5,7 @@
  * - Bump VERSION whenever shell files change so old caches are dropped.
  * - Push: a future server can POST to a push service; this worker shows the notification and opens the deep link.
  */
-const VERSION = 'trade-v1-20261220goopen';
+const VERSION = 'trade-v1-20261221brand1';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -22,6 +22,9 @@ const SHELL = [
   '/assets/org/trade-kenji.webp',
   '/assets/org/trade-minh.webp',
   '/assets/trade-pickle.js',
+  '/assets/aidodo-brand.js?v=20261221a',
+  '/assets/aidodo-logo-mark.png',
+  '/assets/aidodo-logo-full.png',
   '/llms.txt'
 ];
 
