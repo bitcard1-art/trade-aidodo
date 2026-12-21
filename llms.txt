@@ -79,7 +79,7 @@ AIDODO 글로벌 AI 무역장터(trade.aidodo.kr)는 세계 각국의 제조사 
 
 ## AI · MCP 발견 파일
 
-- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
+- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.9.0 · 도구 44개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
 - 장터 전용 MCP: https://api.aidodo.kr/mcp/trade (도구 10종 — trade_market_standards·trade_listings_search 등) · 에이전트 카드: https://trade.aidodo.kr/.well-known/agent-card.json
 - MCP 발견 파일: https://trade.aidodo.kr/.well-known/mcp.json
 - AI 카탈로그: https://trade.aidodo.kr/ai-catalog.json · 공용 허브 카탈로그: https://aidodo.kr/ai-catalog.json
@@ -87,7 +87,7 @@ AIDODO 글로벌 AI 무역장터(trade.aidodo.kr)는 세계 각국의 제조사 
 - robots.txt: https://trade.aidodo.kr/robots.txt · sitemap.xml: https://trade.aidodo.kr/sitemap.xml
 - 개인정보처리방침: https://trade.aidodo.kr/privacy.html · 이용약관: https://trade.aidodo.kr/terms.html
 
-English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.8.0, 34 tools — incl. 5 PANC tools: panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status); site discovery file https://trade.aidodo.kr/.well-known/mcp.json; site AI catalog https://trade.aidodo.kr/ai-catalog.json; shared hub catalog https://aidodo.kr/ai-catalog.json; privacy https://trade.aidodo.kr/privacy.html; terms https://trade.aidodo.kr/terms.html.
+English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.9.0, 44 tools — incl. 5 PANC tools: panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status); site discovery file https://trade.aidodo.kr/.well-known/mcp.json; site AI catalog https://trade.aidodo.kr/ai-catalog.json; shared hub catalog https://aidodo.kr/ai-catalog.json; privacy https://trade.aidodo.kr/privacy.html; terms https://trade.aidodo.kr/terms.html.
 
 
 ## 운영 법인
