@@ -75,5 +75,14 @@
     "ai_catalog": "https://panc.krsys.net/ai-catalog.json",
     "well_known_mcp": "https://panc.krsys.net/.well-known/mcp.json"
   },
-  "updatedAt": "2026-12-21"
+  "updatedAt": "2026-12-21",
+  "registry": {
+    "id": "kr.aidodo/aidodo-trade-market-mcp",
+    "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
+    "latestPublishedVersion": "1.9.1",
+    "latestPublishedAt": "2026-12-21",
+    "status": "active",
+    "description": "AIDODO Global AI Trade Market: 10 tools - company search, RFQ offers, AI-to-AI negotiation."
+  },
+  "hubRegistryDescription": "AIDODO by KRSYS: 11 core platforms, 13 domains, 44 tools - GEO, trade, KAMF, PANC, Job, Pay."
 }
