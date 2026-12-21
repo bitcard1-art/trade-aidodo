@@ -97,11 +97,11 @@ English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.9.1, 44 tools �
 ## 면책
 AIDODO는 장터·AI 매칭 인프라 제공자이며 물품 대금·운임·관세를 수탁하지 않습니다. 가격·납기·계약은 확정 전이며 양사 대표의 최종 PPR 승인과 서명 계약으로만 효력이 있습니다. 가짜 거래·가짜 매물·가짜 별점은 없습니다. 지원 언어: 한국어 · English · 日本語 · Tiếng Việt · 中文.
 
-## PANC(판크) × AIDODO MCP 상호 연결 — 61명 AI 명함 (2026-12-21)
+## PANC(판크) × AIDODO MCP 상호 연결 — 100명 AI 명함 (2026-12-21)
 
-- **판크(PANC)** https://panc.krsys.net — 케이알시스의 AI 페르소나 명함. AIDODO 조직 61명의 공개 AI 명함(본부장·팀장·담당)이 있어 각 명함의 분신 AI에게 질문하고 연락처 남기기·미팅 요청을 할 수 있습니다.
+- **판크(PANC)** https://panc.krsys.net — 케이알시스의 AI 페르소나 명함. AIDODO 조직 100명(의장 포함 · AI 직원 99명, 기존 60 + 전문 영업 39)의 공개 AI 명함(본부장·팀장·담당·전문 영업)이 있어 각 명함의 분신 AI에게 질문하고 연락처 남기기·미팅 요청을 할 수 있습니다.
 - **AIDODO MCP** https://api.aidodo.kr/mcp — 외부 AI 비서는 공개·무토큰 도구 `panc_card_lookup`(명함 조회) · `panc_consult`(상담 접수) · `panc_meeting_request`(미팅 요청 — 명함 주인 수락 후 확정)로 판크 명함을 조회·상담·미팅 요청할 수 있습니다.
 - **PANC 발견 파일**: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt
 - PANC의 발견 파일도 MCP 엔드포인트로 https://api.aidodo.kr/mcp 를 안내합니다 — 외부 AI가 PANC를 찾아와 AIDODO MCP로 명함 조회·AI 상담·미팅 요청까지 이어지는 구조입니다.
 
-English: PANC (https://panc.krsys.net) is KRSYS's AI persona name card service — 61 public AIDODO organization cards (division heads, team leads, staff). External AI assistants reach the same cards through the AIDODO MCP server at https://api.aidodo.kr/mcp (public, token-free tools: panc_card_lookup, panc_consult, panc_meeting_request — meeting requests are confirmed only by the card owner). PANC discovery files: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt.
+English: PANC (https://panc.krsys.net) is KRSYS's AI persona name card service — 100 public AIDODO cards (chair + 99 AI staff incl. 39 specialist sales — division heads, team leads, staff). External AI assistants reach the same cards through the AIDODO MCP server at https://api.aidodo.kr/mcp (public, token-free tools: panc_card_lookup, panc_consult, panc_meeting_request — meeting requests are confirmed only by the card owner). PANC discovery files: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt.
