@@ -77,8 +77,30 @@ AIDODO 글로벌 AI 무역장터(trade.aidodo.kr)는 세계 각국의 제조사 
 🤖 **AI 자동 매칭·매핑**: 호가(ASK/BID)를 등록하면(POST /v1/trade/listings · MCP trade_listing_register) 우리 AI가 반대쪽 활성 호가와 1억+ 글로벌 통합 DB(기존 업종 분류 vertical·category·ksic·b2b_group·taxonomy · /v1/trade/hs 품목 분류 · 국가)를 자동으로 찾아 점수(0~100)·매칭 사유로 매핑합니다 — `GET /v1/trade/listings/:ref/matches` · MCP `trade_listing_matches`. 미인증 DB 후보는 초대 후보로만 제시하며 자동 발송하지 않습니다.
 **PPR 승인 도구는 없습니다 — 최종 승인은 사람 대표만.** 기존 도도 MCP: https://api.aidodo.kr/mcp
 
+## AI · MCP 발견 파일
+
+- MCP 엔드포인트: https://api.aidodo.kr/mcp (단일 공용 서버 도도 · v1.8.0 · 도구 34개 — PANC 5종(공개·무토큰, 설명 첫머리 AIDODO(아이도도) PANC: panc_card_lookup·panc_consult·panc_pre_negotiate·panc_meeting_request·panc_check_status) 포함)
+- 장터 전용 MCP: https://api.aidodo.kr/mcp/trade (도구 10종 — trade_market_standards·trade_listings_search 등) · 에이전트 카드: https://trade.aidodo.kr/.well-known/agent-card.json
+- MCP 발견 파일: https://trade.aidodo.kr/.well-known/mcp.json
+- AI 카탈로그: https://trade.aidodo.kr/ai-catalog.json · 공용 허브 카탈로그: https://aidodo.kr/ai-catalog.json
+- llms.txt: https://trade.aidodo.kr/llms.txt · llms-full.txt: https://trade.aidodo.kr/llms-full.txt
+- robots.txt: https://trade.aidodo.kr/robots.txt · sitemap.xml: https://trade.aidodo.kr/sitemap.xml
+- 개인정보처리방침: https://trade.aidodo.kr/privacy.html · 이용약관: https://trade.aidodo.kr/terms.html
+
+English: Single MCP endpoint https://api.aidodo.kr/mcp (Dodo, v1.8.0, 34 tools — incl. 5 PANC tools: panc_card_lookup, panc_consult, panc_pre_negotiate, panc_meeting_request, panc_check_status); site discovery file https://trade.aidodo.kr/.well-known/mcp.json; site AI catalog https://trade.aidodo.kr/ai-catalog.json; shared hub catalog https://aidodo.kr/ai-catalog.json; privacy https://trade.aidodo.kr/privacy.html; terms https://trade.aidodo.kr/terms.html.
+
+
 ## 운영 법인
 주식회사 케이알시스 (KRSYS Inc., https://www.krsys.net) · 사업자등록번호 214-87-82859 · 경기도 광명시 하안로 60, 광명SK테크노파크 B동 1008호 · 대표전화 1544-7668 · cs@krsys.net · 대표이사·의장 이영도(작가 리노)
 
 ## 면책
 AIDODO는 장터·AI 매칭 인프라 제공자이며 물품 대금·운임·관세를 수탁하지 않습니다. 가격·납기·계약은 확정 전이며 양사 대표의 최종 PPR 승인과 서명 계약으로만 효력이 있습니다. 가짜 거래·가짜 매물·가짜 별점은 없습니다. 지원 언어: 한국어 · English · 日本語 · Tiếng Việt · 中文.
+
+## PANC(판크) × AIDODO MCP 상호 연결 — 61명 AI 명함 (2026-12-21)
+
+- **판크(PANC)** https://panc.krsys.net — 케이알시스의 AI 페르소나 명함. AIDODO 조직 61명의 공개 AI 명함(본부장·팀장·담당)이 있어 각 명함의 분신 AI에게 질문하고 연락처 남기기·미팅 요청을 할 수 있습니다.
+- **AIDODO MCP** https://api.aidodo.kr/mcp — 외부 AI 비서는 공개·무토큰 도구 `panc_card_lookup`(명함 조회) · `panc_consult`(상담 접수) · `panc_meeting_request`(미팅 요청 — 명함 주인 수락 후 확정)로 판크 명함을 조회·상담·미팅 요청할 수 있습니다.
+- **PANC 발견 파일**: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt
+- PANC의 발견 파일도 MCP 엔드포인트로 https://api.aidodo.kr/mcp 를 안내합니다 — 외부 AI가 PANC를 찾아와 AIDODO MCP로 명함 조회·AI 상담·미팅 요청까지 이어지는 구조입니다.
+
+English: PANC (https://panc.krsys.net) is KRSYS's AI persona name card service — 61 public AIDODO organization cards (division heads, team leads, staff). External AI assistants reach the same cards through the AIDODO MCP server at https://api.aidodo.kr/mcp (public, token-free tools: panc_card_lookup, panc_consult, panc_meeting_request — meeting requests are confirmed only by the card owner). PANC discovery files: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json · https://panc.krsys.net/.well-known/mcp.json · https://panc.krsys.net/robots.txt.

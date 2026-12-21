@@ -54,5 +54,17 @@
     "panc_exam_passed",
     "dispute_count",
     "verification_badges"
-  ]
+  ],
+  "ai_catalog": "https://trade.aidodo.kr/ai-catalog.json",
+  "well_known_ai_catalog": "https://trade.aidodo.kr/.well-known/ai-catalog.json",
+  "ard": "https://trade.aidodo.kr/.well-known/ard.json",
+  "hub_catalog": "https://aidodo.kr/ai-catalog.json",
+  "hub_well_known_mcp": "https://aidodo.kr/.well-known/mcp.json",
+  "hub_llms_txt": "https://aidodo.kr/llms.txt",
+  "panc": {
+    "homepage": "https://panc.krsys.net",
+    "llms_txt": "https://panc.krsys.net/llms.txt",
+    "ai_catalog": "https://panc.krsys.net/ai-catalog.json",
+    "well_known_mcp": "https://panc.krsys.net/.well-known/mcp.json"
+  }
 }

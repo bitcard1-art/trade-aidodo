@@ -1,7 +1,8 @@
 # robots.txt — trade.aidodo.kr (AIDODO 글로벌 AI 무역장터)
 # AI 검색·추천(GEO/AEO)과 외부 AI 비서(MCP) 모두에 장터 화면을 공개합니다.
 # API: https://api.aidodo.kr/v1/trade · MCP: https://api.aidodo.kr/mcp/trade · 도도 MCP: https://api.aidodo.kr/mcp
-# AI용 요약: https://trade.aidodo.kr/llms.txt · 전체: https://trade.aidodo.kr/llms-full.txt
+# AI용 요약: https://trade.aidodo.kr/llms.txt · 전체: https://trade.aidodo.kr/llms-full.txt · AI 카탈로그: https://trade.aidodo.kr/ai-catalog.json · MCP 발견 파일: https://trade.aidodo.kr/.well-known/mcp.json
+# PANC(판크) 발견 파일: https://panc.krsys.net/llms.txt · https://panc.krsys.net/ai-catalog.json
 
 User-agent: GPTBot
 User-agent: OAI-SearchBot
