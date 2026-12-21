@@ -74,6 +74,7 @@ AIDODO 글로벌 AI 무역장터(trade.aidodo.kr)는 세계 각국의 제조사 
 
 ## MCP — api.aidodo.kr/mcp/trade (MCP 네이티브 AI 무역장터)
 표준 도구 10종: `trade_market_standards` · `trade_listings_search` · `trade_companies_search` · `trade_listing_register` · `trade_listing_matches` · `trade_match` · `trade_negotiation_start` · `trade_negotiation_message` · `trade_negotiation_get` · `trade_ppr_request`.
+- AIDODO 공용 MCP(도도) 슬림 무토큰 엔드포인트 3종(AI 디렉토리 제출용): https://api.aidodo.kr/mcp/public (10도구) · https://api.aidodo.kr/mcp/playmcp/desk (7도구) · https://api.aidodo.kr/mcp/playmcp/kamf (1도구). 이 무역장터 전용 서버는 https://api.aidodo.kr/mcp/trade (10도구) 그대로입니다. 고객지원: https://aidodo.kr/support
 🤖 **AI 자동 매칭·매핑**: 호가(ASK/BID)를 등록하면(POST /v1/trade/listings · MCP trade_listing_register) 우리 AI가 반대쪽 활성 호가와 1억+ 글로벌 통합 DB(기존 업종 분류 vertical·category·ksic·b2b_group·taxonomy · /v1/trade/hs 품목 분류 · 국가)를 자동으로 찾아 점수(0~100)·매칭 사유로 매핑합니다 — `GET /v1/trade/listings/:ref/matches` · MCP `trade_listing_matches`. 미인증 DB 후보는 초대 후보로만 제시하며 자동 발송하지 않습니다.
 **PPR 승인 도구는 없습니다 — 최종 승인은 사람 대표만.** 기존 도도 MCP: https://api.aidodo.kr/mcp
 
