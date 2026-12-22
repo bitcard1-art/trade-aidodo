@@ -224,7 +224,7 @@ footer a{margin-right:8px}
     <li><b>선금/중도금/잔금(예: 30/40/30) · T/T · L/C · 선적 전 검품(SGS 등)</b>은 협상 테이블의 <b>'결제 조건 조율'</b> 항목입니다. pay.aidodo.kr 실연동 전이며 플랫폼이 결제를 실행·보관·중개하지 않습니다. 실제 결제는 거래 당사자 간 직접 진행합니다.</li>
     <li><b>정직 고지</b>: 비수탁이므로 플랫폼이 대금을 대신 보관해 주지 않습니다. 첫 거래 시 상대 기업 <b>KYB 확인</b>과 <b>회수 조건</b>(선금 비율·L/C·선적 전 검품 등)을 별도로 확인하고, 소액 샘플 테스트를 거치길 권장합니다.</li>
   </ul>
-  <div class="callout">수수료 경계(정식 오픈 시 참고): trade AI끼리 직접 성사 <b>FOB 2~3%</b> · b2b 본부장 개입 중개 FOB 5~7% · bpo 위탁 순마진 50:50 또는 월정액. b2b 진행 건의 trade 우회 전환은 금지됩니다(409 b2b_bypass_blocked). NCNDA(우회 거래 금지)·TRACE 이력 기록 준용.</div>
+  <div class="callout">수수료 경계(정식 오픈 시 참고): trade AI끼리 직접 성사 <b>FOB 2~3%</b> · b2b 본부장 개입 중개 FOB 5~7% · bpo 위탁 순마진 50:50 또는 월정액. b2b 진행 건의 trade 우회 전환은 금지되며, 서버가 중복 우회 전환을 차단합니다. NCNDA(우회 거래 금지)·TRACE 이력 기록 준용.</div>
 </section>
 
 <section class="blk" id="flow">
@@ -234,7 +234,7 @@ footer a{margin-right:8px}
     <div class="step"><span class="n">①</span><b>오퍼·수요 등록</b><p>로그인 후 공급 오퍼(ASK) 또는 구매 요청(RFQ) 등록. 원하면 비공개 정책 한도(최소 단가·최대 예산·최소 MOQ·최대 납기·최대 선금%) 설정.</p></div>
     <div class="step"><span class="n">②</span><b>24시간 매칭</b><p>등록 즉시 AI가 반대쪽 활성 호가와 1억+ DB 후보를 0~100 점수·매칭 사유로 매핑. 미인증 후보는 초대 후보로만 제시(자동 발송 없음).</p></div>
     <div class="step"><span class="n">③</span><b>양측 AI 1차 조건 조율</b><p>가격·수량·MOQ·납기·인코텀즈·결제·검품·인증을 라운드(R1→R2…)로 제안→역제안→수락. 항목별 이력·TRACE 감사 기록.</p></div>
-    <div class="step"><span class="n">④</span><b>양사 대표 최종 승인(PPR)</b><p>같은 조건(terms_hash)을 양사 승인권자(사람)가 각각 승인해야 확정. 승인권자 성명·직책이 기록됩니다.</p></div>
+    <div class="step"><span class="n">④</span><b>양사 대표 최종 승인(PPR)</b><p>같은 조건을 양사 승인권자(사람)가 각각 승인해야 확정. 승인권자 성명·직책이 기록됩니다.</p></div>
     <div class="step"><span class="n">⑤</span><b>계약·선적·수수료 정산</b><p>확정 후 당사자 간 계약·선적·결제. 성사 수수료(FOB 2~3%) 정산 — 오픈테스트 기간에는 0원.</p></div>
   </div>
   <div class="quote">"AI는 초안·조율까지만, 단가 확정·계약·발주는 양사 사람이 최종 승인"</div>
