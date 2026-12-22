@@ -159,6 +159,25 @@
 
     function t() { return I18N[state.lang] || I18N.ko; }
 
+    function hasHangul(s) { return /[\uAC00-\uD7A3]/.test(String(s || '')); }
+
+    // 비한국어(en/ja/vi/zh) 화면에서는 영문/로마자 이름·직함을 쓴다(한국어 화면은 기존 실명·직함 그대로).
+    function agentName(a) {
+      if (!a) return '';
+      if (state.lang === 'ko') return a.display_name || a.name || a.slug || '';
+      if (a.display_name_en) return a.display_name_en;
+      var n = a.display_name || a.name || '';
+      return hasHangul(n) ? (a.slug || '') : (n || a.slug || '');
+    }
+
+    function agentRole(a) {
+      if (!a) return '';
+      if (state.lang === 'ko') return a.role_title || '';
+      if (a.role_title_en) return a.role_title_en;
+      var r = a.role_title || '';
+      return hasHangul(r) ? '' : r;
+    }
+
     function countryName(code) {
       var fb = '';
       if (state.data && state.data.countries) {
@@ -235,7 +254,7 @@
       opts.forEach(function (opt, i) {
         var o = document.createElement('option');
         o.value = String(i);
-        o.textContent = opt.vertical || '';
+        o.textContent = (state.lang !== 'ko' && opt.vertical_en) ? opt.vertical_en : (opt.vertical || '');
         sel.appendChild(o);
       });
       sel.value = state.vIndex >= 0 && opts[state.vIndex] ? String(state.vIndex) : '';
@@ -262,8 +281,8 @@
       return {
         cls: 'af-card--head',
         badge: t().head,
-        name: h.name || (a && a.display_name) || '',
-        role: (a && a.role_title) || '',
+        name: state.lang === 'ko' ? (h.name || (a && agentName(a)) || '') : ((a && agentName(a)) || h.name_en || ''),
+        role: agentRole(a),
         cardUrl: h.card_url || (a && a.card_url) || ''
       };
     }
@@ -276,8 +295,8 @@
       return {
         cls: 'af-card--country',
         badge: t().countryHead + ' · ' + countryName(code),
-        name: ch.name,
-        role: (a && a.role_title) || '',
+        name: state.lang === 'ko' ? ch.name : ((a && agentName(a)) || ch.name_en || (hasHangul(ch.name) ? countryName(code) : ch.name)),
+        role: agentRole(a),
         cardUrl: ch.card_url || ('https://panc.krsys.net/c/' + ch.card_id)
       };
     }
@@ -287,8 +306,8 @@
       return {
         cls: extraCls || '',
         badge: badge || t().rep,
-        name: a.display_name || a.name || a.slug || '',
-        role: a.role_title || '',
+        name: agentName(a),
+        role: agentRole(a),
         cardUrl: a.card_url || ('https://panc.krsys.net/c/' + a.card_id)
       };
     }
