@@ -1,0 +1,106 @@
+{
+ "checks": [
+  {
+   "name": "/kr/ → ?mode=domestic 리다이렉트 · 국내 모드로 열림",
+   "ok": true,
+   "detail": "{'url': 'http://127.0.0.1:8137/?api=http%3A%2F%2F127.0.0.1%3A8799&mode=domestic&lang=ko', 'visible': True}"
+  },
+  {
+   "name": "SSO 세션 모의 → 로그인 상태 UI",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "국내 등록 모달 — 국내 전용 폼 · HS/인코텀즈 숨김 · 통화 KRW 고정(비활성)",
+   "ok": true,
+   "detail": "{'open': True, 'mode': 'domestic', 'currencyDisabled': True, 'currencyOptions': ['KRW'], 'hasHs': False, 'hasIncoterms': False}"
+  },
+  {
+   "name": "상품유형 5종 — 가공식품·축산물·수산물 비활성 + '2호 확장 준비 중'",
+   "ok": true,
+   "detail": "[{'v': '농산물', 'd': False, 't': '농산물'}, {'v': '단순처리 농산물', 'd': False, 't': '단순처리 농산물'}, {'v': '가공식품', 'd': True, 't': '가공식품 (2호 확장 준비 중)'}, {'v': '축산물', 'd': True, 't': '축산물 (2호 확장 준비 중)'}, {'v': '수산물', 'd': True, 't': '수산물 (2호 확장 준비 중)'}]"
+  },
+  {
+   "name": "국내 필수 필드 — 사업자등록번호 10자리·원산지 입력칸 · 당사자 아님 고지 · 세금계산서/직배송 안내",
+   "ok": true,
+   "detail": "{'hasBiz': True, 'hasOriginText': True, 'hasNotParty': True, 'hasFee': True}"
+  },
+  {
+   "name": "쌀 입력 시 양곡표시 블록 표시 · 단순처리 선택 시 면제 확인 체크 표시",
+   "ok": true,
+   "detail": "{'riceBefore': True, 'riceAfter': False, 'riceBack': True, 'simpleBefore': True, 'simpleAfter': False}"
+  },
+  {
+   "name": "ack 없이 제출 → 원산지 고지 안내 모달로 유도(등록 차단)",
+   "ok": true,
+   "detail": "{'modal': '✕\\n🆓 오픈테스트 기간 무료 — 이용료 0원 · 수수료 0% · 결제 없음. 표시된 요금·요율은 정식 오픈 시 적용 예정(참고)입니다.\\n원산지', 'hasOm': True, 'toast': '국내 상품을 등록하려면 원산지 표시제도 고지를 먼저 확인해 주세요.'}"
+  },
+  {
+   "name": "확인 저장 → ack_id 저장",
+   "ok": true,
+   "detail": "{'version': 'origin-notice-2026-10-22-v1', 'ack_id': 3, 'acked_at': '2026-12-24T08:56:05.400Z', 'notice_hash': 'ce043e44b8dde02001a560808ed1bc9d0cc212a653de15a9c3dbe1d2c3df098f'}"
+  },
+  {
+   "name": "등록 모달에 ack_id 자동 연결",
+   "ok": true,
+   "detail": "{'ack': {'version': 'origin-notice-2026-10-22-v1', 'ack_id': 3, 'acked_at': '2026-12-24T08:56:05.400Z', 'notice_hash': 'ce043e44b8dde02001a560808ed1bc9d0cc212a653de15a9c3dbe1d2c3df098f'}, 'hidden': '3'}"
+  },
+  {
+   "name": "POST /v1/trade/listings 본문 — market_mode=domestic · currency=KRW · origin_text · biz_no(숫자 10자리) · tax_invoice",
+   "ok": true,
+   "detail": "{'market_mode': 'domestic', 'origin_notice_ack_id': 3, 'kind': 'supply', 'title': '국내산 깻잎 1kg 상', 'product': '깻잎', 'item_category': '농산물', 'origin_text': '국내산(전남 여수)', 'unit': '1kg 박스', 'moq_qty': 10, 'fob_unit_price': 8000, 'lead_time_days': 1, 'dest_region': '서울 마포구', 'biz_no': '1234567890', 'delivery_method': '화물', 'delivery_fee_by': 'supplier', 'inspection_standard': '신선도·잎 크기·중량', 'company_name': '여수깻잎영농조합', 'contact_name': '박농부', 'contact_email': 'park@yeosu-perilla.kr', 'ai_assistant': 'p"
+  },
+  {
+   "name": "국내 등록 201 — 호가창에 표시(원·원산지·상품유형 · FOB/HS 없음)",
+   "ok": true,
+   "detail": "{'count': 1, 'found': True, 'text': '8,000원 | / 1kg 박스 | TL-20261224-66E0 | 모집 중 | 국내산 깻잎 1kg 상 | 깻잎 · 농산물 | MOQ 10 1kg 박스 | 납기 1 일 | 원산지 국내산(전남 여수) | 미인증(초대 대상) | 여수깻잎영농조합 · KR | 매칭 보기 | AI 협상 시작', 'modalClosed': False, 'toast': '등록 완료 — 접수번호 TL-20261224-66E0 · 미인증(초대 대상)'}"
+  },
+  {
+   "name": "국외 전환 후 등록 모달 — 기존 글로벌 폼 그대로(HS·인코텀즈·통화 선택)",
+   "ok": true,
+   "detail": "{'mode': None, 'hasHs': True, 'hasInc': True, 'curOpts': ['USD', 'EUR', 'KRW', 'JPY', 'CNY', 'VND']}"
+  },
+  {
+   "name": "콘솔 오류 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "페이지 오류 0건",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "fail": [],
+ "console_errors": [],
+ "page_errors": [],
+ "post": [
+  {
+   "market_mode": "domestic",
+   "origin_notice_ack_id": 3,
+   "kind": "supply",
+   "title": "국내산 깻잎 1kg 상",
+   "product": "깻잎",
+   "item_category": "농산물",
+   "origin_text": "국내산(전남 여수)",
+   "unit": "1kg 박스",
+   "moq_qty": 10,
+   "fob_unit_price": 8000,
+   "lead_time_days": 1,
+   "dest_region": "서울 마포구",
+   "biz_no": "1234567890",
+   "delivery_method": "화물",
+   "delivery_fee_by": "supplier",
+   "inspection_standard": "신선도·잎 크기·중량",
+   "company_name": "여수깻잎영농조합",
+   "contact_name": "박농부",
+   "contact_email": "park@yeosu-perilla.kr",
+   "ai_assistant": "panc+pickle",
+   "currency": "KRW",
+   "tax_invoice": {
+    "issued": true
+   }
+  }
+ ],
+ "ok": true
+}

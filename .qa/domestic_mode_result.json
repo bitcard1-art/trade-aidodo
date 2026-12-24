@@ -1,0 +1,287 @@
+{
+ "web": "http://127.0.0.1:8137/index.html",
+ "api": "http://127.0.0.1:8799",
+ "checks": [
+  {
+   "name": "1440×900 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "1440 국내 모드 진입 — 배너·국내 패널·1차 품목 안내·당사자 아님 고지 표시",
+   "ok": true,
+   "detail": "{'noticeVisible': True, 'panelVisible': True, 'hintVisible': True, 'notPartyVisible': True, 'domPressed': 'true', 'glbPressed': 'false', 'domText': '🇰🇷 국내 거래', 'glbText': '🌐 해외 거래', 'banner': '🇰🇷\\n원산지 표시 안내\\n\\n원산지 표시 안내 — 농수산물·농수산가공품을 판매하는 입점자는 원산지 표시 의무가 있습니다. 표시 대상·방법, 거짓표시 금지와 제재를 확인해 주세요.\\n\\n안내문 전문 보기\\n확인했습니다\\n\\n근거: 농수산물의 원산지 표시 등에 관한 법률 제6조⑥ · 시행규칙 제4조의2 (2026-10-22 시행) · 미고지 과태료 1차 100만·2차 2"
+  },
+  {
+   "name": "1440 상단 토글 — 🇰🇷 국내 거래 aria-pressed=true · 🌐 해외 거래 false",
+   "ok": true,
+   "detail": "{'noticeVisible': True, 'panelVisible': True, 'hintVisible': True, 'notPartyVisible': True, 'domPressed': 'true', 'glbPressed': 'false', 'domText': '🇰🇷 국내 거래', 'glbText': '🌐 해외 거래', 'banner': '🇰🇷\\n원산지 표시 안내\\n\\n원산지 표시 안내 — 농수산물·농수산가공품을 판매하는 입점자는 원산지 표시 의무가 있습니다. 표시 대상·방법, 거짓표시 금지와 제재를 확인해 주세요.\\n\\n안내문 전문 보기\\n확인했습니다\\n\\n근거: 농수산물의 원산지 표시 등에 관한 법률 제6조⑥ · 시행규칙 제4조의2 (2026-10-22 시행) · 미고지 과태료 1차 100만·2차 2"
+  },
+  {
+   "name": "1440 원산지 고지 배너 문안 (상시 게시)",
+   "ok": true,
+   "detail": "🇰🇷\n원산지 표시 안내\n\n원산지 표시 안내 — 농수산물·농수산가공품을 판매하는 입점자는 원산지 표시 의무가 있습니다. 표시 대상·방법, 거짓표시 금지와 제재를 확인해 주세요.\n\n안내문 전문 보기\n확인했습니다\n\n근거: 농수산물의 원산지 표시 등에 관한 법률 제6조⑥ · 시행규칙 제4조의2"
+  },
+  {
+   "name": "1440 국내 패널 — KRW 고정 · 사업자등록번호 10자리 · 세금계산서 · 직배송 · 양파·깻잎·쌀",
+   "ok": true,
+   "detail": "국내 거래 — 원화(KRW)로 사고팔고, 세금계산서로 정산합니다.\n\n통화 KRW 고정\n사업자등록번호 10자리\n세금계산서\n공급자 직배송\n1차 오픈 품목\n농산물 3종 — 양파 · 깻잎 · 쌀 우선 개방 · 가공식품·축산물·수산물은 2호 확장 준비 중\n\n입점·매칭·협상은 무료입니다. 거래가 성사됐을 때만 성사 금액의 1.5%(공급자 부담)를 받고, 한 공급자에 "
+  },
+  {
+   "name": "1440 'AIDODO는 거래 당사자가 아닙니다' 고지 + 전자상거래법 제20조①",
+   "ok": true,
+   "detail": "AIDODO는 거래 당사자가 아닙니다 AIDODO는 거래 당사자가 아닌 중개자입니다. 대금과 배송을 보관·실행하지 않습니다. 조건 합의와 기록만 남깁니다.\n전자상거래 등에서의 소비자보호에 관한 법률 제20조① · 판매자 신원(법인명·대표자·주소·연락처)은 상품 정보에서 확인합니다."
+  },
+  {
+   "name": "1440 1차 오픈 품목 안내 — 가공식품·축산물·수산물은 2호 확장 준비 중",
+   "ok": true,
+   "detail": "🇰🇷 국내 거래 1차 오픈 품목은 농산물 3종(양파·깻잎·쌀)입니다. 가공식품·축산물·수산물은 2호 확장 준비 중입니다."
+  },
+  {
+   "name": "1440×900 가로 넘침 0px (scrollWidth == innerWidth)",
+   "ok": true,
+   "detail": "{'vw': 1440, 'sw': 1440, 'bsw': 1440, 'bad': []}"
+  },
+  {
+   "name": "1440×900 화면 밖 넘침 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440 토글 헤더 안(오른쪽 경계 ≤ viewport)",
+   "ok": true,
+   "detail": "{'modeTop': 11, 'modeRight': 789, 'brandTop': 12, 'brandBottom': 46, 'hdrBottom': 59, 'vw': 1440}"
+  },
+  {
+   "name": "1440 국내 신규 카피 금지어 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "1440 스크린샷 저장 /workspace/downloads/trade-domestic-toggle-1440.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440 5개국어 i18n 키 깨짐 0건 (국내 요소)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "1440 en 자연스러운 현지화 (Domestic/Global)",
+   "ok": true,
+   "detail": "🇰🇷\nDomestic (KR)\n🌐\nGlobal trade | Domestic trade — buy and sell in KRW and settle by tax invoice.\n\nCurrency fixed to KRW"
+  },
+  {
+   "name": "1440 전문 모달 — 제6조⑥ 고지 전문 + 판매자 준수 문구",
+   "ok": true,
+   "detail": "✕\n🆓 오픈테스트 기간 무료 — 이용료 0원 · 수수료 0% · 결제 없음. 표시된 요금·요율은 정식 오픈 시 적용 예정(참고)입니다.\n원산지 표시제도 고지 (원산지표시법 제6조⑥)\n\n국내 거래 상품을 등록하기 전에 아래 고지 전문을 확인하고 「확인했습니다」에 체크해 주세요. 확인 이력"
+  },
+  {
+   "name": "1440 체크 없이 저장 시 ack 저장 안 됨",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "1440 확인 저장 → ack_id 발급·localStorage 보관",
+   "ok": true,
+   "detail": "{'version': 'origin-notice-2026-10-22-v1', 'ack_id': 1, 'acked_at': '2026-12-24T08:55:50.329Z', 'notice_hash': 'ce043e44b8dde02001a560808ed1bc9d0cc212a653de15a9c3dbe1d2c3df098f'}"
+  },
+  {
+   "name": "1440 저장 후 배너 체크·확인 완료 표시 · 모달 닫힘",
+   "ok": true,
+   "detail": "{'checked': True, 'done': '✓ 확인 완료 · 2026-12-24', 'doneHidden': False, 'modalOpen': False}"
+  },
+  {
+   "name": "1440 국외 전환 — 국내 전용 UI 숨김 · 🌐 해외 거래 눌림 · URL ?mode=global",
+   "ok": true,
+   "detail": "{'n': True, 'p': True, 'k': True, 'dp': 'false', 'gp': 'true', 'url': 'http://127.0.0.1:8137/index.html?api=http%3A%2F%2F127.0.0.1%3A8799&mode=global&lang=ko', 'ls': 'global', 'mode': 'global'}"
+  },
+  {
+   "name": "1440 국외 전환 시 목록 조회 market_mode=global",
+   "ok": true,
+   "detail": "['1440:http://127.0.0.1:8799/v1/trade/listings?market_mode=global&limit=50']"
+  },
+  {
+   "name": "1440 국내 복귀 — 국내 UI 재표시 · URL ?mode=domestic · ack 체크 유지",
+   "ok": true,
+   "detail": "{'n': True, 'p': True, 'k': True, 'dp': 'true', 'gp': 'false', 'url': 'http://127.0.0.1:8137/index.html?api=http%3A%2F%2F127.0.0.1%3A8799&mode=domestic&lang=ko', 'ls': 'domestic', 'mode': 'domestic', 'ackChecked': True}"
+  },
+  {
+   "name": "1440 국내 복귀 시 목록 조회 market_mode=domestic",
+   "ok": true,
+   "detail": "['1440:http://127.0.0.1:8799/v1/trade/listings?market_mode=global&limit=50', '1440:http://127.0.0.1:8799/v1/trade/listings?market_mode=domestic&limit=50']"
+  },
+  {
+   "name": "1440 국내 모드 등록 버튼 — 게이트 모달 정상(비로그인)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "1440 토글 왕복 후 가로 넘침 0px",
+   "ok": true,
+   "detail": "{'vw': 1440, 'sw': 1440, 'bsw': 1440, 'bad': []}"
+  },
+  {
+   "name": "390×844 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "390 국내 모드 진입 — 배너·국내 패널·1차 품목 안내·당사자 아님 고지 표시",
+   "ok": true,
+   "detail": "{'noticeVisible': True, 'panelVisible': True, 'hintVisible': True, 'notPartyVisible': True, 'domPressed': 'true', 'glbPressed': 'false', 'domText': '🇰🇷 국내 거래', 'glbText': '🌐 해외 거래', 'banner': '🇰🇷\\n원산지 표시 안내\\n\\n원산지 표시 안내 — 농수산물·농수산가공품을 판매하는 입점자는 원산지 표시 의무가 있습니다. 표시 대상·방법, 거짓표시 금지와 제재를 확인해 주세요.\\n\\n안내문 전문 보기\\n확인했습니다\\n\\n근거: 농수산물의 원산지 표시 등에 관한 법률 제6조⑥ · 시행규칙 제4조의2 (2026-10-22 시행) · 미고지 과태료 1차 100만·2차 2"
+  },
+  {
+   "name": "390 상단 토글 — 🇰🇷 국내 거래 aria-pressed=true · 🌐 해외 거래 false",
+   "ok": true,
+   "detail": "{'noticeVisible': True, 'panelVisible': True, 'hintVisible': True, 'notPartyVisible': True, 'domPressed': 'true', 'glbPressed': 'false', 'domText': '🇰🇷 국내 거래', 'glbText': '🌐 해외 거래', 'banner': '🇰🇷\\n원산지 표시 안내\\n\\n원산지 표시 안내 — 농수산물·농수산가공품을 판매하는 입점자는 원산지 표시 의무가 있습니다. 표시 대상·방법, 거짓표시 금지와 제재를 확인해 주세요.\\n\\n안내문 전문 보기\\n확인했습니다\\n\\n근거: 농수산물의 원산지 표시 등에 관한 법률 제6조⑥ · 시행규칙 제4조의2 (2026-10-22 시행) · 미고지 과태료 1차 100만·2차 2"
+  },
+  {
+   "name": "390 원산지 고지 배너 문안 (상시 게시)",
+   "ok": true,
+   "detail": "🇰🇷\n원산지 표시 안내\n\n원산지 표시 안내 — 농수산물·농수산가공품을 판매하는 입점자는 원산지 표시 의무가 있습니다. 표시 대상·방법, 거짓표시 금지와 제재를 확인해 주세요.\n\n안내문 전문 보기\n확인했습니다\n\n근거: 농수산물의 원산지 표시 등에 관한 법률 제6조⑥ · 시행규칙 제4조의2"
+  },
+  {
+   "name": "390 국내 패널 — KRW 고정 · 사업자등록번호 10자리 · 세금계산서 · 직배송 · 양파·깻잎·쌀",
+   "ok": true,
+   "detail": "국내 거래 — 원화(KRW)로 사고팔고, 세금계산서로 정산합니다.\n\n통화 KRW 고정\n사업자등록번호 10자리\n세금계산서\n공급자 직배송\n1차 오픈 품목\n농산물 3종 — 양파 · 깻잎 · 쌀 우선 개방 · 가공식품·축산물·수산물은 2호 확장 준비 중\n\n입점·매칭·협상은 무료입니다. 거래가 성사됐을 때만 성사 금액의 1.5%(공급자 부담)를 받고, 한 공급자에 "
+  },
+  {
+   "name": "390 'AIDODO는 거래 당사자가 아닙니다' 고지 + 전자상거래법 제20조①",
+   "ok": true,
+   "detail": "AIDODO는 거래 당사자가 아닙니다 AIDODO는 거래 당사자가 아닌 중개자입니다. 대금과 배송을 보관·실행하지 않습니다. 조건 합의와 기록만 남깁니다.\n전자상거래 등에서의 소비자보호에 관한 법률 제20조① · 판매자 신원(법인명·대표자·주소·연락처)은 상품 정보에서 확인합니다."
+  },
+  {
+   "name": "390 1차 오픈 품목 안내 — 가공식품·축산물·수산물은 2호 확장 준비 중",
+   "ok": true,
+   "detail": "🇰🇷 국내 거래 1차 오픈 품목은 농산물 3종(양파·깻잎·쌀)입니다. 가공식품·축산물·수산물은 2호 확장 준비 중입니다."
+  },
+  {
+   "name": "390×844 가로 넘침 0px (scrollWidth == innerWidth)",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "390×844 화면 밖 넘침 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390 토글 헤더 안(오른쪽 경계 ≤ viewport)",
+   "ok": true,
+   "detail": "{'modeTop': 50, 'modeRight': 377, 'brandTop': 15, 'brandBottom': 35, 'hdrBottom': 131, 'vw': 390}"
+  },
+  {
+   "name": "390 모바일 토글은 헤더 둘째 줄 (brand 아래)",
+   "ok": true,
+   "detail": "{'modeTop': 50, 'modeRight': 377, 'brandTop': 15, 'brandBottom': 35, 'hdrBottom': 131, 'vw': 390}"
+  },
+  {
+   "name": "390 국내 신규 카피 금지어 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390 스크린샷 저장 /workspace/downloads/trade-domestic-toggle-390.png",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390 5개국어 i18n 키 깨짐 0건 (국내 요소)",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "390 en 자연스러운 현지화 (Domestic/Global)",
+   "ok": true,
+   "detail": "🇰🇷\nDomestic (KR)\n🌐\nGlobal trade | Domestic trade — buy and sell in KRW and settle by tax invoice.\n\nCurrency fixed to KRW"
+  },
+  {
+   "name": "390 전문 모달 — 제6조⑥ 고지 전문 + 판매자 준수 문구",
+   "ok": true,
+   "detail": "✕\n🆓 오픈테스트 기간 무료 — 이용료 0원 · 수수료 0% · 결제 없음. 표시된 요금·요율은 정식 오픈 시 적용 예정(참고)입니다.\n원산지 표시제도 고지 (원산지표시법 제6조⑥)\n\n국내 거래 상품을 등록하기 전에 아래 고지 전문을 확인하고 「확인했습니다」에 체크해 주세요. 확인 이력"
+  },
+  {
+   "name": "390 체크 없이 저장 시 ack 저장 안 됨",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "name": "390 확인 저장 → ack_id 발급·localStorage 보관",
+   "ok": true,
+   "detail": "{'version': 'origin-notice-2026-10-22-v1', 'ack_id': 2, 'acked_at': '2026-12-24T08:55:57.299Z', 'notice_hash': 'ce043e44b8dde02001a560808ed1bc9d0cc212a653de15a9c3dbe1d2c3df098f'}"
+  },
+  {
+   "name": "390 저장 후 배너 체크·확인 완료 표시 · 모달 닫힘",
+   "ok": true,
+   "detail": "{'checked': True, 'done': '✓ 확인 완료 · 2026-12-24', 'doneHidden': False, 'modalOpen': False}"
+  },
+  {
+   "name": "390 국외 전환 — 국내 전용 UI 숨김 · 🌐 해외 거래 눌림 · URL ?mode=global",
+   "ok": true,
+   "detail": "{'n': True, 'p': True, 'k': True, 'dp': 'false', 'gp': 'true', 'url': 'http://127.0.0.1:8137/index.html?api=http%3A%2F%2F127.0.0.1%3A8799&mode=global&lang=ko', 'ls': 'global', 'mode': 'global'}"
+  },
+  {
+   "name": "390 국외 전환 시 목록 조회 market_mode=global",
+   "ok": true,
+   "detail": "['390:http://127.0.0.1:8799/v1/trade/listings?market_mode=domestic&limit=50', '390:http://127.0.0.1:8799/v1/trade/negotiations?limit=60', '390:http://127.0.0.1:8799/v1/trade/sponsors', '390:http://127.0.0.1:8799/v1/trade/liquidity', '390:http://127.0.0.1:8799/v1/trade/origin-notice', '390:http://127.0.0.1:8799/v1/trade/origin-notice/ack', '390:http://127.0.0.1:8799/v1/trade/listings?market_mode=gl"
+  },
+  {
+   "name": "390 국내 복귀 — 국내 UI 재표시 · URL ?mode=domestic · ack 체크 유지",
+   "ok": true,
+   "detail": "{'n': True, 'p': True, 'k': True, 'dp': 'true', 'gp': 'false', 'url': 'http://127.0.0.1:8137/index.html?api=http%3A%2F%2F127.0.0.1%3A8799&mode=domestic&lang=ko', 'ls': 'domestic', 'mode': 'domestic', 'ackChecked': True}"
+  },
+  {
+   "name": "390 국내 복귀 시 목록 조회 market_mode=domestic",
+   "ok": true,
+   "detail": "['390:http://127.0.0.1:8799/v1/trade/listings?market_mode=domestic&limit=50', '390:http://127.0.0.1:8799/v1/trade/negotiations?limit=60', '390:http://127.0.0.1:8799/v1/trade/sponsors', '390:http://127.0.0.1:8799/v1/trade/liquidity', '390:http://127.0.0.1:8799/v1/trade/origin-notice', '390:http://127.0.0.1:8799/v1/trade/origin-notice/ack', '390:http://127.0.0.1:8799/v1/trade/listings?market_mode=gl"
+  },
+  {
+   "name": "390 국내 모드 등록 버튼 — 게이트 모달 정상(비로그인)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "390 토글 왕복 후 가로 넘침 0px",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "콘솔 오류 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "페이지 오류 0건",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "fail": [],
+ "shots": [
+  "/workspace/downloads/trade-domestic-toggle-1440.png",
+  "/workspace/downloads/trade-domestic-toggle-390.png"
+ ],
+ "console_errors": [],
+ "page_errors": [],
+ "requests": [
+  "1440:http://127.0.0.1:8799/v1/trade/listings?market_mode=domestic&limit=50",
+  "1440:http://127.0.0.1:8799/v1/trade/negotiations?limit=60",
+  "1440:http://127.0.0.1:8799/v1/trade/sponsors",
+  "1440:http://127.0.0.1:8799/v1/trade/liquidity",
+  "1440:http://127.0.0.1:8799/v1/trade/origin-notice",
+  "1440:http://127.0.0.1:8799/v1/trade/origin-notice/ack",
+  "1440:http://127.0.0.1:8799/v1/trade/listings?market_mode=global&limit=50",
+  "1440:http://127.0.0.1:8799/v1/trade/listings?market_mode=domestic&limit=50",
+  "390:http://127.0.0.1:8799/v1/trade/listings?market_mode=domestic&limit=50",
+  "390:http://127.0.0.1:8799/v1/trade/negotiations?limit=60",
+  "390:http://127.0.0.1:8799/v1/trade/sponsors",
+  "390:http://127.0.0.1:8799/v1/trade/liquidity",
+  "390:http://127.0.0.1:8799/v1/trade/origin-notice",
+  "390:http://127.0.0.1:8799/v1/trade/origin-notice/ack",
+  "390:http://127.0.0.1:8799/v1/trade/listings?market_mode=global&limit=50",
+  "390:http://127.0.0.1:8799/v1/trade/listings?market_mode=domestic&limit=50"
+ ],
+ "ok": true
+}

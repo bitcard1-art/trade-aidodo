@@ -5,12 +5,13 @@
  * - Bump VERSION whenever shell files change so old caches are dropped.
  * - Push: a future server can POST to a push service; this worker shows the notification and opens the deep link.
  */
-const VERSION = 'trade-v1-20261223clean1';
+const VERSION = 'trade-v1-20261224domestic1';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
 const SHELL = [
   '/',
+  '/kr/',
   '/index.html',
   '/ai-trade-guide/',
   '/manifest.webmanifest',
