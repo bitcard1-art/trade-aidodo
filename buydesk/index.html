@@ -212,7 +212,7 @@ section[id]{scroll-margin-top:60px}
         <a class="bd-btn primary lg" href="#ws" data-start>시작하기 →</a>
         <a class="bd-btn ghost lg" href="#pricing">가격 보기</a>
       </div>
-      <p class="bd-mode" id="modeChip" title="백엔드 /v1/trade-bpo/* 연결 상태">백엔드 상태 확인 중…</p>
+      <p class="bd-mode" id="modeChip" title="서버 연결 상태">서버 상태 확인 중…</p>
     </div>
   </section>
 
@@ -303,7 +303,7 @@ section[id]{scroll-margin-top:60px}
         </div>
         <button class="bd-btn sm" type="button" id="actResetDemo">예시 데이터 초기화</button>
       </div>
-      <p class="bd-mode in-ws" id="modeChip2">백엔드 상태 확인 중…</p>
+      <p class="bd-mode in-ws" id="modeChip2">서버 상태 확인 중…</p>
       <div class="bd-tabs" role="tablist" aria-label="BUYDESK 워크스페이스 단계" id="wsTabs"></div>
       <div id="wsPanel"></div>
     </div>
@@ -337,9 +337,9 @@ section[id]{scroll-margin-top:60px}
   var PLANS = { basic:{name:"베이직", price:490000}, standard:{name:"스탠다드", price:990000}, pro:{name:"프로", price:1990000} };
   var ROLE_LABEL = { owner:"대표(승인권자)", admin:"관리자", requester:"요청자", viewer:"조회자", system:"자동 처리", platform_admin:"플랫폼 관리자" };
   var EVT_LABEL = {
-    "company.created":"가입", "company.verified":"국세청 확인", "policy.updated":"기준 변경", "member.added":"멤버",
-    "request.created":"요청", "approval.auto":"자동 승인", "request.ppr_escalated":"구간 상향", "approval.revoked":"승인 취소",
-    "request.pending_approval":"승인 대기", "quote.added":"견적", "quote.excluded":"금지 거래처 제외",
+    "company.created":"가입", "company.verified":"국세청 확인", "company.verify_failed":"국세청 확인 실패", "policy.updated":"기준 변경", "member.added":"멤버",
+    "request.created":"요청", "approval.auto":"사전 자동 승인", "request.ppr_escalated":"구간 상향", "approval.revoked":"승인 취소",
+    "request.pending_approval":"승인 대기", "quote.added":"견적", "quote.excluded":"금지 거래처 제외", "quote.selected":"견적 선택",
     "approval.approved":"승인", "approval.rejected":"반려", "order.recorded":"발주", "delivery.recorded":"납품"
   };
   var TEMPLATES = {
@@ -363,6 +363,18 @@ section[id]{scroll-margin-top:60px}
   function fmtDateTime(iso){ var d = new Date(iso); if (isNaN(d.getTime())) return String(iso || ""); return fmtAt(iso) + ":" + pad2(d.getSeconds()); }
   function toast(msg){ var el = $("toast"); if (!el) return; el.textContent = msg; el.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(function(){ el.classList.remove("show"); }, 4200); }
   function isLiveConnected(){ return mode === "live" && !!(state && state.company && state.company.server && state.company.id && state.company.token); }
+  /* 국세청 확인 게이트 — 운영 회사는 국세청 확인을 통과하기 전까지 요청·발주가 잠긴다. */
+  function verifyGateInfo(){
+    var c = (state && state.company) || {};
+    if (isLiveConnected() && c.verify_gate && typeof c.verify_gate.locked === "boolean") return c.verify_gate;
+    if (c.is_test) return { locked:false, state:"test" };
+    var vs = c.verify_status || "unverified";
+    if (vs === "verified") return { locked:false, state:"verified" };
+    if (vs === "mismatch") return { locked:true, state:"mismatch" };
+    if (vs === "manual_review") return { locked:true, state:"manual_review" };
+    return { locked:true, state:"pending_verify" };
+  }
+  function isVerifyLocked(){ return isLiveConnected() && !!verifyGateInfo().locked; }
   function notice(text, cls){ NOTICE = { text: text, cls: cls || "wait" }; renderPanel(); }
   function noticeHtml(){ return NOTICE ? '<div class="bd-result ' + esc(NOTICE.cls) + '" style="margin-top:0;margin-bottom:10px">' + esc(NOTICE.text) + '</div>' : ""; }
 
@@ -487,35 +499,25 @@ section[id]{scroll-margin-top:60px}
     } else { mode = "demo"; SERVER_INFO = null; }
     applyMode();
   }
-  function storeLabel(){
-    var sm = SERVER_INFO && SERVER_INFO.storeMode;
-    if (sm === "supabase") return "Supabase";
-    if (sm === "storage") return "Storage";
-    if (sm === "file") return "File";
-    if (sm === "memory") return "Memory";
-    return "";
-  }
   function applyMode(){
     var chips = [$("modeChip"), $("modeChip2")];
-    var sl = storeLabel();
-    var liveTitle = "백엔드 /v1/trade-bpo/* 연결됨" + (SERVER_INFO && SERVER_INFO.note ? " — " + SERVER_INFO.note : "");
     chips.forEach(function(el, idx){
       if (!el) return;
       el.classList.remove("demo", "live");
       if (mode === "live"){
         el.classList.add("live");
         if (idx === 0){
-          el.textContent = "서버 연결됨" + (sl ? " (" + sl + ")" : "");
+          el.textContent = "서버 연결됨";
         } else {
-          el.textContent = "서버 연결됨" + (sl ? " (" + sl + ")" : "") + (isLiveConnected() ? " — 입력이 api.aidodo.kr/v1/trade-bpo 에 저장됩니다." : " — ① 셀프 가입 전에는 이 브라우저 시연으로 동작합니다.");
+          el.textContent = "서버 연결됨" + (isLiveConnected() ? " — 입력이 서버에 안전하게 저장됩니다." : " — ① 셀프 가입 전에는 이 브라우저 시연으로 동작합니다.");
         }
-        el.title = liveTitle;
+        el.title = "서버에 연결되어 있습니다.";
       } else if (mode === "demo"){
         el.classList.add("demo");
-        el.textContent = idx === 0 ? "시연 체험 모드 · 백엔드 미연결 · 입력은 이 브라우저에만 저장" : "시연 체험 모드 · 백엔드 /v1/trade-bpo/* 미배포(404) · 입력은 이 브라우저에만 저장";
-        el.title = "백엔드 /v1/trade-bpo/* 에 연결하지 못해 시연 체험으로 동작합니다. 모든 데이터는 이 브라우저(localStorage)에만 저장됩니다.";
+        el.textContent = idx === 0 ? "시연 체험 모드 · 서버 미연결 · 입력은 이 브라우저에만 저장" : "시연 체험 모드 · 서버에 연결하지 못했습니다 · 입력은 이 브라우저에만 저장";
+        el.title = "서버에 연결하지 못해 시연 체험으로 동작합니다. 모든 데이터는 이 브라우저에만 저장됩니다.";
       } else {
-        el.textContent = "백엔드 상태 확인 중…";
+        el.textContent = "서버 상태 확인 중…";
       }
     });
   }
@@ -591,7 +593,8 @@ section[id]{scroll-margin-top:60px}
       reason: approve ? "" : (a.note || ""),
       at: a.created_at || nowISO(),
       auto: a.decision === "auto_approved",
-      amount_krw: a.amount_krw, quote_ref: a.quote_ref || null, approval_ref: a.approval_ref || ""
+      amount_krw: a.amount_krw, quote_ref: a.quote_ref || null, approval_ref: a.approval_ref || "",
+      amount_basis: a.amount_basis || (a.decision === "auto_approved" ? "estimated_amount" : (a.quote_ref ? "quote" : null))
     };
   }
   function orderFromServer(o){
@@ -618,6 +621,7 @@ section[id]{scroll-margin-top:60px}
     if (it.unit) req.unit = it.unit;
     req.due = it.needed_by || req.due || "";
     if (it.estimated_amount_krw) req.budget = Number(it.estimated_amount_krw);
+    req.approved_amount_krw = it.approved_amount_krw == null ? null : Number(it.approved_amount_krw);
     if (it.spec) req.note = it.spec;
     req.status_code = d.status || it.status || req.status_code || "";
     req.status = it.status_label || d.status || req.status;
@@ -716,9 +720,24 @@ section[id]{scroll-margin-top:60px}
       else if (curTab === 6) refreshTrace();
     }
   }
+  function panelVerifyLocked(){
+    var g = verifyGateInfo();
+    var msg = g.state === "mismatch"
+      ? "입력한 사업자등록번호·대표자명·개업일자가 국세청 사업자등록정보와 일치하지 않습니다. 사업자등록증의 값을 확인한 뒤 다시 확인해 주세요."
+      : (g.state === "manual_review"
+        ? "국세청 확인 결과 사업자 상태(휴업·폐업 등)를 확인하지 못했습니다. 담당자 확인이 필요합니다."
+        : "국세청 사업자등록정보 진위확인을 통과해야 구매 기준·구매 요청·발주를 이용할 수 있습니다.");
+    return '<div class="bd-card">' + noticeHtml() +
+      '<h3 class="bd-h3">국세청 사업자등록정보 확인이 필요합니다 <span class="bd-badge lock">확인 대기</span></h3>' +
+      '<div class="bd-result bad"><b>운영 요청·발주가 잠겨 있습니다</b> — ' + esc(msg) + '</div>' +
+      '<p class="bd-sub">① 가입·사업자 확인에서 사업자등록번호·대표자명·개업일자를 다시 확인하고 [국세청 사업자번호 확인]을 실행해 주세요. 확인을 통과하면 바로 열립니다.</p>' +
+      '<div class="bd-actions"><button class="bd-btn primary" type="button" data-tab-go="0">① 가입·사업자 확인으로 이동 →</button></div>' +
+    '</div>';
+  }
   function renderPanel(){
     var el = $("wsPanel"); if (!el) return;
     var html = "";
+    if (isVerifyLocked() && curTab !== 0){ el.innerHTML = panelVerifyLocked(); return; }
     if (curTab === 0) html = panelSignup();
     else if (curTab === 1) html = panelPolicy();
     else if (curTab === 2) html = panelRequest();
@@ -735,17 +754,20 @@ section[id]{scroll-margin-top:60px}
     var res = verifyResultHtml();
     var connected = isLiveConnected();
     var conn = connected
-      ? '<div class="bd-result ok" id="connResult"><b>✓ 서버 연결됨</b> — ' + esc(c.name) + ' · 회사참조 ' + esc(c.company_ref || c.id) + (c.panc_card_ref ? ' · 판크 구매담당 명함 ' + esc(c.panc_card_ref) : '') + (c.plan_label ? ' · ' + esc(c.plan_label) + (c.monthly_fee_krw ? ' ' + won(c.monthly_fee_krw) + '/월 (VAT 별도)' : '') : '') + ' · 토큰이 이 브라우저(localStorage)에 저장되어 서버 회사와 연결되어 있습니다.</div>'
+      ? '<div class="bd-result ok" id="connResult"><b>✓ 서버 연결됨</b> — ' + esc(c.name) + ' · 회사참조 ' + esc(c.company_ref || c.id) + (c.panc_card_ref ? ' · 판크 구매담당 명함 ' + esc(c.panc_card_ref) : '') + (c.plan_label ? ' · ' + esc(c.plan_label) + (c.monthly_fee_krw ? ' ' + won(c.monthly_fee_krw) + '/월 (VAT 별도)' : '') : '') + ' · 로그인 상태가 이 브라우저에 저장되어 서버 회사와 연결되어 있습니다.</div>'
+      : '';
+    var lockBanner = (connected && isVerifyLocked())
+      ? '<div class="bd-result wait" id="verifyLockBanner"><b>국세청 사업자등록정보 확인 대기</b> — 아래 [국세청 사업자번호 확인]을 실행해 통과해야 ②~⑦ 단계가 열립니다.</div>'
       : '';
     var tokenBox = connected ? '' :
-      '<details class="bd-more"><summary>이미 발급된 토큰(member_token · company_key)으로 연결</summary>' +
-        '<div class="bd-blocked-form"><input id="fToken" type="text" autocomplete="off" placeholder="bpo_m_… 또는 bpo_c_…" aria-label="발급된 토큰"><button class="bd-btn sm" type="button" id="actConnectToken">토큰으로 연결</button></div>' +
-        '<p class="bd-note">가입 응답에서 한 번만 보여 주는 토큰을 붙여넣으면 이 브라우저를 서버 회사에 연결합니다(토큰은 이 브라우저에만 저장).</p>' +
+      '<details class="bd-more"><summary>이미 발급받은 연결 키로 연결</summary>' +
+        '<div class="bd-blocked-form"><input id="fToken" type="text" autocomplete="off" placeholder="발급받은 연결 키" aria-label="발급된 연결 키"><button class="bd-btn sm" type="button" id="actConnectToken">연결 키로 연결</button></div>' +
+        '<p class="bd-note">가입할 때 한 번만 보여 드리는 연결 키를 붙여넣으면 이 브라우저를 회사 계정에 연결합니다(키는 이 브라우저에만 저장).</p>' +
       '</details>';
     return '<div class="bd-card">' + noticeHtml() +
       '<h3 class="bd-h3">① 셀프 가입 · 국세청 사업자번호 확인</h3>' +
       '<p class="bd-sub">사업자등록번호·대표자명·개업일자를 입력하면 국세청 사업자등록정보 진위확인으로 확인합니다. 통과한 회사가 구매 워크스페이스를 엽니다.</p>' +
-      conn +
+      conn + lockBanner +
       '<div class="bd-form">' +
         '<label class="bd-f"><span>회사명 <em>*</em></span><input id="fName" type="text" value="' + esc(c.name || "") + '" placeholder="예: (주)한국제조" autocomplete="organization"></label>' +
         '<label class="bd-f"><span>사업자등록번호 (10자리) <em>*</em></span><input id="fBiz" type="text" inputmode="numeric" value="' + esc(c.biz_no ? formatBiz(c.biz_no) : "") + '" placeholder="000-00-00000"></label>' +
@@ -762,7 +784,7 @@ section[id]{scroll-margin-top:60px}
       '</div>' +
       '<div class="bd-result ' + res.cls + '" id="verifyResult">' + res.html + '</div>' +
       tokenBox +
-      '<p class="bd-note">국세청 진위확인은 사업자등록번호·대표자명·개업일자 3개가 일치해야 통과합니다. 로그인 없이 이 브라우저에서 셀프 가입을 시작합니다' + (mode === "demo" ? ' (지금은 시연 체험 — 저장은 이 브라우저에만).' : ' — 가입 저장 시 서버(api.aidodo.kr/v1/trade-bpo)에 회사·대표 계정이 등록됩니다.' ) + '</p>' +
+      '<p class="bd-note">국세청 진위확인은 사업자등록번호·대표자명·개업일자 3개가 일치해야 통과합니다. 로그인 없이 이 브라우저에서 셀프 가입을 시작합니다' + (mode === "demo" ? ' (지금은 시연 체험 — 저장은 이 브라우저에만).' : ' — 가입 저장 시 서버에 회사·대표 계정이 등록됩니다.' ) + '</p>' +
     '</div>';
   }
   function formatBiz(v){ var d = digits(v); if (d.length !== 10) return d; return d.slice(0,3) + "-" + d.slice(3,5) + "-" + d.slice(5); }
@@ -773,13 +795,13 @@ section[id]{scroll-margin-top:60px}
       return { cls:"wait", html:"<b>시연 체험 예시 값입니다.</b> 실제 사업자 정보로 바꿔 입력한 뒤 [국세청 사업자번호 확인]을 누르세요." };
     }
     if (c.verified === true){
-      return { cls:"ok", html:"<b>✓ 국세청 사업자등록정보와 일치합니다</b> — " + esc(c.verify_state || "계속사업자") + " · 확인 시각 " + esc(fmtAt(c.verified_at)) + " · 경로 " + esc(c.verify_mode || "") + (c.verify_msg ? "<br>" + esc(c.verify_msg) : "") };
+      return { cls:"ok", html:"<b>✓ 국세청 사업자등록정보와 일치합니다</b> — " + esc(c.verify_state || "계속사업자") + " · 확인 시각 " + esc(fmtAt(c.verified_at)) + (c.verify_msg ? "<br>" + esc(c.verify_msg) : "") };
     }
     if (c.verified === false){
       return { cls:"bad", html:"<b>✗ 국세청 진위확인 불일치</b> — " + esc(c.verify_msg || "입력한 사업자등록번호·대표자명·개업일자가 국세청 사업자등록정보와 일치하지 않습니다. 사업자등록증의 값을 다시 확인해 주세요.") };
     }
     if (c.verified === "unavailable"){
-      return { cls:"wait", html:"<b>확인 불가</b> — " + esc(c.verify_msg || "국세청 확인 API에 연결하지 못했습니다. 잠시 뒤 다시 시도하세요.") };
+      return { cls:"wait", html:"<b>확인 불가</b> — " + esc(c.verify_msg || "국세청 확인 서비스에 연결하지 못했습니다. 잠시 뒤 다시 시도하세요.") };
     }
     return { cls:"", html:"아직 확인하지 않았습니다 — 사업자등록번호·대표자명·개업일자를 입력하고 [국세청 사업자번호 확인]을 누르세요." };
   }
@@ -822,9 +844,9 @@ section[id]{scroll-margin-top:60px}
       '</div>' +
       '<ul class="bd-blocked" id="blockedList">' + block + '</ul>' +
       '<div class="bd-actions"><button class="bd-btn primary" type="button" id="actSavePolicy"' + (POLICY_READ_ONLY ? ' disabled' : '') + '>4) 기준 저장</button></div>' +
-      '<p class="bd-note">금지 거래처는 견적 비교표에서 자동 제외됩니다. 기준을 바꾸면 정책 버전(policy_version)이 올라가고 TRACE에 남습니다.' +
+      '<p class="bd-note">금지 거래처는 견적 비교표에서 자동 제외됩니다. 기준을 바꾸면 기준 버전이 올라가고 TRACE에 남습니다.' +
       (isLiveConnected() && state.policy && state.policy.version ? ' 서버 기준 v' + esc(state.policy.version) + '.' : '') +
-      (POLICY_READ_ONLY ? ' 지금 토큰은 조회 권한이라 기준을 바꿀 수 없습니다.' : '') + '</p>' +
+      (POLICY_READ_ONLY ? ' 지금 로그인은 조회 권한이라 기준을 바꿀 수 없습니다.' : '') + '</p>' +
     '</div>';
   }
 
@@ -852,7 +874,7 @@ section[id]{scroll-margin-top:60px}
         '<label class="bd-f wide"><span>요구사항 · 스펙</span><textarea id="rNote" placeholder="호환 규격, 인증, 납품 조건 등"></textarea></label>' +
       '</div>' +
       '<div class="bd-actions"><button class="bd-btn primary" type="button" id="actCreateRequest">구매 요청 등록</button></div>' +
-      '<p class="bd-note">AI 비서(MCP)는 <code>trade_bpo_submit_request</code>(접수) · <code>trade_bpo_check_status</code>(상태·견적 비교표 조회) · <code>trade_bpo_list_requests</code>(목록) · <code>trade_bpo_get_policy</code>(기준 조회)만 할 수 있습니다. 승인·발주·기준 변경은 이 화면(사람)에서만.</p>' +
+      '<p class="bd-note">AI 비서는 구매 요청 접수·상태(견적 비교표) 조회·목록 조회·구매 기준 조회만 할 수 있습니다. 승인·발주·기준 변경은 이 화면(사람)에서만 합니다.</p>' +
       '<h4 class="bd-h4">내 구매 요청</h4>' +
       '<div class="bd-reqlist">' + list + '</div>' +
     '</div>';
@@ -903,7 +925,7 @@ section[id]{scroll-margin-top:60px}
       '<h3 class="bd-h3">④ 견적 비교표</h3>' +
       '<div class="bd-summary">' +
         '<div><b>' + esc(r.title) + '</b> <span class="bd-badge">' + esc(r.ref) + '</span>' + (r.demo ? ' <span class="bd-badge demo">시연 예시</span>' : '') + '</div>' +
-        '<div>수량 ' + esc(r.qty) + esc(r.unit) + ' · 희망 납기 ' + esc(r.due || "-") + ' · 예산 ' + (r.budget ? won(r.budget) : "미입력") + ' · PPR 구간 <b>' + esc(bandTxt) + '</b></div>' +
+        '<div>수량 ' + esc(r.qty) + esc(r.unit) + ' · 희망 납기 ' + esc(r.due || "-") + ' · 예산 ' + (r.budget ? won(r.budget) : "미입력") + ' · PPR 구간 <b>' + esc(bandTxt) + '</b>' + (r.approved_amount_krw != null ? ' · 승인 금액(견적 기준) <b>' + won(r.approved_amount_krw) + '</b>' : '') + '</div>' +
       '</div>' +
       '<p class="bd-sub">AI 사전 조율이 정리한 견적 2~3개입니다. 단가·납기·과거 단가 대비·추천 근거를 나란히 보고 사람이 고릅니다.</p>' +
       '<div class="bd-quotes">' + cards + '</div>' +
@@ -937,9 +959,23 @@ section[id]{scroll-margin-top:60px}
       '</div>';
 
     if (done){
-      var label = done.decision === "approve" ? (done.auto ? "✓ 자동 승인(바로 처리)" : "✓ 승인됨") : "✗ 반려됨";
+      var isAutoDone = done.decision === "approve" && done.auto;
+      var label = done.decision === "approve" ? (done.auto ? "✓ 사전 자동 승인(예산 기준)" : "✓ 승인됨") : "✗ 반려됨";
+      var amountBox = "";
+      if (done.decision === "approve"){
+        if (isAutoDone){
+          var sq = selectedQuote(r);
+          amountBox = '<div class="bd-summary" style="margin-top:10px"><div>사전 자동 승인 금액(예산 기준): <b>' + won(done.amount_krw) + '</b></div>' +
+            (r.approved_amount_krw != null
+              ? '<div>견적 기준 확정 금액: <b>' + won(r.approved_amount_krw) + '</b>' + (sq ? ' — ' + esc(sq.supplier) : '') + '</div>'
+              : '<div>견적 기준 확정 금액: 아직 견적을 선택하지 않았습니다 — ④ 견적 비교에서 [이 견적 선택]을 누르면 견적 금액으로 확정됩니다.</div>') + '</div>';
+        } else if (done.amount_krw != null){
+          amountBox = '<div class="bd-summary" style="margin-top:10px"><div>승인 금액(견적 기준): <b>' + won(done.amount_krw) + '</b></div></div>';
+        }
+      }
       return '<div class="bd-card">' + noticeHtml() + head + lead + sum +
         '<div class="bd-result ' + (done.decision === "approve" ? "ok" : "bad") + '"><b>' + label + '</b> — ' + esc(done.by) + (done.title ? " (" + esc(done.title) + ")" : "") + ' · ' + esc(fmtAt(done.at)) + (done.memo ? " · 메모: " + esc(done.memo) : "") + (done.reason ? " · 사유: " + esc(done.reason) : "") + '</div>' +
+        amountBox +
         '<div class="bd-actions">' + (done.decision === "approve" ? '<button class="bd-btn primary" type="button" data-tab-go="5">⑥ 발주·납품으로 이동 →</button>' : '<button class="bd-btn" type="button" data-tab-go="3">④ 견적 다시 고르기</button>') + '</div>' +
       '</div>';
     }
@@ -949,7 +985,7 @@ section[id]{scroll-margin-top:60px}
       '</div>';
     }
     var form = liveReq
-      ? '<p class="bd-sub">승인자: <b>' + esc(state.company.member_name || "서버 계정") + '</b> (' + esc(ROLE_LABEL[state.company.role] || "서버 토큰 확인") + ') — 승인 권한은 서버가 member_token 으로 확인합니다.</p>' +
+      ? '<p class="bd-sub">승인자: <b>' + esc(state.company.member_name || "서버 계정") + '</b> (' + esc(ROLE_LABEL[state.company.role] || "서버 계정") + ') — 승인 권한은 서버가 로그인한 계정으로 확인합니다.</p>' +
         '<div class="bd-form">' +
           '<label class="bd-f wide"><span>메모 (선택)</span><input id="aMemo" type="text" placeholder="예: 납기 확인 완료"></label>' +
           '<label class="bd-f wide"><span>반려 사유 (반려 시 필수)</span><input id="aReason" type="text" placeholder="예: 납기 재협의 필요"></label>' +
@@ -990,7 +1026,7 @@ section[id]{scroll-margin-top:60px}
     return '<div class="bd-card">' + noticeHtml() + head + sub +
       '<div class="bd-summary">' +
         '<div><b>' + esc(r.title) + '</b> <span class="bd-badge">' + esc(r.ref) + '</span>' + (r.demo ? ' <span class="bd-badge demo">시연 예시</span>' : '') + '</div>' +
-        '<div>' + qLine + '승인: ' + esc(ap.by) + ' (' + esc(fmtAt(ap.at)) + ')' + (ap.auto ? ' · 자동 승인' : '') + '</div>' +
+        '<div>' + qLine + '승인: ' + esc(ap.by) + ' (' + esc(fmtAt(ap.at)) + ')' + (ap.auto ? ' · 사전 자동 승인(예산 기준)' : '') + '</div>' +
         '<div>발주번호: <b>' + esc(po) + '</b> · 진행 상태: <b>' + esc(st) + '</b>' + ackLine + refLine + '</div>' +
       '</div>' +
       '<div class="bd-form">' +
@@ -1008,7 +1044,7 @@ section[id]{scroll-margin-top:60px}
   /* ⑦ TRACE 이력 */
   function panelTrace(){
     var head = '<h3 class="bd-h3">⑦ TRACE 이력 타임라인</h3>';
-    var sub = '<p class="bd-sub">모든 요청·견적·승인·발주·납품·기준 변경을 시각과 함께 append-only로 남깁니다. 해지해도 기록은 기업 소유입니다.</p>';
+    var sub = '<p class="bd-sub">모든 요청·견적·승인·발주·납품·기준 변경을 시각과 함께 수정·삭제할 수 없는 기록으로 남깁니다. 해지해도 기록은 기업 소유입니다.</p>';
     if (isLiveConnected()){
       var ev = SERVER_TRACE.slice().sort(function(a,b){ return String(a.created_at).localeCompare(String(b.created_at)); });
       var items = ev.map(function(e){
@@ -1016,14 +1052,14 @@ section[id]{scroll-margin-top:60px}
       }).join("") || '<li><p>아직 서버 TRACE 이벤트가 없습니다.</p></li>';
       var ch = SERVER_CHAIN || {};
       var chainHtml = (ch.valid === true)
-        ? '<p class="bd-sub"><span class="bd-badge rec">해시 체인 검증 정상</span> 이벤트 ' + esc(ch.checked_events != null ? ch.checked_events : ev.length) + '건 · head seq ' + esc(ch.head_seq != null ? ch.head_seq : "-") + ' · append-only(수정·삭제 불가)</p>'
+        ? '<p class="bd-sub"><span class="bd-badge rec">기록 무결성 검증 정상</span> 이벤트 ' + esc(ch.checked_events != null ? ch.checked_events : ev.length) + '건 · 마지막 순번 ' + esc(ch.head_seq != null ? ch.head_seq : "-") + ' · 수정·삭제 불가</p>'
         : (ch.valid === false
-          ? '<p class="bd-sub"><span class="bd-badge lock">해시 체인 검증 이상</span> broken_at ' + esc(ch.broken_at || "-") + '</p>'
-          : '<p class="bd-sub">해시 체인 상태를 아직 불러오지 않았습니다.</p>');
+          ? '<p class="bd-sub"><span class="bd-badge lock">기록 무결성 검증 이상</span> 이상 지점 ' + esc((ch.broken_at && ch.broken_at.seq != null) ? ch.broken_at.seq : (ch.broken_at || "-")) + '</p>'
+          : '<p class="bd-sub">기록 검증 상태를 아직 불러오지 않았습니다.</p>');
       return '<div class="bd-card">' + noticeHtml() + head + sub + chainHtml +
         '<ol class="bd-trace">' + items + '</ol>' +
-        '<div class="bd-actions"><button class="bd-btn sm" type="button" id="actRefreshTrace">TRACE 새로고침</button><button class="bd-btn sm" type="button" id="actCopyTrace">JSON으로 복사</button></div>' +
-        '<p class="bd-note">TRACE는 서버(api.aidodo.kr/v1/trade-bpo/trace)에 append-only 해시 체인으로 저장됩니다.</p>' +
+        '<div class="bd-actions"><button class="bd-btn sm" type="button" id="actRefreshTrace">TRACE 새로고침</button><button class="bd-btn sm" type="button" id="actCopyTrace">이력 복사</button></div>' +
+        '<p class="bd-note">TRACE 이력은 서버에 수정·삭제할 수 없는 기록으로 보관되며, 위변조 여부를 함께 검증합니다.</p>' +
       '</div>';
     }
     var ev2 = state.trace.slice().sort(function(a,b){ return String(a.at).localeCompare(String(b.at)); });
@@ -1032,8 +1068,8 @@ section[id]{scroll-margin-top:60px}
     }).join("") || '<li><p>아직 기록이 없습니다.</p></li>';
     return '<div class="bd-card">' + noticeHtml() + head + sub +
       '<ol class="bd-trace">' + items2 + '</ol>' +
-      '<div class="bd-actions"><button class="bd-btn sm" type="button" id="actCopyTrace">JSON으로 복사</button></div>' +
-      '<p class="bd-note">TRACE는 추가만(append-only) 기록됩니다. 지금은 ' + (mode === "demo" ? "시연 체험 — 이 브라우저(localStorage)에만 저장" : "서버 연결 전 — 이 브라우저(localStorage) 기록(가입·연결 후에는 서버 /v1/trade-bpo/trace 기록)") + '입니다.</p>' +
+      '<div class="bd-actions"><button class="bd-btn sm" type="button" id="actCopyTrace">이력 복사</button></div>' +
+      '<p class="bd-note">TRACE는 추가만 되고 수정·삭제할 수 없습니다. 지금은 ' + (mode === "demo" ? "시연 체험 — 이 브라우저에만 저장" : "서버 연결 전 — 이 브라우저에 기록(가입 후에는 서버 기록)") + '입니다.</p>' +
     '</div>';
   }
 
@@ -1044,6 +1080,10 @@ section[id]{scroll-margin-top:60px}
     c.name = val("fName"); c.biz_no = digits(val("fBiz")); c.ceo_name = val("fCeo"); c.open_date = val("fOpen");
     c.contact_name = val("fContact"); c.contact_email = val("fEmail"); c.employees = val("fEmp"); c.industry = val("fIndustry");
     if (c.name || c.biz_no || c.ceo_name) c.demo = false;
+    // 입력값이 바뀌면 이전 국세청 확인 결과는 무효다(미연결 단계).
+    if (!isLiveConnected() && c.verify_sig && c.verify_sig !== (c.biz_no + "|" + c.ceo_name + "|" + c.open_date)){
+      c.verified = null; c.verify_status = ""; c.verify_msg = null; c.verified_at = null; c.verify_state = "";
+    }
     save();
   }
   function looksLikeEmail(v){ return /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,}$/.test(String(v || "").trim()); }
@@ -1058,9 +1098,10 @@ section[id]{scroll-margin-top:60px}
       var r = await apiFetch("/v1/trade-bpo/companies/" + encodeURIComponent(c.id) + "/verify", { method:"POST", body:{ biz_no: c.biz_no, ceo_name: c.ceo_name, open_date: c.open_date, store_name: c.name } });
       var d = (r && r.data) || {};
       c.verified_at = d.time || nowISO();
-      c.verify_mode = "POST /v1/trade-bpo/companies/:id/verify";
+      c.verify_mode = "국세청 사업자등록정보 진위확인";
       if (r.status === 200 && r.ok && d){
         c.verify_status = d.verify_status || "";
+        if (d.verify_gate) c.verify_gate = d.verify_gate;
         if (d.available === false){
           c.verified = "unavailable"; c.verify_state = "담당자 확인 대기(manual_review)";
           c.verify_msg = d.message || d.notice || "국세청 자동 확인 준비 중입니다 — 담당자가 직접 확인합니다.";
@@ -1085,10 +1126,10 @@ section[id]{scroll-margin-top:60px}
     }
     var v = null, via = "";
     var r2 = await apiFetch("/v1/kamf/biz/verify", { method:"POST", body:{ biz_no:c.biz_no, ceo_name:c.ceo_name, open_date:c.open_date } });
-    if (r2.status && r2.data && r2.data.api){ v = r2.data; via = "국세청 진위확인 (공용 확인 API /v1/kamf/biz/verify)"; }
+    if (r2.status && r2.data && r2.data.api){ v = r2.data; via = "국세청 사업자등록정보 진위확인"; }
     if (!v || v.available === false || typeof v.verified !== "boolean"){
       c.verified = "unavailable"; c.verify_mode = via || "-"; c.verified_at = nowISO();
-      c.verify_msg = (v && v.notice) || "국세청 확인 API에 연결하지 못했습니다 — 시연 체험으로 계속합니다.";
+      c.verify_msg = (v && v.notice) || "국세청 확인 서비스에 연결하지 못했습니다 — 시연 체험으로 계속합니다.";
     } else if (v.verified === true){
       var b3 = v.business || {};
       if (b3.state && b3.state !== "active"){
@@ -1102,6 +1143,7 @@ section[id]{scroll-margin-top:60px}
       c.verified = false; c.verify_mode = via; c.verified_at = v.time || nowISO();
       c.verify_msg = v.notice || "입력한 사업자등록번호·대표자명·개업일자가 국세청 사업자등록정보와 일치하지 않습니다.";
     }
+    c.verify_sig = c.biz_no + "|" + c.ceo_name + "|" + c.open_date;
     save();
     addTrace("확인", "국세청 사업자등록정보 확인 — " + (c.verified === true ? "일치(" + (c.verify_state||"계속사업자") + ")" : c.verified === false ? "불일치" : "확인 불가") + " · " + digits(c.biz_no), "사람 · " + (c.contact_name || c.ceo_name || "담당자"));
     renderPanel();
@@ -1116,6 +1158,10 @@ section[id]{scroll-margin-top:60px}
     if (!c.ceo_name){ toast("대표자명을 입력하세요."); return; }
     if (!c.open_date){ toast("개업일자를 입력하세요."); return; }
     if (!looksLikeEmail(c.contact_email)){ toast("담당자 이메일을 정확히 입력하세요 (가입 필수)."); return; }
+    if (mode === "live" && c.verified === false){
+      toast("국세청 진위확인 불일치 — 사업자등록증의 값을 다시 확인하고 [국세청 사업자번호 확인]을 다시 실행해 주세요.");
+      return;
+    }
     if (mode === "live"){
       var plan = (state.planPicked && ["pilot","basic","standard","pro"].indexOf(state.plan) >= 0) ? state.plan : "pilot";
       var body = { name: c.name, biz_no: c.biz_no, ceo_name: c.ceo_name, open_date: c.open_date,
@@ -1123,7 +1169,7 @@ section[id]{scroll-margin-top:60px}
         owner_name: c.contact_name || c.ceo_name, owner_email: c.contact_email, plan: plan };
       var r = await apiFetch("/v1/trade-bpo/companies", { method:"POST", body: body });
       if (!(r.ok && r.data && r.data.company)){
-        notice(apiErrText(r, "서버 가입") + (r.status === 409 ? " — 이미 가입된 사업자번호라면 아래 ‘발급된 토큰으로 연결’로 들어가세요." : ""), "bad");
+        notice(apiErrText(r, "서버 가입") + (r.status === 409 ? " — 이미 가입된 사업자번호라면 아래 ‘발급받은 연결 키로 연결’을 이용해 주세요." : ""), "bad");
         toast(r.status === 409 ? "이미 가입된 사업자번호입니다." : "서버 가입 실패 — " + (r.msg || ""));
         return;
       }
@@ -1136,12 +1182,13 @@ section[id]{scroll-margin-top:60px}
       c.plan = sub.plan || plan; c.plan_label = sub.plan_label || ""; c.monthly_fee_krw = sub.monthly_fee_krw || 0;
       c.panc_card_ref = pc.card_ref || ""; c.policy_version = d.policy_version || 1;
       c.verify_status = co.verify_status || "unverified"; c.verified = null; c.verified_at = null; c.verify_mode = null; c.verify_msg = null; c.verify_state = "";
+      c.verify_gate = d.verify_gate || null; c.is_test = !!co.is_test;
       c.demo = false; c.server = true;
       state.policy = policyFromServer(d.policy, d.policy_version);
       state.requests = []; state.currentRef = null; state.trace = [];
       NOTICE = null; POLICY_READ_ONLY = false;
       save(); applyMode(); renderPanel();
-      toast("서버 가입 완료 — " + (co.company_ref || "") + " · 판크 구매담당 명함 발급");
+      toast("서버 가입 완료 — " + (co.company_ref || "") + " · 판크 구매담당 명함 발급" + (isVerifyLocked() ? " · [국세청 사업자번호 확인]을 실행해 주세요" : ""));
       syncRequests().then(function(){ if (curTab === 2) renderPanel(); });
       return;
     }
@@ -1153,15 +1200,15 @@ section[id]{scroll-margin-top:60px}
   }
   async function connectToken(){
     var t = val("fToken");
-    if (!/^bpo_[mc]_[a-z0-9]{16,}$/i.test(t)){ toast("member_token(bpo_m_…) 또는 company_key(bpo_c_…)를 붙여넣으세요."); return; }
+    if (!/^bpo_[mc]_[a-z0-9]{16,}$/i.test(t)){ toast("발급받은 연결 키를 붙여넣어 주세요."); return; }
     var prevToken = (state.company && state.company.token) || null;
     var prevServer = !!(state.company && state.company.server);
     state.company.token = t;
     var r = await apiFetch("/v1/trade-bpo/companies/me");
     if (!(r.ok && r.data && r.data.company)){
       state.company.token = prevToken; if (!prevServer) state.company.server = false;
-      notice("토큰으로 연결하지 못했습니다 — " + apiErrText(r, "연결"), "bad");
-      toast("토큰으로 연결하지 못했습니다 — " + (r.msg || "")); return;
+      notice("연결 키로 연결하지 못했습니다 — " + apiErrText(r, "연결"), "bad");
+      toast("연결 키로 연결하지 못했습니다 — " + (r.msg || "")); return;
     }
     var co = r.data.company || {}, sub = r.data.subscription || {}, pc = r.data.panc_card || {};
     state.company = Object.assign({}, state.company, {
@@ -1170,8 +1217,9 @@ section[id]{scroll-margin-top:60px}
       demo: false, server: true, token: t, role: null, member_name: "",
       plan: sub.plan || "", plan_label: sub.plan_label || "", monthly_fee_krw: sub.monthly_fee_krw || 0,
       panc_card_ref: pc.card_ref || "", policy_version: co.policy_version || 1, verify_status: co.verify_status || "unverified",
+      is_test: !!co.is_test, verify_gate: r.data.verify_gate || null,
       verified: co.verify_status === "verified" ? true : (co.verify_status === "mismatch" ? false : (co.verify_status === "manual_review" ? "unavailable" : null)),
-      verified_at: co.verified_at || null, verify_mode: "GET /v1/trade-bpo/companies/me",
+      verified_at: co.verified_at || null, verify_mode: "저장된 확인 결과",
       verify_msg: co.verify_status === "manual_review" ? "담당자 확인 대기(manual_review)" : null
     });
     state.policy = policyFromServer(co.policy, co.policy_version);
@@ -1260,6 +1308,13 @@ section[id]{scroll-margin-top:60px}
     renderPanel();
     toast("금지 거래처에서 삭제했습니다.");
   }
+  function applyVerifyRequired(res, what){
+    if (res && res.data && res.data.verify_gate){ state.company.verify_gate = res.data.verify_gate; state.company.verify_status = res.data.verify_status || state.company.verify_status; save(); }
+    setTab(0);
+    NOTICE = { text: ((res && res.data && res.data.message) || "국세청 사업자등록정보 진위확인을 통과해야 진행할 수 있습니다 — ① 가입·사업자 확인에서 확인해 주세요."), cls: "bad" };
+    renderPanel();
+    toast((what || "진행") + " 전에 국세청 사업자등록정보 진위확인이 필요합니다.");
+  }
   async function createRequest(){
     var title = val("rTitle"), item = val("rItem"), qty = Number(digits(val("rQty"))) || 0;
     if (!title){ toast("요청 제목을 입력하세요."); return; }
@@ -1269,10 +1324,12 @@ section[id]{scroll-margin-top:60px}
     var budget = Number(digits(val("rBudget"))) || 0;
     var due = val("rDue"), note = val("rNote"), supplierHint = val("rSupplier");
     if (isLiveConnected()){
+      if (isVerifyLocked()){ applyVerifyRequired(null, "구매 요청 접수"); return; }
       if (!(budget > 0)){ toast("예상 금액(예산)을 입력하세요 — 서버 접수에 필요합니다."); return; }
       var payload = { item_name: item, quantity: qty, unit: unit, title: title, estimated_amount_krw: budget, spec: note || undefined, needed_by: due || undefined, source: "web", idempotency_key: "web-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10) };
       var r = await apiFetch("/v1/trade-bpo/requests", { method:"POST", body: payload });
       if (!(r.ok && r.data && r.data.item)){
+        if (r.status === 403 && r.data && r.data.error === "verify_required"){ applyVerifyRequired(r, "구매 요청 접수"); return; }
         notice(apiErrText(r, "구매 요청 접수"), "bad");
         toast("구매 요청 접수 실패 — " + (r.msg || ""));
         return;
@@ -1356,10 +1413,23 @@ section[id]{scroll-margin-top:60px}
     renderPanel();
     toast("AI 사전 조율 — 견적 " + r.quotes.length + "곳 비교표를 정리했습니다. (시연 예시)");
   }
-  function pickQuote(id){
+  async function pickQuote(id){
     var r = curReq(); if (!r) return;
     var q = null; r.quotes.forEach(function(x){ if (x.id === id) q = x; });
     if (!q) return;
+    if (isLiveConnected() && r.server && r.api_id){
+      var wasAuto = !!(r.approval && r.approval.auto);
+      var res = await apiFetch("/v1/trade-bpo/requests/" + encodeURIComponent(r.api_id) + "/select-quote", { method:"POST", body:{ quote_id: id } });
+      if (!(res.ok && res.data)){
+        notice(apiErrText(res, "견적 선택"), "bad");
+        toast("견적 선택 실패 — " + (res.msg || ""));
+        return;
+      }
+      await loadRequestDetail(r);
+      NOTICE = null; renderPanel();
+      toast("견적을 선택했습니다 — " + q.supplier + " " + won(q.total) + (wasAuto ? " · 견적 기준 승인 금액 확정" : ""));
+      return;
+    }
     r.selected = id;
     if (!r.server) r.status = "견적 선택";
     NOTICE = null;
@@ -1404,9 +1474,13 @@ section[id]{scroll-margin-top:60px}
     var r = curReq(); var q = selectedQuote(r);
     if (!r || !r.approval || r.approval.decision !== "approve"){ toast("승인된 견적이 필요합니다."); return; }
     if (isLiveConnected() && r.server && r.api_id){
+      if (isVerifyLocked()){ applyVerifyRequired(null, "발주 기록"); return; }
       if (step === "order"){
         var res = await apiFetch("/v1/trade-bpo/requests/" + encodeURIComponent(r.api_id) + "/order", { method:"POST", body:{ quote_id: q ? q.id : undefined, purchase_order_no: val("oAck") || undefined } });
-        if (!(res.ok && res.data)){ notice(apiErrText(res, "발주 기록"), "bad"); toast("발주 기록 실패 — " + (res.msg || "")); return; }
+        if (!(res.ok && res.data)){
+          if (res.status === 403 && res.data && res.data.error === "verify_required"){ applyVerifyRequired(res, "발주 기록"); return; }
+          notice(apiErrText(res, "발주 기록"), "bad"); toast("발주 기록 실패 — " + (res.msg || "")); return;
+        }
         await loadRequestDetail(r);
         NOTICE = null; renderPanel();
         toast("발주를 기록했습니다. (비수탁)" + (res.data.order && res.data.order.order_ref ? " — " + res.data.order.order_ref : ""));
@@ -1447,7 +1521,7 @@ section[id]{scroll-margin-top:60px}
   }
   function resetDemo(){
     var msg = isLiveConnected()
-      ? "이 브라우저의 서버 연결(토큰)을 지우고 예시 상태로 되돌릴까요? 서버에 저장된 회사 데이터는 그대로 남습니다."
+      ? "이 브라우저의 서버 연결(로그인 상태)을 지우고 예시 상태로 되돌릴까요? 서버에 저장된 회사 데이터는 그대로 남습니다."
       : "시연 데이터를 처음 예시 상태로 되돌릴까요? 이 브라우저의 BUYDESK 입력값이 모두 지워집니다.";
     var ok = false; try { ok = window.confirm(msg); } catch(e){}
     if (!ok) return;
@@ -1458,7 +1532,7 @@ section[id]{scroll-margin-top:60px}
   }
   function copyTrace(){
     var txt = JSON.stringify(isLiveConnected() ? (SERVER_TRACE || []) : (state.trace || []), null, 2);
-    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ toast("TRACE JSON을 복사했습니다."); }, function(){ toast("복사하지 못했습니다."); }); }
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){ toast("TRACE 이력을 복사했습니다."); }, function(){ toast("복사하지 못했습니다."); }); }
     else toast("이 브라우저에서는 클립보드 복사를 지원하지 않습니다.");
   }
 

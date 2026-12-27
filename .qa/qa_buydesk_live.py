@@ -137,8 +137,10 @@ async def main():
         await page.evaluate("document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,0);")
         await page.wait_for_timeout(200)
         badge = await page.evaluate("""() => { const el = document.getElementById('modeChip'); return {text: (el.innerText||'').trim(), cls: el.className, title: el.title, chip2: (document.getElementById('modeChip2').innerText||'').trim()}; }""")
-        check("[live] 상단 배지 초록 '서버 연결됨 (Storage)'", badge["text"] == "서버 연결됨 (Storage)" and "live" in badge["cls"] and "demo" not in badge["cls"], badge)
-        check("[live] 워크스페이스 배지도 '서버 연결됨 (Storage)' · 가입 전 시연 안내", "서버 연결됨 (Storage)" in badge["chip2"] and "셀프 가입" in badge["chip2"], badge["chip2"])
+        check("[live] 상단 배지 초록 '서버 연결됨' (내부 저장소 용어 미노출)", badge["text"] == "서버 연결됨" and "live" in badge["cls"] and "demo" not in badge["cls"], badge)
+        check("[live] 워크스페이스 배지도 '서버 연결됨' · 가입 전 시연 안내", "서버 연결됨" in badge["chip2"] and "셀프 가입" in badge["chip2"], badge["chip2"])
+        leaked = await page.evaluate("() => { const t = document.body.innerText + ' ' + document.getElementById('modeChip').title + ' ' + document.getElementById('modeChip2').title; return ['Storage','Supabase','append-only','schema','trade_bpo_','localStorage','member_token','company_key'].filter(k => t.indexOf(k) >= 0); }")
+        check("[live] 첫 화면에 내부 배관 용어(Storage·Supabase·append-only·schema·trade_bpo_·localStorage) 0건", not leaked, leaked)
         check("[live] 로드 CLS < 0.05 (=%s)" % c0, c0 < 0.05, c0)
         r0 = await page.evaluate(SCAN)
         check("[live 390] 첫 화면 가로 넘침 0px", r0["sw"] <= r0["vw"] and r0["bsw"] <= r0["vw"] and not r0["bad"], r0)
@@ -293,11 +295,18 @@ async def main():
         notice_dup = await page.evaluate("""() => { const el = document.querySelector('#wsPanel .bd-result'); return el ? el.innerText.replace(/\\s+/g,' ').trim() : ''; }""")
         check("[live] 같은 공급사·같은 금액 중복 견적 → 409 duplicate_quote 표시", sdup == 409 and qdup.get("error") == "duplicate_quote" and "이미 있습니다" in notice_dup, (sdup, qdup.get("error"), notice_dup[:160]))
 
-        # 견적 선택 (추천 = 대성문구)
-        await page.locator(".bd-quote", has_text="대성문구").locator("[data-pick-quote]").click()
-        await page.wait_for_timeout(500)
+        # 견적 선택 (추천 = 대성문구) → POST /select-quote (견적 선택 저장·TRACE quote.selected)
+        async with page.expect_response(lambda r: "/select-quote" in r.url and r.request.method == "POST", timeout=30000) as si:
+            await page.locator(".bd-quote", has_text="대성문구").locator("[data-pick-quote]").click()
+        ssel = await si.value
+        try:
+            sselj = await ssel.json()
+        except Exception:
+            sselj = {}
+        await page.wait_for_timeout(900)
         picked = await page.evaluate("""() => { const e = document.querySelector('.bd-quote.sel'); return e ? e.innerText.replace(/\\s+/g,' ').trim().slice(0,80) : ''; }""")
-        check("[live] 비교표에서 추천 견적 선택", "대성문구" in picked, picked)
+        check("[live] 비교표에서 추천 견적 선택 — POST /select-quote 200 · 선택 표시", ssel.status == 200 and "대성문구" in picked, (ssel.status, picked))
+        R["evidence"]["quote_selected"] = {"status": ssel.status, "selected_quote_ref": sselj.get("selected_quote_ref"), "changed": sselj.get("changed")}
         await page.screenshot(path=os.path.join(SHOTS, "buydesk-live-tab4-quotes-390.png"))
 
         # ── 7. ⑤ 승인 ────────────────────────────────────────────
@@ -367,9 +376,9 @@ async def main():
         R["evidence"]["trace"] = {"count": tjson.get("count"), "chain_valid": chain.get("valid"), "checked_events": chain.get("checked_events"), "head_seq": chain.get("head_seq"), "append_only": tjson.get("append_only")}
         check("[live] TRACE GET /trace → 200 · chain.valid true · append_only true", tresp.status == 200 and chain.get("valid") is True and tjson.get("append_only") is True, (tresp.status, chain.get("valid"), tjson.get("append_only")))
         tr = await page.evaluate("""() => ({n: document.querySelectorAll('.bd-trace li').length, t: document.getElementById('wsPanel').innerText.replace(/\\s+/g,' ').trim()})""")
-        need = ["해시 체인 검증 정상", "가입", "국세청 확인", "기준 변경", "요청", "견적", "금지 거래처 제외", "승인", "발주", "납품"]
+        need = ["기록 무결성 검증 정상", "가입", "국세청 확인", "기준 변경", "요청", "견적", "견적 선택", "금지 거래처 제외", "승인", "발주", "납품"]
         miss = [k for k in need if k not in tr["t"]]
-        check("[live] TRACE 타임라인 — 해시 체인 정상 · 가입→국세청→기준→요청→견적→제외→승인→발주→납품", tr["n"] >= 9 and not miss, (tr["n"], miss, tr["t"][:260]))
+        check("[live] TRACE 타임라인 — 기록 무결성 정상 · 가입→국세청→기준→요청→견적→선택→제외→승인→발주→납품", tr["n"] >= 9 and not miss, (tr["n"], miss, tr["t"][:260]))
         await page.screenshot(path=os.path.join(SHOTS, "buydesk-live-tab7-trace-390.png"))
 
         # ── 10. auto 구간 요청 → 자동 승인 화면 ───────────────────
@@ -390,11 +399,11 @@ async def main():
             pass
         await page.wait_for_timeout(1000)
         R["evidence"]["auto_request"] = {"ref": (r3json.get("item") or {}).get("request_ref"), "ppr_zone": r3json.get("ppr_zone"), "approval": (r3json.get("approval") or {}).get("decision")}
-        check("[live] auto 구간(10만 원) 요청 → ppr_zone auto · approval.auto_approved", r3resp.status == 201 and r3json.get("ppr_zone") == "auto" and (r3json.get("approval") or {}).get("decision") == "auto_approved", (r3resp.status, r3json.get("ppr_zone"), (r3json.get("approval") or {}).get("decision")))
+        check("[live] auto 구간(10만 원) 요청 → ppr_zone auto · approval.auto_approved(사전 자동 승인·예산 기준) · approved_amount_krw null", r3resp.status == 201 and r3json.get("ppr_zone") == "auto" and (r3json.get("approval") or {}).get("decision") == "auto_approved" and (r3json.get("approval") or {}).get("amount_basis") == "estimated_amount" and (r3json.get("item") or {}).get("approved_amount_krw") is None, (r3resp.status, r3json.get("ppr_zone"), (r3json.get("approval") or {}).get("decision"), (r3json.get("approval") or {}).get("amount_basis")))
         await page.click('.bd-tab[data-tab-go="4"]')
         await page.wait_for_timeout(1000)
         auto_txt = await page.evaluate("() => document.getElementById('wsPanel').innerText.replace(/\\s+/g,' ').trim()")
-        check("[live] ⑤ 승인 화면에 '자동 승인(바로 처리)' 표시", "자동 승인(바로 처리)" in auto_txt and "⑥ 발주·납품으로 이동" in auto_txt, auto_txt[:260])
+        check("[live] ⑤ 승인 화면에 '사전 자동 승인(예산 기준)' 표시", "사전 자동 승인(예산 기준)" in auto_txt and "⑥ 발주·납품으로 이동" in auto_txt, auto_txt[:260])
 
         # ── 11. requester 권한 403 (API 레벨) ─────────────────────
         perm = await page.evaluate("""async () => {
