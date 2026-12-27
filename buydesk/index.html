@@ -750,7 +750,7 @@ section[id]{scroll-margin-top:60px}
         '<label class="bd-f"><span>회사명 <em>*</em></span><input id="fName" type="text" value="' + esc(c.name || "") + '" placeholder="예: (주)한국제조" autocomplete="organization"></label>' +
         '<label class="bd-f"><span>사업자등록번호 (10자리) <em>*</em></span><input id="fBiz" type="text" inputmode="numeric" value="' + esc(c.biz_no ? formatBiz(c.biz_no) : "") + '" placeholder="000-00-00000"></label>' +
         '<label class="bd-f"><span>대표자명 <em>*</em></span><input id="fCeo" type="text" value="' + esc(c.ceo_name || "") + '" placeholder="사업자등록증의 대표자명"></label>' +
-        '<label class="bd-f"><span>개업일자 <em>*</em></span><input id="fOpen" type="date" value="' + esc(c.open_date || "") + '"></label>' +
+        '<label class="bd-f"><span>개업일자 <em>*</em></span><input id="fOpen" type="date" value="' + esc(dateInput(c.open_date)) + '"></label>' +
         '<label class="bd-f"><span>담당자명 (대표 승인권자)</span><input id="fContact" type="text" value="' + esc(c.contact_name || "") + '" placeholder="구매 담당자 이름"></label>' +
         '<label class="bd-f"><span>담당자 이메일 <em>*</em></span><input id="fEmail" type="email" value="' + esc(c.contact_email || "") + '" placeholder="name@company.kr"></label>' +
         '<label class="bd-f"><span>직원 수</span><select id="fEmp">' + ["1~30","31~100","101~300","300 초과"].map(function(o){ return '<option' + ((c.employees === o) ? " selected" : "") + '>' + esc(o) + '</option>'; }).join("") + '</select></label>' +
@@ -766,6 +766,7 @@ section[id]{scroll-margin-top:60px}
     '</div>';
   }
   function formatBiz(v){ var d = digits(v); if (d.length !== 10) return d; return d.slice(0,3) + "-" + d.slice(3,5) + "-" + d.slice(5); }
+  function dateInput(v){ var d = digits(v); if (d.length === 8) return d.slice(0,4) + "-" + d.slice(4,6) + "-" + d.slice(6,8); return v || ""; }
   function verifyResultHtml(){
     var c = state.company || {};
     if (c.demo && c.verified == null){
@@ -1128,7 +1129,7 @@ section[id]{scroll-margin-top:60px}
       }
       var d = r.data, co = d.company || {}, sub = d.subscription || {}, mem = d.member || {}, pc = d.panc_card || {};
       c.id = co.id; c.company_ref = co.company_ref || ""; c.biz_no = co.biz_no || c.biz_no; c.name = co.name || c.name;
-      c.ceo_name = co.ceo_name || c.ceo_name; c.open_date = co.open_date || c.open_date;
+      c.ceo_name = co.ceo_name || c.ceo_name; c.open_date = dateInput(co.open_date || c.open_date);
       c.contact_name = co.contact_name || c.contact_name || ""; c.contact_email = co.contact_email || c.contact_email;
       c.token = d.member_token || ""; c.company_key = d.company_key || "";
       c.role = mem.role || "owner"; c.member_name = mem.name || ""; c.member_email = mem.email || "";
@@ -1164,7 +1165,7 @@ section[id]{scroll-margin-top:60px}
     }
     var co = r.data.company || {}, sub = r.data.subscription || {}, pc = r.data.panc_card || {};
     state.company = Object.assign({}, state.company, {
-      id: co.id, company_ref: co.company_ref || "", name: co.name, biz_no: co.biz_no, ceo_name: co.ceo_name, open_date: co.open_date,
+      id: co.id, company_ref: co.company_ref || "", name: co.name, biz_no: co.biz_no, ceo_name: co.ceo_name, open_date: dateInput(co.open_date),
       contact_name: co.contact_name || "", contact_email: co.contact_email || "",
       demo: false, server: true, token: t, role: null, member_name: "",
       plan: sub.plan || "", plan_label: sub.plan_label || "", monthly_fee_krw: sub.monthly_fee_krw || 0,

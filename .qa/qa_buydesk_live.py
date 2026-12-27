@@ -124,8 +124,14 @@ async def main():
 
         # ── 1. 첫 진입: 서버 연결 배지 ─────────────────────────
         resp = await page.goto(BASE + "/buydesk/", wait_until="domcontentloaded")
-        await page.wait_for_timeout(2800)
         check("[live] /buydesk/ HTTP 200", bool(resp and resp.status == 200), resp.status if resp else None)
+        health_resolved = True
+        try:
+            await page.wait_for_function("() => { const el = document.getElementById('modeChip'); return !!el && (el.innerText || '').indexOf('확인 중') < 0; }", timeout=20000)
+        except Exception:
+            health_resolved = False
+        await page.wait_for_timeout(500)
+        check("[live] health 응답 후 상태 배지 확정", health_resolved, await page.evaluate("() => document.getElementById('modeChip').innerText"))
         c0 = await page.evaluate(CLS_JS)
         R["cls_load"] = c0
         await page.evaluate("document.documentElement.style.scrollBehavior='auto'; window.scrollTo(0,0);")
