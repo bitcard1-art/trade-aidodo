@@ -1,0 +1,1133 @@
+{
+ "base": "http://127.0.0.1:8199",
+ "checks": [
+  {
+   "name": "[main 360×800] HTTP 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "[main 360] 가로 넘침 0px (scrollWidth 360 ≤ innerWidth 360)",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "[main 360] 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 360] CLS < 0.05 (=0)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[main 360] 2입구 카드 겹침 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 360] 2입구 존재",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "[main 360] 입구1 BUYDESK → /buydesk/",
+   "ok": true,
+   "detail": "/buydesk/"
+  },
+  {
+   "name": "[main 360] 입구1 문구 (구매담당 대행·월 정액·재고/여신 0원)",
+   "ok": true,
+   "detail": "BUYDESK · 구매 BPO BUYDESK 구매 BPO 1~300인 기업 구매담당 대행 · 월 정액 · 재고/여신 0원 BUYDESK 시작하기 →"
+  },
+  {
+   "name": "[main 360] 입구2 글로벌 무역장터 (FOB 2~3%·오픈테스트 무료)",
+   "ok": true,
+   "detail": "GLOBAL · 무역장터 글로벌 무역장터 기존 AI 무역 매칭 · FOB 2~3% · 오픈테스트 무료 글로벌 무역장터 바로가기 →"
+  },
+  {
+   "name": "[main 360] 입구가 히어로(h1)보다 위",
+   "ok": true,
+   "detail": "(209, 548)"
+  },
+  {
+   "name": "[main 360] 글로벌 무역장터 기존 화면 보존 (#market·#negotiations·#kyb·#mcp·#howto)",
+   "ok": true,
+   "detail": "{'bpoHref': '/buydesk/', 'tradeHref': '#market', 'bpoText': 'BUYDESK · 구매 BPO BUYDESK 구매 BPO 1~300인 기업 구매담당 대행 · 월 정액 · 재고/여신 0원 BUYDESK 시작하기 →', 'tradeText': 'GLOBAL · 무역장터 글로벌 무역장터 기존 AI 무역 매칭 · FOB 2~3% · 오픈테스트 무료 글로벌 무역장터 바로가기 →', 'bpoTop': 209, 'tradeTop': 359, 'heroTop': 548, 'market': True, 'neg': True, 'kyb': True, 'mcp': True, 'howto': True, 'railBuy': True, 'footBuy': True, 'text': \"AIDO"
+  },
+  {
+   "name": "[main 360] 서랍·푸터에 BUYDESK 링크",
+   "ok": true,
+   "detail": "(True, True)"
+  },
+  {
+   "name": "[main 360] 금지 정보 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 390×844] HTTP 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "[main 390] 가로 넘침 0px (scrollWidth 390 ≤ innerWidth 390)",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "[main 390] 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 390] CLS < 0.05 (=0)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[main 390] 2입구 카드 겹침 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 390] 2입구 존재",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "[main 390] 입구1 BUYDESK → /buydesk/",
+   "ok": true,
+   "detail": "/buydesk/"
+  },
+  {
+   "name": "[main 390] 입구1 문구 (구매담당 대행·월 정액·재고/여신 0원)",
+   "ok": true,
+   "detail": "BUYDESK · 구매 BPO BUYDESK 구매 BPO 1~300인 기업 구매담당 대행 · 월 정액 · 재고/여신 0원 BUYDESK 시작하기 →"
+  },
+  {
+   "name": "[main 390] 입구2 글로벌 무역장터 (FOB 2~3%·오픈테스트 무료)",
+   "ok": true,
+   "detail": "GLOBAL · 무역장터 글로벌 무역장터 기존 AI 무역 매칭 · FOB 2~3% · 오픈테스트 무료 글로벌 무역장터 바로가기 →"
+  },
+  {
+   "name": "[main 390] 입구가 히어로(h1)보다 위",
+   "ok": true,
+   "detail": "(209, 509)"
+  },
+  {
+   "name": "[main 390] 글로벌 무역장터 기존 화면 보존 (#market·#negotiations·#kyb·#mcp·#howto)",
+   "ok": true,
+   "detail": "{'bpoHref': '/buydesk/', 'tradeHref': '#market', 'bpoText': 'BUYDESK · 구매 BPO BUYDESK 구매 BPO 1~300인 기업 구매담당 대행 · 월 정액 · 재고/여신 0원 BUYDESK 시작하기 →', 'tradeText': 'GLOBAL · 무역장터 글로벌 무역장터 기존 AI 무역 매칭 · FOB 2~3% · 오픈테스트 무료 글로벌 무역장터 바로가기 →', 'bpoTop': 209, 'tradeTop': 339, 'heroTop': 509, 'market': True, 'neg': True, 'kyb': True, 'mcp': True, 'howto': True, 'railBuy': True, 'footBuy': True, 'text': \"AIDO"
+  },
+  {
+   "name": "[main 390] 서랍·푸터에 BUYDESK 링크",
+   "ok": true,
+   "detail": "(True, True)"
+  },
+  {
+   "name": "[main 390] 금지 정보 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 390 lang=en] 넘침 0 · 2입구 번역",
+   "ok": true,
+   "detail": "('BUYDESK · Purchase BPO\\nBUYDESK Purchase BPO\\nPurchasing desk for 1–300 employee companies · Monthly flat fee · No invento', [])"
+  },
+  {
+   "name": "[main 390 lang=ja] 넘침 0 · 2입구 번역",
+   "ok": true,
+   "detail": "('BUYDESK · 購買BPO\\nBUYDESK 購買BPO\\n従業員1〜300人の企業の購買担当を代行 · 月額定額 · 在庫・与信0円\\nBUYDESK を始める → | GLOBAL · 貿易マーケット\\nグローバル貿易マーケット\\n既存のAI', [])"
+  },
+  {
+   "name": "[main 390 lang=vi] 넘침 0 · 2입구 번역",
+   "ok": true,
+   "detail": "('BUYDESK · Mua hàng BPO\\nBUYDESK Mua hàng BPO\\nThay phòng mua hàng cho doanh nghiệp 1–300 người · Phí cố định hằng tháng · ', [])"
+  },
+  {
+   "name": "[main 390 lang=zh] 넘침 0 · 2입구 번역",
+   "ok": true,
+   "detail": "('BUYDESK · 采购BPO\\nBUYDESK 采购BPO\\n为1~300人企业代行采购负责人 · 月度固定费 · 库存/授信0元\\n开始 BUYDESK → | GLOBAL · 贸易市场\\n全球贸易市场\\n现有 AI 贸易匹配 · FOB 2~', [])"
+  },
+  {
+   "name": "[main 390 lang=ko] 넘침 0 · 2입구 번역",
+   "ok": true,
+   "detail": "('BUYDESK · 구매 BPO\\nBUYDESK 구매 BPO\\n1~300인 기업 구매담당 대행 · 월 정액 · 재고/여신 0원\\nBUYDESK 시작하기 → | GLOBAL · 무역장터\\n글로벌 무역장터\\n기존 AI 무역 매칭 ', [])"
+  },
+  {
+   "name": "[main 412×915] HTTP 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "[main 412] 가로 넘침 0px (scrollWidth 412 ≤ innerWidth 412)",
+   "ok": true,
+   "detail": "{'vw': 412, 'sw': 412, 'bsw': 412, 'bad': []}"
+  },
+  {
+   "name": "[main 412] 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 412] CLS < 0.05 (=0)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[main 412] 2입구 카드 겹침 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 412] 2입구 존재",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "[main 412] 입구1 BUYDESK → /buydesk/",
+   "ok": true,
+   "detail": "/buydesk/"
+  },
+  {
+   "name": "[main 412] 입구1 문구 (구매담당 대행·월 정액·재고/여신 0원)",
+   "ok": true,
+   "detail": "BUYDESK · 구매 BPO BUYDESK 구매 BPO 1~300인 기업 구매담당 대행 · 월 정액 · 재고/여신 0원 BUYDESK 시작하기 →"
+  },
+  {
+   "name": "[main 412] 입구2 글로벌 무역장터 (FOB 2~3%·오픈테스트 무료)",
+   "ok": true,
+   "detail": "GLOBAL · 무역장터 글로벌 무역장터 기존 AI 무역 매칭 · FOB 2~3% · 오픈테스트 무료 글로벌 무역장터 바로가기 →"
+  },
+  {
+   "name": "[main 412] 입구가 히어로(h1)보다 위",
+   "ok": true,
+   "detail": "(209, 509)"
+  },
+  {
+   "name": "[main 412] 글로벌 무역장터 기존 화면 보존 (#market·#negotiations·#kyb·#mcp·#howto)",
+   "ok": true,
+   "detail": "{'bpoHref': '/buydesk/', 'tradeHref': '#market', 'bpoText': 'BUYDESK · 구매 BPO BUYDESK 구매 BPO 1~300인 기업 구매담당 대행 · 월 정액 · 재고/여신 0원 BUYDESK 시작하기 →', 'tradeText': 'GLOBAL · 무역장터 글로벌 무역장터 기존 AI 무역 매칭 · FOB 2~3% · 오픈테스트 무료 글로벌 무역장터 바로가기 →', 'bpoTop': 209, 'tradeTop': 339, 'heroTop': 509, 'market': True, 'neg': True, 'kyb': True, 'mcp': True, 'howto': True, 'railBuy': True, 'footBuy': True, 'text': \"AIDO"
+  },
+  {
+   "name": "[main 412] 서랍·푸터에 BUYDESK 링크",
+   "ok": true,
+   "detail": "(True, True)"
+  },
+  {
+   "name": "[main 412] 금지 정보 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 1440×900] HTTP 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "[main 1440] 가로 넘침 0px (scrollWidth 1440 ≤ innerWidth 1440)",
+   "ok": true,
+   "detail": "{'vw': 1440, 'sw': 1440, 'bsw': 1440, 'bad': []}"
+  },
+  {
+   "name": "[main 1440] 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 1440] CLS < 0.05 (=0)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[main 1440] 2입구 카드 겹침 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 1440] 2입구 존재",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "[main 1440] 입구1 BUYDESK → /buydesk/",
+   "ok": true,
+   "detail": "/buydesk/"
+  },
+  {
+   "name": "[main 1440] 입구1 문구 (구매담당 대행·월 정액·재고/여신 0원)",
+   "ok": true,
+   "detail": "BUYDESK · 구매 BPO BUYDESK 구매 BPO 1~300인 기업 구매담당 대행 · 월 정액 · 재고/여신 0원 BUYDESK 시작하기 →"
+  },
+  {
+   "name": "[main 1440] 입구2 글로벌 무역장터 (FOB 2~3%·오픈테스트 무료)",
+   "ok": true,
+   "detail": "GLOBAL · 무역장터 글로벌 무역장터 기존 AI 무역 매칭 · FOB 2~3% · 오픈테스트 무료 글로벌 무역장터 바로가기 →"
+  },
+  {
+   "name": "[main 1440] 입구가 히어로(h1)보다 위",
+   "ok": true,
+   "detail": "(145, 333)"
+  },
+  {
+   "name": "[main 1440] 글로벌 무역장터 기존 화면 보존 (#market·#negotiations·#kyb·#mcp·#howto)",
+   "ok": true,
+   "detail": "{'bpoHref': '/buydesk/', 'tradeHref': '#market', 'bpoText': 'BUYDESK · 구매 BPO BUYDESK 구매 BPO 1~300인 기업 구매담당 대행 · 월 정액 · 재고/여신 0원 BUYDESK 시작하기 →', 'tradeText': 'GLOBAL · 무역장터 글로벌 무역장터 기존 AI 무역 매칭 · FOB 2~3% · 오픈테스트 무료 글로벌 무역장터 바로가기 →', 'bpoTop': 145, 'tradeTop': 145, 'heroTop': 333, 'market': True, 'neg': True, 'kyb': True, 'mcp': True, 'howto': True, 'railBuy': True, 'footBuy': True, 'text': \"AIDO"
+  },
+  {
+   "name": "[main 1440] 서랍·푸터에 BUYDESK 링크",
+   "ok": true,
+   "detail": "(True, True)"
+  },
+  {
+   "name": "[main 1440] 금지 정보 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[main 1440 lang=en] 넘침 0 · 2입구 번역",
+   "ok": true,
+   "detail": "('BUYDESK · Purchase BPO\\nBUYDESK Purchase BPO\\nPurchasing desk for 1–300 employee companies · Monthly flat fee · No invento', [])"
+  },
+  {
+   "name": "[main 1440 lang=ja] 넘침 0 · 2입구 번역",
+   "ok": true,
+   "detail": "('BUYDESK · 購買BPO\\nBUYDESK 購買BPO\\n従業員1〜300人の企業の購買担当を代行 · 月額定額 · 在庫・与信0円\\nBUYDESK を始める → | GLOBAL · 貿易マーケット\\nグローバル貿易マーケット\\n既存のAI', [])"
+  },
+  {
+   "name": "[main 1440 lang=vi] 넘침 0 · 2입구 번역",
+   "ok": true,
+   "detail": "('BUYDESK · Mua hàng BPO\\nBUYDESK Mua hàng BPO\\nThay phòng mua hàng cho doanh nghiệp 1–300 người · Phí cố định hằng tháng · ', [])"
+  },
+  {
+   "name": "[main 1440 lang=zh] 넘침 0 · 2입구 번역",
+   "ok": true,
+   "detail": "('BUYDESK · 采购BPO\\nBUYDESK 采购BPO\\n为1~300人企业代行采购负责人 · 月度固定费 · 库存/授信0元\\n开始 BUYDESK → | GLOBAL · 贸易市场\\n全球贸易市场\\n现有 AI 贸易匹配 · FOB 2~', [])"
+  },
+  {
+   "name": "[main 1440 lang=ko] 넘침 0 · 2입구 번역",
+   "ok": true,
+   "detail": "('BUYDESK · 구매 BPO\\nBUYDESK 구매 BPO\\n1~300인 기업 구매담당 대행 · 월 정액 · 재고/여신 0원\\nBUYDESK 시작하기 → | GLOBAL · 무역장터\\n글로벌 무역장터\\n기존 AI 무역 매칭 ', [])"
+  },
+  {
+   "name": "[buydesk 360×800] HTTP 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "[buydesk 360] 가로 넘침 0px (scrollWidth 360 ≤ innerWidth 360)",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "[buydesk 360] 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 360] CLS < 0.05 (=0)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[buydesk 360] 카드·버튼 겹침 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 360] 한 줄 정의 문구",
+   "ok": true,
+   "detail": "AIDODO BUYDESK 이용 흐름 가격 워크스페이스 ← 무역장터 BUYDESK · 구매 BPO — 월 정액 BUYDESK 구매 BPO 기업의 구매담당 직원 1명 역할을 판크 명함 + AI 사전 조율로 대신하는 월 정액 구매 BPO 직원 10~299인 반복 구매 기업 · 구매 전담 없"
+  },
+  {
+   "name": "[buydesk 360] 3등급 가격 (49만/99만/199만 · VAT 별도 · [협의 예정])",
+   "ok": true,
+   "detail": "['베이직 월 49만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →', '스탠다드 월 99만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →', '프로 월 199만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →']"
+  },
+  {
+   "name": "[buydesk 360] 파일럿 조건 (첫 달 49만 차감·세팅비 0원·자동갱신 없음·해지 시 기록 기업 소유)",
+   "ok": true,
+   "detail": "파일럿 조건 첫 달 49만 원 — 정식 전환 시 차감 세팅비 0원 자동갱신 없음 (원할 때 언제든 해지) 해지해도 기록은 기업 소유"
+  },
+  {
+   "name": "[buydesk 360] 시작하기 버튼 — 상단(히어로) 1개 이상",
+   "ok": true,
+   "detail": "[{'top': 353, 'txt': '시작하기 →', 'href': '#ws'}, {'top': 4303, 'txt': '시작하기 →', 'href': '#ws'}]"
+  },
+  {
+   "name": "[buydesk 360] 시작하기 버튼 — 가격표 아래 1개 이상",
+   "ok": true,
+   "detail": "[{'top': 353, 'txt': '시작하기 →', 'href': '#ws'}, {'top': 4303, 'txt': '시작하기 →', 'href': '#ws'}]"
+  },
+  {
+   "name": "[buydesk 360] 시연 체험·백엔드 상태 표시",
+   "ok": true,
+   "detail": "시연 체험 모드 · 서버 미연결 · 입력은 이 브라우저에만 저장"
+  },
+  {
+   "name": "[buydesk 360] 금지 정보 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 360] 워크스페이스 스크롤 상태 넘침 0px·잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': []}"
+  },
+  {
+   "name": "[buydesk 360] 워크스페이스 7탭 존재",
+   "ok": true,
+   "detail": "['① 가입·사업자 확인', '② 판크 구매 기준', '③ 구매 요청', '④ 견적 비교', '⑤ 승인·반려', '⑥ 발주·납품', '⑦ TRACE 이력']"
+  },
+  {
+   "name": "[buydesk 360] 탭1 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 360] 탭2 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 360] 탭3 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 360] 탭4 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 360] 탭5 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 360] 탭6 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 360] 탭7 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 360] 업종 템플릿 목록에 병원 템플릿 포함",
+   "ok": true,
+   "detail": "['일반 기업(사무·서비스) 구매담당 템플릿', '제조·유통 기업 구매담당 템플릿', '병원(피부·성형·모발·동물) 구매담당 템플릿']"
+  },
+  {
+   "name": "[buydesk 360] 병원 템플릿 품목 예시(소모품·진료재료·장비)",
+   "ok": true,
+   "detail": "병원(피부·성형·모발·동물) 구매담당 템플릿 품목 예시: 소모품 · 진료재료 · 장비 안내 문구: 의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수 기본 금액 구간(수정 가능 · [협의 예정]): ① 바로 처리 100,000원 이하 · ② 조율해서 처리 1,000,000원 이하 · ③ 원장 승인"
+  },
+  {
+   "name": "[buydesk 360] 병원 템플릿 안내(의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수)",
+   "ok": true,
+   "detail": "병원(피부·성형·모발·동물) 구매담당 템플릿 품목 예시: 소모품 · 진료재료 · 장비 안내 문구: 의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수 기본 금액 구간(수정 가능 · [협의 예정]): ① 바로 처리 100,000원 이하 · ② 조율해서 처리 1,000,000원 이하 · ③ 원장 승인"
+  },
+  {
+   "name": "[buydesk 360] 병원 템플릿 → ③ 원장 승인 표시",
+   "ok": true,
+   "detail": "① 바로 처리 100,000원 이하 판크·AI가 바로 진행하고 기록만 남깁니다. ② 조율해서 처리 100,000원 초과 ~ 1,000,000원 이하 공급사 카탈로그·거래처와 AI가 미리 협의해 견적 비교표를 정리합니다. ③ 원장 승인 1,000,000원 초과 · 금지 거래처 사람 원장 승인 없이는 발주하지 않습니다."
+  },
+  {
+   "name": "[buydesk 360] 병원 템플릿 상태 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 360] 요청 등록 → ④ 견적 비교로 이동",
+   "ok": true,
+   "detail": "{'panel': '④ 견적 비교표\\n테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시\\n수량 100박스 · 희망 납기 - · 예산 3,000,000원 · PPR 구간 ② 조율해서 처리\\n\\nAI 사전 조율이 정리한 견적 2~3개입니다. 단가·납기·과거 단가 대비·추천 근거를 나란히 보고 사람이 고릅니다.\\n\\n한빛오피스(주) [예시]\\n시연 예시\\n단가\\n30,', 'tabSel': '④ 견적 비교'}"
+  },
+  {
+   "name": "[buydesk 360] 승인 → ⑥ 발주·납품으로 이동",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000"
+  },
+  {
+   "name": "[buydesk 360] 발주 기록 → 발주번호 PO-· 발주됨 (비수탁)",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 발주됨 공급사 확인번호 · 송장번호 (선택) 발주 기록 (비수"
+  },
+  {
+   "name": "[buydesk 360] 납품 확인 기록 → 납품 확인됨",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 납품 확인됨 공급사 확인번호 · 송장번호 (선택) 발주 기록 "
+  },
+  {
+   "name": "[buydesk 360] 정산 확인 기록 (기업 직접 결제)",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 정산 확인 (기업 직접 결제) 공급사 확인번호 · 송장번호 ("
+  },
+  {
+   "name": "[buydesk 360] TRACE 타임라인 — 승인·발주·납품·정산 기록 쌓임",
+   "ok": true,
+   "detail": "(12, '⑦ TRACE 이력 타임라인 모든 요청·견적·승인·발주·납품·기준 변경을 시각과 함께 수정·삭제할 수 없는 기록으로 남깁니다. 해지해도 기록은 기업 소유입니다. 2026-12-28 00:22:12 요청사람 · 김구매 [예시] 구매 요청 등록 — BD-20261227-001 · 사무용 복합기 토너 20박스 · 소모품 (20박스) [시연 예시] 2026-12-')"
+  },
+  {
+   "name": "[buydesk 360] 흐름 완료 후 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390×844] HTTP 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "[buydesk 390] 가로 넘침 0px (scrollWidth 390 ≤ innerWidth 390)",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "[buydesk 390] 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] CLS < 0.05 (=0)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[buydesk 390] 카드·버튼 겹침 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] 한 줄 정의 문구",
+   "ok": true,
+   "detail": "AIDODO BUYDESK 이용 흐름 가격 워크스페이스 ← 무역장터 BUYDESK · 구매 BPO — 월 정액 BUYDESK 구매 BPO 기업의 구매담당 직원 1명 역할을 판크 명함 + AI 사전 조율로 대신하는 월 정액 구매 BPO 직원 10~299인 반복 구매 기업 · 구매 전담 없"
+  },
+  {
+   "name": "[buydesk 390] 3등급 가격 (49만/99만/199만 · VAT 별도 · [협의 예정])",
+   "ok": true,
+   "detail": "['베이직 월 49만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →', '스탠다드 월 99만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →', '프로 월 199만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →']"
+  },
+  {
+   "name": "[buydesk 390] 파일럿 조건 (첫 달 49만 차감·세팅비 0원·자동갱신 없음·해지 시 기록 기업 소유)",
+   "ok": true,
+   "detail": "파일럿 조건 첫 달 49만 원 — 정식 전환 시 차감 세팅비 0원 자동갱신 없음 (원할 때 언제든 해지) 해지해도 기록은 기업 소유"
+  },
+  {
+   "name": "[buydesk 390] 시작하기 버튼 — 상단(히어로) 1개 이상",
+   "ok": true,
+   "detail": "[{'top': 353, 'txt': '시작하기 →', 'href': '#ws'}, {'top': 4140, 'txt': '시작하기 →', 'href': '#ws'}]"
+  },
+  {
+   "name": "[buydesk 390] 시작하기 버튼 — 가격표 아래 1개 이상",
+   "ok": true,
+   "detail": "[{'top': 353, 'txt': '시작하기 →', 'href': '#ws'}, {'top': 4140, 'txt': '시작하기 →', 'href': '#ws'}]"
+  },
+  {
+   "name": "[buydesk 390] 시연 체험·백엔드 상태 표시",
+   "ok": true,
+   "detail": "시연 체험 모드 · 서버 미연결 · 입력은 이 브라우저에만 저장"
+  },
+  {
+   "name": "[buydesk 390] 금지 정보 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] 워크스페이스 스크롤 상태 넘침 0px·잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "[buydesk 390] 워크스페이스 7탭 존재",
+   "ok": true,
+   "detail": "['① 가입·사업자 확인', '② 판크 구매 기준', '③ 구매 요청', '④ 견적 비교', '⑤ 승인·반려', '⑥ 발주·납품', '⑦ TRACE 이력']"
+  },
+  {
+   "name": "[buydesk 390] 탭1 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] 탭2 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] 탭3 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] 탭4 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] 탭5 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] 탭6 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] 탭7 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] 업종 템플릿 목록에 병원 템플릿 포함",
+   "ok": true,
+   "detail": "['일반 기업(사무·서비스) 구매담당 템플릿', '제조·유통 기업 구매담당 템플릿', '병원(피부·성형·모발·동물) 구매담당 템플릿']"
+  },
+  {
+   "name": "[buydesk 390] 병원 템플릿 품목 예시(소모품·진료재료·장비)",
+   "ok": true,
+   "detail": "병원(피부·성형·모발·동물) 구매담당 템플릿 품목 예시: 소모품 · 진료재료 · 장비 안내 문구: 의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수 기본 금액 구간(수정 가능 · [협의 예정]): ① 바로 처리 100,000원 이하 · ② 조율해서 처리 1,000,000원 이하 · ③ 원장 승인"
+  },
+  {
+   "name": "[buydesk 390] 병원 템플릿 안내(의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수)",
+   "ok": true,
+   "detail": "병원(피부·성형·모발·동물) 구매담당 템플릿 품목 예시: 소모품 · 진료재료 · 장비 안내 문구: 의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수 기본 금액 구간(수정 가능 · [협의 예정]): ① 바로 처리 100,000원 이하 · ② 조율해서 처리 1,000,000원 이하 · ③ 원장 승인"
+  },
+  {
+   "name": "[buydesk 390] 병원 템플릿 → ③ 원장 승인 표시",
+   "ok": true,
+   "detail": "① 바로 처리 100,000원 이하 판크·AI가 바로 진행하고 기록만 남깁니다. ② 조율해서 처리 100,000원 초과 ~ 1,000,000원 이하 공급사 카탈로그·거래처와 AI가 미리 협의해 견적 비교표를 정리합니다. ③ 원장 승인 1,000,000원 초과 · 금지 거래처 사람 원장 승인 없이는 발주하지 않습니다."
+  },
+  {
+   "name": "[buydesk 390] 병원 템플릿 상태 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] 요청 등록 → ④ 견적 비교로 이동",
+   "ok": true,
+   "detail": "{'panel': '④ 견적 비교표\\n테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시\\n수량 100박스 · 희망 납기 - · 예산 3,000,000원 · PPR 구간 ② 조율해서 처리\\n\\nAI 사전 조율이 정리한 견적 2~3개입니다. 단가·납기·과거 단가 대비·추천 근거를 나란히 보고 사람이 고릅니다.\\n\\n한빛오피스(주) [예시]\\n시연 예시\\n단가\\n30,', 'tabSel': '④ 견적 비교'}"
+  },
+  {
+   "name": "[buydesk 390] 승인 → ⑥ 발주·납품으로 이동",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000"
+  },
+  {
+   "name": "[buydesk 390] 발주 기록 → 발주번호 PO-· 발주됨 (비수탁)",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 발주됨 공급사 확인번호 · 송장번호 (선택) 발주 기록 (비수"
+  },
+  {
+   "name": "[buydesk 390] 납품 확인 기록 → 납품 확인됨",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 납품 확인됨 공급사 확인번호 · 송장번호 (선택) 발주 기록 "
+  },
+  {
+   "name": "[buydesk 390] 정산 확인 기록 (기업 직접 결제)",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 정산 확인 (기업 직접 결제) 공급사 확인번호 · 송장번호 ("
+  },
+  {
+   "name": "[buydesk 390] TRACE 타임라인 — 승인·발주·납품·정산 기록 쌓임",
+   "ok": true,
+   "detail": "(12, '⑦ TRACE 이력 타임라인 모든 요청·견적·승인·발주·납품·기준 변경을 시각과 함께 수정·삭제할 수 없는 기록으로 남깁니다. 해지해도 기록은 기업 소유입니다. 2026-12-28 00:22:22 요청사람 · 김구매 [예시] 구매 요청 등록 — BD-20261227-001 · 사무용 복합기 토너 20박스 · 소모품 (20박스) [시연 예시] 2026-12-')"
+  },
+  {
+   "name": "[buydesk 390] 흐름 완료 후 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 390] 국세청 사업자번호 확인 응답 처리(일치/불일치/확인불가)",
+   "ok": true,
+   "detail": "확인 불가 — 국세청 확인 서비스에 연결하지 못했습니다 — 시연 체험으로 계속합니다."
+  },
+  {
+   "name": "[buydesk 390] 확인 결과 표시 후 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412×915] HTTP 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "[buydesk 412] 가로 넘침 0px (scrollWidth 412 ≤ innerWidth 412)",
+   "ok": true,
+   "detail": "{'vw': 412, 'sw': 412, 'bsw': 412, 'bad': []}"
+  },
+  {
+   "name": "[buydesk 412] 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412] CLS < 0.05 (=0)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[buydesk 412] 카드·버튼 겹침 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412] 한 줄 정의 문구",
+   "ok": true,
+   "detail": "AIDODO BUYDESK 이용 흐름 가격 워크스페이스 ← 무역장터 BUYDESK · 구매 BPO — 월 정액 BUYDESK 구매 BPO 기업의 구매담당 직원 1명 역할을 판크 명함 + AI 사전 조율로 대신하는 월 정액 구매 BPO 직원 10~299인 반복 구매 기업 · 구매 전담 없"
+  },
+  {
+   "name": "[buydesk 412] 3등급 가격 (49만/99만/199만 · VAT 별도 · [협의 예정])",
+   "ok": true,
+   "detail": "['베이직 월 49만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →', '스탠다드 월 99만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →', '프로 월 199만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →']"
+  },
+  {
+   "name": "[buydesk 412] 파일럿 조건 (첫 달 49만 차감·세팅비 0원·자동갱신 없음·해지 시 기록 기업 소유)",
+   "ok": true,
+   "detail": "파일럿 조건 첫 달 49만 원 — 정식 전환 시 차감 세팅비 0원 자동갱신 없음 (원할 때 언제든 해지) 해지해도 기록은 기업 소유"
+  },
+  {
+   "name": "[buydesk 412] 시작하기 버튼 — 상단(히어로) 1개 이상",
+   "ok": true,
+   "detail": "[{'top': 347, 'txt': '시작하기 →', 'href': '#ws'}, {'top': 4093, 'txt': '시작하기 →', 'href': '#ws'}]"
+  },
+  {
+   "name": "[buydesk 412] 시작하기 버튼 — 가격표 아래 1개 이상",
+   "ok": true,
+   "detail": "[{'top': 347, 'txt': '시작하기 →', 'href': '#ws'}, {'top': 4093, 'txt': '시작하기 →', 'href': '#ws'}]"
+  },
+  {
+   "name": "[buydesk 412] 시연 체험·백엔드 상태 표시",
+   "ok": true,
+   "detail": "시연 체험 모드 · 서버 미연결 · 입력은 이 브라우저에만 저장"
+  },
+  {
+   "name": "[buydesk 412] 금지 정보 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412] 워크스페이스 스크롤 상태 넘침 0px·잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 412, 'sw': 412, 'bsw': 412, 'bad': []}"
+  },
+  {
+   "name": "[buydesk 412] 워크스페이스 7탭 존재",
+   "ok": true,
+   "detail": "['① 가입·사업자 확인', '② 판크 구매 기준', '③ 구매 요청', '④ 견적 비교', '⑤ 승인·반려', '⑥ 발주·납품', '⑦ TRACE 이력']"
+  },
+  {
+   "name": "[buydesk 412] 탭1 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412] 탭2 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412] 탭3 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412] 탭4 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412] 탭5 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412] 탭6 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412] 탭7 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412] 업종 템플릿 목록에 병원 템플릿 포함",
+   "ok": true,
+   "detail": "['일반 기업(사무·서비스) 구매담당 템플릿', '제조·유통 기업 구매담당 템플릿', '병원(피부·성형·모발·동물) 구매담당 템플릿']"
+  },
+  {
+   "name": "[buydesk 412] 병원 템플릿 품목 예시(소모품·진료재료·장비)",
+   "ok": true,
+   "detail": "병원(피부·성형·모발·동물) 구매담당 템플릿 품목 예시: 소모품 · 진료재료 · 장비 안내 문구: 의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수 기본 금액 구간(수정 가능 · [협의 예정]): ① 바로 처리 100,000원 이하 · ② 조율해서 처리 1,000,000원 이하 · ③ 원장 승인"
+  },
+  {
+   "name": "[buydesk 412] 병원 템플릿 안내(의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수)",
+   "ok": true,
+   "detail": "병원(피부·성형·모발·동물) 구매담당 템플릿 품목 예시: 소모품 · 진료재료 · 장비 안내 문구: 의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수 기본 금액 구간(수정 가능 · [협의 예정]): ① 바로 처리 100,000원 이하 · ② 조율해서 처리 1,000,000원 이하 · ③ 원장 승인"
+  },
+  {
+   "name": "[buydesk 412] 병원 템플릿 → ③ 원장 승인 표시",
+   "ok": true,
+   "detail": "① 바로 처리 100,000원 이하 판크·AI가 바로 진행하고 기록만 남깁니다. ② 조율해서 처리 100,000원 초과 ~ 1,000,000원 이하 공급사 카탈로그·거래처와 AI가 미리 협의해 견적 비교표를 정리합니다. ③ 원장 승인 1,000,000원 초과 · 금지 거래처 사람 원장 승인 없이는 발주하지 않습니다."
+  },
+  {
+   "name": "[buydesk 412] 병원 템플릿 상태 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 412] 요청 등록 → ④ 견적 비교로 이동",
+   "ok": true,
+   "detail": "{'panel': '④ 견적 비교표\\n테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시\\n수량 100박스 · 희망 납기 - · 예산 3,000,000원 · PPR 구간 ② 조율해서 처리\\n\\nAI 사전 조율이 정리한 견적 2~3개입니다. 단가·납기·과거 단가 대비·추천 근거를 나란히 보고 사람이 고릅니다.\\n\\n한빛오피스(주) [예시]\\n시연 예시\\n단가\\n30,', 'tabSel': '④ 견적 비교'}"
+  },
+  {
+   "name": "[buydesk 412] 승인 → ⑥ 발주·납품으로 이동",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000"
+  },
+  {
+   "name": "[buydesk 412] 발주 기록 → 발주번호 PO-· 발주됨 (비수탁)",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 발주됨 공급사 확인번호 · 송장번호 (선택) 발주 기록 (비수"
+  },
+  {
+   "name": "[buydesk 412] 납품 확인 기록 → 납품 확인됨",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 납품 확인됨 공급사 확인번호 · 송장번호 (선택) 발주 기록 "
+  },
+  {
+   "name": "[buydesk 412] 정산 확인 기록 (기업 직접 결제)",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 정산 확인 (기업 직접 결제) 공급사 확인번호 · 송장번호 ("
+  },
+  {
+   "name": "[buydesk 412] TRACE 타임라인 — 승인·발주·납품·정산 기록 쌓임",
+   "ok": true,
+   "detail": "(12, '⑦ TRACE 이력 타임라인 모든 요청·견적·승인·발주·납품·기준 변경을 시각과 함께 수정·삭제할 수 없는 기록으로 남깁니다. 해지해도 기록은 기업 소유입니다. 2026-12-28 00:22:37 요청사람 · 김구매 [예시] 구매 요청 등록 — BD-20261227-001 · 사무용 복합기 토너 20박스 · 소모품 (20박스) [시연 예시] 2026-12-')"
+  },
+  {
+   "name": "[buydesk 412] 흐름 완료 후 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440×900] HTTP 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "[buydesk 1440] 가로 넘침 0px (scrollWidth 1440 ≤ innerWidth 1440)",
+   "ok": true,
+   "detail": "{'vw': 1440, 'sw': 1440, 'bsw': 1440, 'bad': []}"
+  },
+  {
+   "name": "[buydesk 1440] 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440] CLS < 0.05 (=0)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[buydesk 1440] 카드·버튼 겹침 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440] 한 줄 정의 문구",
+   "ok": true,
+   "detail": "AIDODO BUYDESK 이용 흐름 가격 워크스페이스 ← 무역장터 BUYDESK · 구매 BPO — 월 정액 BUYDESK 구매 BPO 기업의 구매담당 직원 1명 역할을 판크 명함 + AI 사전 조율로 대신하는 월 정액 구매 BPO 직원 10~299인 반복 구매 기업 · 구매 전담 없"
+  },
+  {
+   "name": "[buydesk 1440] 3등급 가격 (49만/99만/199만 · VAT 별도 · [협의 예정])",
+   "ok": true,
+   "detail": "['베이직 월 49만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →', '스탠다드 월 99만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →', '프로 월 199만 원 VAT 별도 · [협의 예정] 월 정액 · 거래액 연동 수수료 없음 세팅비 0원 · 자동갱신 없음 포함 범위(요청 건수·공급사 수) [협의 예정] 이 등급으로 시작하기 →']"
+  },
+  {
+   "name": "[buydesk 1440] 파일럿 조건 (첫 달 49만 차감·세팅비 0원·자동갱신 없음·해지 시 기록 기업 소유)",
+   "ok": true,
+   "detail": "파일럿 조건 첫 달 49만 원 — 정식 전환 시 차감 세팅비 0원 자동갱신 없음 (원할 때 언제든 해지) 해지해도 기록은 기업 소유"
+  },
+  {
+   "name": "[buydesk 1440] 시작하기 버튼 — 상단(히어로) 1개 이상",
+   "ok": true,
+   "detail": "[{'top': 284, 'txt': '시작하기 →', 'href': '#ws'}, {'top': 2321, 'txt': '시작하기 →', 'href': '#ws'}]"
+  },
+  {
+   "name": "[buydesk 1440] 시작하기 버튼 — 가격표 아래 1개 이상",
+   "ok": true,
+   "detail": "[{'top': 284, 'txt': '시작하기 →', 'href': '#ws'}, {'top': 2321, 'txt': '시작하기 →', 'href': '#ws'}]"
+  },
+  {
+   "name": "[buydesk 1440] 시연 체험·백엔드 상태 표시",
+   "ok": true,
+   "detail": "시연 체험 모드 · 서버 미연결 · 입력은 이 브라우저에만 저장"
+  },
+  {
+   "name": "[buydesk 1440] 금지 정보 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440] 워크스페이스 스크롤 상태 넘침 0px·잘림 0건",
+   "ok": true,
+   "detail": "{'vw': 1440, 'sw': 1440, 'bsw': 1440, 'bad': []}"
+  },
+  {
+   "name": "[buydesk 1440] 워크스페이스 7탭 존재",
+   "ok": true,
+   "detail": "['① 가입·사업자 확인', '② 판크 구매 기준', '③ 구매 요청', '④ 견적 비교', '⑤ 승인·반려', '⑥ 발주·납품', '⑦ TRACE 이력']"
+  },
+  {
+   "name": "[buydesk 1440] 탭1 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440] 탭2 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440] 탭3 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440] 탭4 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440] 탭5 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440] 탭6 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440] 탭7 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440] 업종 템플릿 목록에 병원 템플릿 포함",
+   "ok": true,
+   "detail": "['일반 기업(사무·서비스) 구매담당 템플릿', '제조·유통 기업 구매담당 템플릿', '병원(피부·성형·모발·동물) 구매담당 템플릿']"
+  },
+  {
+   "name": "[buydesk 1440] 병원 템플릿 품목 예시(소모품·진료재료·장비)",
+   "ok": true,
+   "detail": "병원(피부·성형·모발·동물) 구매담당 템플릿 품목 예시: 소모품 · 진료재료 · 장비 안내 문구: 의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수 기본 금액 구간(수정 가능 · [협의 예정]): ① 바로 처리 100,000원 이하 · ② 조율해서 처리 1,000,000원 이하 · ③ 원장 승인"
+  },
+  {
+   "name": "[buydesk 1440] 병원 템플릿 안내(의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수)",
+   "ok": true,
+   "detail": "병원(피부·성형·모발·동물) 구매담당 템플릿 품목 예시: 소모품 · 진료재료 · 장비 안내 문구: 의약품·의료기기 직접 매입/재판매 및 대금 수탁 없음 · 병원-공급사 직접 결제 · 원장 승인 필수 기본 금액 구간(수정 가능 · [협의 예정]): ① 바로 처리 100,000원 이하 · ② 조율해서 처리 1,000,000원 이하 · ③ 원장 승인"
+  },
+  {
+   "name": "[buydesk 1440] 병원 템플릿 → ③ 원장 승인 표시",
+   "ok": true,
+   "detail": "① 바로 처리 100,000원 이하 판크·AI가 바로 진행하고 기록만 남깁니다. ② 조율해서 처리 100,000원 초과 ~ 1,000,000원 이하 공급사 카탈로그·거래처와 AI가 미리 협의해 견적 비교표를 정리합니다. ③ 원장 승인 1,000,000원 초과 · 금지 거래처 사람 원장 승인 없이는 발주하지 않습니다."
+  },
+  {
+   "name": "[buydesk 1440] 병원 템플릿 상태 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[buydesk 1440] 요청 등록 → ④ 견적 비교로 이동",
+   "ok": true,
+   "detail": "{'panel': '④ 견적 비교표\\n테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시\\n수량 100박스 · 희망 납기 - · 예산 3,000,000원 · PPR 구간 ② 조율해서 처리\\n\\nAI 사전 조율이 정리한 견적 2~3개입니다. 단가·납기·과거 단가 대비·추천 근거를 나란히 보고 사람이 고릅니다.\\n\\n한빛오피스(주) [예시]\\n시연 예시\\n단가\\n30,', 'tabSel': '④ 견적 비교'}"
+  },
+  {
+   "name": "[buydesk 1440] 승인 → ⑥ 발주·납품으로 이동",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000"
+  },
+  {
+   "name": "[buydesk 1440] 발주 기록 → 발주번호 PO-· 발주됨 (비수탁)",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 발주됨 공급사 확인번호 · 송장번호 (선택) 발주 기록 (비수"
+  },
+  {
+   "name": "[buydesk 1440] 납품 확인 기록 → 납품 확인됨",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 납품 확인됨 공급사 확인번호 · 송장번호 (선택) 발주 기록 "
+  },
+  {
+   "name": "[buydesk 1440] 정산 확인 기록 (기업 직접 결제)",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 테스트 구매 요청 — 포장재 100박스 BD-20261228-001 시연 예시 공급사: 한빛오피스(주) [예시] · 합계 3,000,000원 · 승인: 이영도 (2026-12-28 00:22) 발주번호: PO-20261228-001 · 진행 상태: 정산 확인 (기업 직접 결제) 공급사 확인번호 · 송장번호 ("
+  },
+  {
+   "name": "[buydesk 1440] TRACE 타임라인 — 승인·발주·납품·정산 기록 쌓임",
+   "ok": true,
+   "detail": "(12, '⑦ TRACE 이력 타임라인 모든 요청·견적·승인·발주·납품·기준 변경을 시각과 함께 수정·삭제할 수 없는 기록으로 남깁니다. 해지해도 기록은 기업 소유입니다. 2026-12-28 00:22:47 요청사람 · 김구매 [예시] 구매 요청 등록 — BD-20261227-001 · 사무용 복합기 토너 20박스 · 소모품 (20박스) [시연 예시] 2026-12-')"
+  },
+  {
+   "name": "[buydesk 1440] 흐름 완료 후 넘침 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "pageerror 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "콘솔 에러 0 (네트워크/CORS 차단 제외)",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "fail": [],
+ "shots": [
+  "/workspace/downloads/buydesk-home-390.png",
+  "/workspace/downloads/buydesk-landing-390.png",
+  "/workspace/downloads/buydesk-workspace-390.png"
+ ],
+ "page_errors": [],
+ "console_errors": [
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?market_mode=global&limit=50' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/trade/origin-notice' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: ",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/trade/origin-notice' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: ",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?market_mode=global&limit=50' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/trade/origin-notice' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: ",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?market_mode=global&limit=50' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/origin-notice' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: ",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?market_mode=global&limit=50' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "bd360:Access to fetch at 'https://api.aidodo.kr/v1/trade-bpo/health' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested ",
+  "bd360:Failed to load resource: net::ERR_FAILED",
+  "bd390:Access to fetch at 'https://api.aidodo.kr/v1/trade-bpo/health' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested ",
+  "bd390:Failed to load resource: net::ERR_FAILED",
+  "bd390:Access to fetch at 'https://api.aidodo.kr/v1/kamf/biz/verify' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "bd390:Failed to load resource: net::ERR_FAILED",
+  "bd412:Access to fetch at 'https://api.aidodo.kr/v1/trade-bpo/health' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested ",
+  "bd412:Failed to load resource: net::ERR_FAILED",
+  "bd1440:Access to fetch at 'https://api.aidodo.kr/v1/trade-bpo/health' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested ",
+  "bd1440:Failed to load resource: net::ERR_FAILED"
+ ],
+ "cls": {
+  "main-360": 0,
+  "main-390": 0,
+  "main-412": 0,
+  "main-1440": 0,
+  "buydesk-360": 0,
+  "buydesk-390": 0,
+  "buydesk-412": 0,
+  "buydesk-1440": 0
+ },
+ "console_errors_net": [
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?market_mode=global&limit=50' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/trade/origin-notice' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: ",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main360:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "main360:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/trade/origin-notice' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: ",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?market_mode=global&limit=50' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main390:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "main390:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/trade/origin-notice' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: ",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?market_mode=global&limit=50' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main412:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "main412:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/sponsors' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'A",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/origin-notice' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: ",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/negotiations?limit=60' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/liquidity' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/trade/listings?market_mode=global&limit=50' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "main1440:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the req",
+  "main1440:Failed to load resource: net::ERR_FAILED",
+  "bd360:Access to fetch at 'https://api.aidodo.kr/v1/trade-bpo/health' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested ",
+  "bd360:Failed to load resource: net::ERR_FAILED",
+  "bd390:Access to fetch at 'https://api.aidodo.kr/v1/trade-bpo/health' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested ",
+  "bd390:Failed to load resource: net::ERR_FAILED",
+  "bd390:Access to fetch at 'https://api.aidodo.kr/v1/kamf/biz/verify' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No '",
+  "bd390:Failed to load resource: net::ERR_FAILED",
+  "bd412:Access to fetch at 'https://api.aidodo.kr/v1/trade-bpo/health' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested ",
+  "bd412:Failed to load resource: net::ERR_FAILED",
+  "bd1440:Access to fetch at 'https://api.aidodo.kr/v1/trade-bpo/health' from origin 'http://127.0.0.1:8199' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested ",
+  "bd1440:Failed to load resource: net::ERR_FAILED"
+ ],
+ "ok": true
+}
