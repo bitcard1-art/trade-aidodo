@@ -1,0 +1,83 @@
+{
+ "checks": [
+  {
+   "name": "UI1 가입 직후(미확인 운영 회사) ① 탭에 국세청 확인 대기 배너",
+   "ok": true,
+   "detail": "국세청 사업자등록정보 확인 대기 — 아래 [국세청 사업자번호 확인]을 실행해 통과해야 ②~⑦ 단계가 열립니다."
+  },
+  {
+   "name": "UI2 잠금 상태에서 ③ 탭 → '국세청 사업자등록정보 확인이 필요합니다' + 운영 요청·발주 잠김 안내 + ① 이동 버튼",
+   "ok": true,
+   "detail": "국세청 사업자등록정보 확인이 필요합니다 확인 대기 운영 요청·발주가 잠겨 있습니다 — 국세청 사업자등록정보 진위확인을 통과해야 구매 기준·구매 요청·발주를 이용할 수 있습니다. ① 가입·사업자 확인에서 사업자등록번호·대표자명·개업일자를 다시 확인하고 [국세청 사업자번호 확인]을 실행해 주세요. 확인을 통과하면 바로 열립니다. ① 가입·사업자 확인으로 이동 →"
+  },
+  {
+   "name": "UI3 잠금 카드 390px 가로 넘침 0",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390}"
+  },
+  {
+   "name": "UI4 국세청 확인(가상 사업자번호) → mismatch · verify_gate.locked true · operational_locked true",
+   "ok": true,
+   "detail": "{'status': 'mismatch', 'available': True, 'gate': {'verify_status': 'mismatch', 'is_test': False, 'locked': True, 'state': 'mismatch', 'label': '국세청 정보 불일치 — 재확인 필요'}, 'operational_locked': True}"
+  },
+  {
+   "name": "UI5 불일치 후 ② 탭 잠금 — 불일치 사유 문구 표시",
+   "ok": true,
+   "detail": "국세청 사업자등록정보 확인이 필요합니다 확인 대기 운영 요청·발주가 잠겨 있습니다 — 입력한 사업자등록번호·대표자명·개업일자가 국세청 사업자등록정보와 일치하지 않습니다. 사업자등록증의 값을 확인한 뒤 다시 확인해 주세요. ① 가입·사업자 확인에서 사업자등록번호·대표자명·개업일자를 다시 확인하고 [국세청 사업자번호 확인]을 실행해 주세요. 확인을 통과하면 바로 열립니다. ① 가입·사업자 확인으로 이동 →"
+  },
+  {
+   "name": "UI6 새로고침 후에도 잠금 유지(저장된 verify_gate 사용)",
+   "ok": true,
+   "detail": "국세청 사업자등록정보 확인이 필요합니다 확인 대기 운영 요청·발주가 잠겨 있습니다 — 입력한 사업자등록번호·대표자명·개업일자가 국세청 사업자등록정보와 일치하지 않습니다. 사업자등록증의 값을 확인한 뒤 다시 확인해 주세요. ① 가입·사업자 확인에서 사업자등록번호·대표자명·개업일자를 다시 확인하고 [국세청 사업자번호 확인]을 실행해 주세요. 확인을 통과하면 바"
+  },
+  {
+   "name": "UI7 pageerror 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "UI8 점검 회사 정리",
+   "ok": true,
+   "detail": "{'ok': True, 'removed': {'companies': 1, 'members': 1, 'panc_cards': 1, 'purchase_requests': 0, 'quotes': 0, 'approvals': 0, 'order_records': 0, 'trace_events': 2, 'subscriptions': 1}, 'note': 'is_test 행만 지웠습니다 — 운영 데이터는 건드리지 않았습니다.'}"
+  }
+ ],
+ "fail": [],
+ "evidence": {
+  "company_ref": "BC-20261227-0C84",
+  "verify_gate_signup": {
+   "verify_status": "unverified",
+   "is_test": false,
+   "locked": true,
+   "state": "pending_verify",
+   "label": "국세청 확인 전 — 확인 대기"
+  },
+  "verify": {
+   "status": "mismatch",
+   "available": true,
+   "gate": {
+    "verify_status": "mismatch",
+    "is_test": false,
+    "locked": true,
+    "state": "mismatch",
+    "label": "국세청 정보 불일치 — 재확인 필요"
+   },
+   "operational_locked": true
+  },
+  "cleanup": {
+   "ok": true,
+   "removed": {
+    "companies": 1,
+    "members": 1,
+    "panc_cards": 1,
+    "purchase_requests": 0,
+    "quotes": 0,
+    "approvals": 0,
+    "order_records": 0,
+    "trace_events": 2,
+    "subscriptions": 1
+   },
+   "note": "is_test 행만 지웠습니다 — 운영 데이터는 건드리지 않았습니다."
+  }
+ },
+ "ok": true
+}

@@ -1,0 +1,18 @@
+PASS A1 운영 회사 가입 201 · verify_gate.locked true · pending_verify
+PASS A2 미확인 운영 회사 구매 요청 → 403 verify_required
+PASS A3 국세청 확인(가상 사업자번호) → available true · mismatch · verify_gate.locked true · operational_locked true
+PASS A4 불일치 후에도 구매 요청 403 verify_required
+PASS A5 TRACE 에 company.verify_failed(reason mismatch) + chain.valid true
+PASS A6 게이트 점검 회사 정리(관리자 refs)
+PASS B1 is_test 점검 회사 가입 201 · verify_gate.locked false
+PASS B2 auto 요청 201 — status approved · approved_amount_krw null · approval '사전 자동 승인(예산 기준)' · amount_basis estimated_amount · amount 200,000
+PASS B3 견적 등록 201 (190,000원) — 승인 금액은 아직 null
+PASS B4 견적 선택 200 — approved_amount_krw 190,000(견적 금액) · basis quote · selected_quote_ref
+PASS B5 TRACE — approval.auto '사전 자동 승인(예산 기준)' · quote.selected(견적 기준 승인 금액 확정, amount 190,000) · chain.valid
+PASS B6 발주 201 — 선택 견적 190,000 · approved_amount_krw 190,000 · 비수탁
+PASS B7 발주 후에도 quote.selected 는 1건(중복 없음) · 체인 유효
+PASS B8 점검 회사 정리(관리자 refs)
+PASS C1 /health store.note 일반 문구('서버 저장소에 보관 중') · 내부 용어 0
+
+RESULT: 15/15 PASS
+EVIDENCE {"gate":{"company_ref":"BC-20261227-2C11","verify_status":"mismatch","gate":{"verify_status":"mismatch","is_test":false,"locked":true,"state":"mismatch","label":"국세청 정보 불일치 — 재확인 필요"},"blocked_error":"verify_required","verify_failed_summary":"국세청 진위확인 실패 — 사업자등록번호·대표자명·개업일자 불일치 — 운영 요청·발주 잠금"},"autoSelect":{"company_ref":"BC-20261227-2070","request_ref":"BR-20261227-ECC4","quote_ref":"BQ-20261227-5F21","selected":"BQ-20261227-5F21","approved_amount_krw":190000,"trace_types":["request.created","approval.auto","quote.added","quote.selected"]}}

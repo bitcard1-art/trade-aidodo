@@ -303,7 +303,10 @@ async def main():
             sselj = await ssel.json()
         except Exception:
             sselj = {}
-        await page.wait_for_timeout(900)
+        try:
+            await page.wait_for_function("() => !!document.querySelector('.bd-quote.sel')", timeout=8000)
+        except Exception:
+            pass
         picked = await page.evaluate("""() => { const e = document.querySelector('.bd-quote.sel'); return e ? e.innerText.replace(/\\s+/g,' ').trim().slice(0,80) : ''; }""")
         check("[live] 비교표에서 추천 견적 선택 — POST /select-quote 200 · 선택 표시", ssel.status == 200 and "대성문구" in picked, (ssel.status, picked))
         R["evidence"]["quote_selected"] = {"status": ssel.status, "selected_quote_ref": sselj.get("selected_quote_ref"), "changed": sselj.get("changed")}
