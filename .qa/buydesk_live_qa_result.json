@@ -1,0 +1,848 @@
+{
+ "base": "https://trade.aidodo.kr",
+ "checks": [
+  {
+   "name": "[live] /buydesk/ HTTP 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "[live] health 응답 후 상태 배지 확정",
+   "ok": true,
+   "detail": "서버 연결됨 (Storage)"
+  },
+  {
+   "name": "[live] 상단 배지 초록 '서버 연결됨 (Storage)'",
+   "ok": true,
+   "detail": "{'text': '서버 연결됨 (Storage)', 'cls': 'bd-mode live', 'title': '백엔드 /v1/trade-bpo/* 연결됨 — trade_bpo_* 표가 아직 없어 Storage(suite-state) 스냅샷에 영속 저장 중 — schema_trade_bpo.sql 1회 실행 권장', 'chip2': '서버 연결됨 (Storage) — ① 셀프 가입 전에는 이 브라우저 시연으로 동작합니다.'}"
+  },
+  {
+   "name": "[live] 워크스페이스 배지도 '서버 연결됨 (Storage)' · 가입 전 시연 안내",
+   "ok": true,
+   "detail": "서버 연결됨 (Storage) — ① 셀프 가입 전에는 이 브라우저 시연으로 동작합니다."
+  },
+  {
+   "name": "[live] 로드 CLS < 0.05 (=0)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "[live 390] 첫 화면 가로 넘침 0px",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': []}"
+  },
+  {
+   "name": "[live] 셀프 가입 POST /companies → 201",
+   "ok": true,
+   "detail": "(201, \"{'ok': True, 'api': 'trade-bpo', 'version': '1.0.0', 'company': {'id': '855f228a-d074-47a8-945c-5f07b53f42e9', 'company_ref': 'BC-20261227-EBD8', 'name': 'BUYDESK 연동점검(주) [화면 점검]', 'biz_no': '8210409520', 'ceo_name': '점검대표', 'open_date': '20200102', 'contact_name': '점검담당', 'contact_email': 'buydesk-\")"
+  },
+  {
+   "name": "[live] 가입 응답에 member_token·company_key·panc_card·subscription·policy",
+   "ok": true,
+   "detail": "['ok', 'api', 'version', 'company', 'member', 'member_token', 'company_key', 'panc_card', 'subscription', 'policy', 'policy_version', 'token_once_notice', 'next']"
+  },
+  {
+   "name": "[live] 가입 후 화면 '✓ 서버 연결됨' 결과 카드 (회사참조·판크 명함)",
+   "ok": true,
+   "detail": "✓ 서버 연결됨 — BUYDESK 연동점검(주) [화면 점검] · 회사참조 BC-20261227-EBD8 · 판크 구매담당 명함 PC-20261227-22AE · 파일럿 490,000원/월 (VAT 별도) · 토큰이 이 브라우저(localStorage)에 저장되어 서버 회사와 연결되어 있습니다."
+  },
+  {
+   "name": "[live] member_token 이 localStorage 에 저장 (서버 연결 상태)",
+   "ok": true,
+   "detail": "{'token': 'bpo_m_***', 'server': True, 'id': '855f228a-d074-47a8-945c-5f07b53f42e9', 'role': 'owner', 'plan': 'pilot'}"
+  },
+  {
+   "name": "[live] 토큰 원문이 화면 DOM 에 노출되지 않음",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "[live] 가입 후 워크스페이스 배지 '저장됩니다' 안내로 갱신",
+   "ok": true,
+   "detail": "서버 연결됨 (Storage) — 입력이 api.aidodo.kr/v1/trade-bpo 에 저장됩니다."
+  },
+  {
+   "name": "[live] 국세청 확인 POST /companies/:id/verify → 200 · available/verify_status",
+   "ok": true,
+   "detail": "(200, True, 'mismatch', None)"
+  },
+  {
+   "name": "[live] 국세청 확인 결과가 화면에 표시 (일치/불일치/확인 불가)",
+   "ok": true,
+   "detail": "✗ 국세청 진위확인 불일치 — 입력한 사업자등록번호·대표자명·개업일자가 국세청 사업자등록정보와 일치하지 않습니다. 사업자등록증의 값을 다시 확인해 주세요."
+  },
+  {
+   "name": "[live] 구매 기준 PUT /policy → 200 changed · policy_version 2",
+   "ok": true,
+   "detail": "(200, True, 2, ['forbidden_vendors'])"
+  },
+  {
+   "name": "[live] 기준 저장 후 화면에 서버 기준 v2 표시",
+   "ok": true,
+   "detail": "② 조율해서 처리 300,000원 초과 ~ 1,000,000원 이하 공급사 카탈로그·거래처와 AI가 미리 협의해 견적 비교표를 정리합니다. ③ 대표 승인 1,000,000원 초과 · 금지 거래처 사람 대표 승인 없이는 발주하지 않습니다. 3) 금지 거래처 추가 테스트금지공급사 — 연동 점검 삭제 4) 기준 저장 금지 거래처는 견적 비교표에서 자동 제외됩니다. 기준을 바꾸면 정책 버전(policy_version)이 올라가고 TRACE에 남습니다. 서버 기준 v2."
+  },
+  {
+   "name": "[live] 같은 기준 재저장 → unchanged · 버전 그대로(v2)",
+   "ok": true,
+   "detail": "{'status': 200, 'unchanged': True, 'policy_version': 2}"
+  },
+  {
+   "name": "[live] 구매 요청 POST /requests → 201 · PPR coordinate(조율해서 처리)",
+   "ok": true,
+   "detail": "(201, 'coordinate', 'BR-20261227-91DB')"
+  },
+  {
+   "name": "[live] 요청 접수 후 ④ 견적 비교 화면 · BR- 번호 · ② 조율해서 처리",
+   "ok": true,
+   "detail": "('④ 견적 비교', '④ 견적 비교표 연동 점검 — 복합기 토너 20박스 BR-20261227-91DB 수량 20박스 · 희망 납기 2027-01-10 · 예산 500,000원 · PPR 구간 ② 조율해서 처리 AI 사전 조율이 정리한 견적 2~3개입니다. 단가·납기·과거 단가 대비·추천 근거를 나란히 보고 사람이 고릅니다. 아직 등록된 견적이 없습니다 — 아래 [견적 등록]으로 공급사 견적을 추가하세요. 견적 비교표 새로고침 견적 등록 공급사 견적을 입력하면 서버가 비교표를 다시 만들고, 금지 거래처는 자동으로 제외합니다. 공급사명 * 단가 (원) *')"
+  },
+  {
+   "name": "[live] 견적 1 POST /quotes → 201 (한빛오피스 480,000원)",
+   "ok": true,
+   "detail": "(201, 480000)"
+  },
+  {
+   "name": "[live] 금지 거래처 견적 → 201 excluded:true (forbidden_vendor)",
+   "ok": true,
+   "detail": "(201, True, 'forbidden_vendor')"
+  },
+  {
+   "name": "[live] 금지 거래처 제외 안내(화면 배너 + 제외 목록)",
+   "ok": true,
+   "detail": "('금지 거래처로 등록된 공급사라 견적 비교표에서 자동 제외되었습니다.', '금지 거래처 자동 제외 1건 — 비교표·승인·발주에서 빠집니다 테스트금지공급사 (BQ-20261227-DF12)')"
+  },
+  {
+   "name": "[live] 견적 3 POST /quotes → 201 (대성문구 440,000원)",
+   "ok": true,
+   "detail": "201"
+  },
+  {
+   "name": "[live] 비교표 카드 2건(제외 1건 빠짐) · 최저가 '대성문구(주)' 추천 배지",
+   "ok": true,
+   "detail": "[{'t': '대성문구(주) 추천 견적번호 BQ-20261227-F281 단가 22,000원 합계 (20박스) 440,000원 납기 3일 과거 단가 대비 과거 기록 없음 추천 근거 최저가 · 납기 3일 · 예상 금액 대비 60,0', 'rec': True, 'sel': False}, {'t': '한빛오피스(주) 견적번호 BQ-20261227-E75F 단가 24,000원 합계 (20박스) 480,000원 납기 5일 과거 단가 대비 과거 기록 없음 추천 근거 납기 5일 · 예상 금액 대비 20,000원 절감 이', 'rec': False, 'sel': False}]"
+  },
+  {
+   "name": "[live] 비교표 추천 근거에 '최저가' 표시",
+   "ok": true,
+   "detail": "[{'t': '대성문구(주) 추천 견적번호 BQ-20261227-F281 단가 22,000원 합계 (20박스) 440,000원 납기 3일 과거 단가 대비 과거 기록 없음 추천 근거 최저가 · 납기 3일 · 예상 금액 대비 60,0', 'rec': True, 'sel': False}, {'t': '한빛오피스(주) 견적번호 BQ-20261227-E75F 단가 24,000원 합계 (20박스) 480,000원 납기 5일 과거 단가 대비 과거 기록 없음 추천 근거 납기 5일 · 예상 금액 대비 20,000원 절감 이', 'rec': False, 'sel': False}]"
+  },
+  {
+   "name": "[live] 같은 공급사·같은 금액 중복 견적 → 409 duplicate_quote 표시",
+   "ok": true,
+   "detail": "(409, 'duplicate_quote', '견적 등록 실패 (409) — 같은 공급사·같은 금액의 견적이 이미 있습니다.')"
+  },
+  {
+   "name": "[live] 비교표에서 추천 견적 선택",
+   "ok": true,
+   "detail": "대성문구(주) 추천 견적번호 BQ-20261227-F281 단가 22,000원 합계 (20박스) 440,000원 납기 3일 과거 단가 대비 과거"
+  },
+  {
+   "name": "[live] ⑤ 승인 화면 — 토큰 승인자 표시 · 승인/반려 버튼",
+   "ok": true,
+   "detail": "⑤ 승인 / 반려 사람 전용 AI 비서는 승인·발주·기준 변경을 할 수 없습니다. 승인권자(사람)만 이 화면에서 승인/반려를 기록합니다. 연동 점검 — 복합기 토너 20박스 BR-20261227-91DB 선택 견적: 대성문구(주) · 단가 22,000원 · 수량 20박스 · 합계 440,000원 PPR 구간: ② 조율해서 처리 — 견적 금액과 회사 기준에 따라 서버가 구간을 판정했습니다. 금지 거래처 해당: 없음 승인자: 점검담당 (대표(승인권자)) — 승인 권"
+  },
+  {
+   "name": "[live] 승인 POST /approve → 200 approved · 선택 견적 BQ- · 440,000원",
+   "ok": true,
+   "detail": "(200, 'approved', 'BQ-20261227-F281', 440000)"
+  },
+  {
+   "name": "[live] 승인 후 ⑥ 발주·납품 화면으로 이동",
+   "ok": true,
+   "detail": "⑥ 발주·납품"
+  },
+  {
+   "name": "[live] 발주 POST /order → 201 · BO- · 비수탁(non_custodial:true, custody:'none')",
+   "ok": true,
+   "detail": "(201, True, 'none', 'BO-20261227-5FCA')"
+  },
+  {
+   "name": "[live] 발주 기록 후 화면 — 발주번호 PO-QA-UI-001 · 발주됨 · 비수탁",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 연동 점검 — 복합기 토너 20박스 BR-20261227-91DB 공급사: 대성문구(주) · 합계 440,000원 · 승인: 점검담당 (2026-12-27 23:30) 발주번호: PO-QA-UI-001 · 진행 상태: 발주됨 · 확인번호 PO-QA-UI-001 · 발주참조 BO-20261227-5FCA 발주번"
+  },
+  {
+   "name": "[live] 서버 연결 상태에서는 정산 버튼 없음(비수탁 · 정산 API 없음)",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "[live] 납품 POST /delivery → 200 delivered (20/20)",
+   "ok": true,
+   "detail": "(200, 'delivered', 20)"
+  },
+  {
+   "name": "[live] 납품 확인 후 화면 — 납품 확인됨",
+   "ok": true,
+   "detail": "⑥ 발주 · 납품 확인 비수탁 기록 AIDODO는 물품 대금을 수탁하지 않습니다. 기업이 공급사에 직접 결제하고, 이 화면은 발주·납품 사실만 기록합니다. 연동 점검 — 복합기 토너 20박스 BR-20261227-91DB 공급사: 대성문구(주) · 합계 440,000원 · 승인: 점검담당 (2026-12-27 23:30) 발주번호: PO-QA-UI-001 · 진행 상태: 납품 확인됨 · 확인번호 PO-QA-UI-001 · 발주참조 BO-20261227-5FCA "
+  },
+  {
+   "name": "[live] TRACE GET /trace → 200 · chain.valid true · append_only true",
+   "ok": true,
+   "detail": "(200, True, True)"
+  },
+  {
+   "name": "[live] TRACE 타임라인 — 해시 체인 정상 · 가입→국세청→기준→요청→견적→제외→승인→발주→납품",
+   "ok": true,
+   "detail": "(11, [], '⑦ TRACE 이력 타임라인 모든 요청·견적·승인·발주·납품·기준 변경을 시각과 함께 append-only로 남깁니다. 해지해도 기록은 기업 소유입니다. 해시 체인 검증 정상 이벤트 11건 · head seq 49 · append-only(수정·삭제 불가) 2026-12-27 23:30:21 가입점검담당 회사 가입 — BUYDESK 연동점검(주) [화면 점검] · 판크 구매담당 명함 발급 · 파일럿 490,000원/월(VAT 별도)·자동갱신 없음 2026-12-')"
+  },
+  {
+   "name": "[live] auto 구간(10만 원) 요청 → ppr_zone auto · approval.auto_approved",
+   "ok": true,
+   "detail": "(201, 'auto', 'auto_approved')"
+  },
+  {
+   "name": "[live] ⑤ 승인 화면에 '자동 승인(바로 처리)' 표시",
+   "ok": true,
+   "detail": "⑤ 승인 / 반려 사람 전용 AI 비서는 승인·발주·기준 변경을 할 수 없습니다. 승인권자(사람)만 이 화면에서 승인/반려를 기록합니다. 연동 점검 — 복사용지 10박스 (auto) BR-20261227-65F8 견적 비교표에서 승인할 견적을 아직 고르지 않았습니다. PPR 구간: ① 바로 처리 — 바로 처리 구간 — 별도 승인 없이 진행합니다. 금지 거래처 해당: 없음 ✓ 자동 승인(바로 처리) — 판크 구매담당(자동 처리) (자동 처리) · 2026-12-2"
+  },
+  {
+   "name": "[live] requester 토큰 승인 시도 → 403 forbidden_role",
+   "ok": true,
+   "detail": "{'member_status': 201, 'role': 'requester', 'approve_status': 403, 'error': 'forbidden_role', 'message': '요청자(requester)·조회자(viewer)는 승인·반려 권한이 없습니다 — 대표(owner)·관리자(admin)만 승인할 수 있습니다.'}"
+  },
+  {
+   "name": "[live 360] 탭1 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 360] 탭2 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 360] 탭3 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 360] 탭4 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 360] 탭5 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 360] 탭6 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 360] 탭7 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 390] 탭1 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 390] 탭2 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 390] 탭3 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 390] 탭4 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 390] 탭5 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 390] 탭6 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 390] 탭7 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 412] 탭1 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 412] 탭2 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 412] 탭3 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 412] 탭4 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 412] 탭5 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 412] 탭6 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 412] 탭7 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 1440] 탭1 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 1440] 탭2 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 1440] 탭3 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 1440] 탭4 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 1440] 탭5 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 1440] 탭6 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live 1440] 탭7 넘침 0 · 잘림 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live] 서버 연결 흐름 전체 금지 정보 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live] 흐름 완료 후에도 토큰 원문 DOM 노출 없음",
+   "ok": true,
+   "detail": "False"
+  },
+  {
+   "name": "[live] pageerror 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live] 콘솔 에러 0 (네트워크 리소스 오류 제외)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[live] 가입 이후 요청에 X-Trade-BPO-Token 헤더 전송(토큰 일치)",
+   "ok": true,
+   "detail": "53"
+  }
+ ],
+ "fail": [],
+ "shots": [
+  "/workspace/downloads/buydesk-connected-390.png"
+ ],
+ "page_errors": [],
+ "console_errors": [
+  "Failed to load resource: the server responded with a status of 409 (Conflict)",
+  "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+ ],
+ "api": [
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/health",
+   "status": 200,
+   "token_header": false
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/companies",
+   "status": 201,
+   "token_header": false
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests?limit=100",
+   "status": 200,
+   "token_header": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/companies/855f228a-d074-47a8-945c-5f07b53f42e9/verify",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/companies/855f228a-d074-47a8-945c-5f07b53f42e9/policy",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "PUT",
+   "url": "/v1/trade-bpo/companies/855f228a-d074-47a8-945c-5f07b53f42e9/policy",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "PUT",
+   "url": "/v1/trade-bpo/companies/855f228a-d074-47a8-945c-5f07b53f42e9/policy",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests?limit=100",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/requests",
+   "status": 201,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 201,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 201,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 201,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 409,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/approve",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/order",
+   "status": 201,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/delivery",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/trace?limit=300",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests?limit=100",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/requests",
+   "status": 201,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/companies/855f228a-d074-47a8-945c-5f07b53f42e9/members",
+   "status": 201,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests?limit=100",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "POST",
+   "url": "/v1/trade-bpo/requests/12ef5d71-75eb-4a71-910e-924ea093b062/approve",
+   "status": 403,
+   "token_header": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/companies/855f228a-d074-47a8-945c-5f07b53f42e9/policy",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests?limit=100",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/trace?limit=300",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/companies/855f228a-d074-47a8-945c-5f07b53f42e9/policy",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests?limit=100",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/trace?limit=300",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/companies/855f228a-d074-47a8-945c-5f07b53f42e9/policy",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests?limit=100",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/trace?limit=300",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/companies/855f228a-d074-47a8-945c-5f07b53f42e9/policy",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests?limit=100",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/trace?limit=300",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  },
+  {
+   "method": "GET",
+   "url": "/v1/trade-bpo/requests/1961282a-08e6-4f97-a266-b205b461636f/quotes",
+   "status": 200,
+   "token_header": true,
+   "token_match": true
+  }
+ ],
+ "evidence": {
+  "company_ref": "BC-20261227-EBD8",
+  "company_id": "855f228a-d074-47a8-945c-5f07b53f42e9",
+  "panc_card_ref": "PC-20261227-22AE",
+  "subscription": "pilot",
+  "is_test_biz_no": "8210409520",
+  "verify": {
+   "status": 200,
+   "available": true,
+   "verify_status": "mismatch",
+   "reason": null
+  },
+  "policy": {
+   "version": 2,
+   "changed_fields": [
+    "forbidden_vendors"
+   ],
+   "forbidden": [
+    "테스트금지공급사"
+   ]
+  },
+  "request_ref": "BR-20261227-91DB",
+  "request_ppr_zone": "coordinate",
+  "quote1": {
+   "ref": "BQ-20261227-E75F",
+   "amount": 480000
+  },
+  "excluded_quote_ref": "BQ-20261227-DF12",
+  "quote3": {
+   "ref": "BQ-20261227-F281",
+   "amount": 440000
+  },
+  "approval": {
+   "status": 200,
+   "decision": "approved",
+   "selected_quote_ref": "BQ-20261227-F281",
+   "approved_amount_krw": 440000
+  },
+  "order": {
+   "status": 201,
+   "order_ref": "BO-20261227-5FCA",
+   "purchase_order_no": "PO-QA-UI-001",
+   "non_custodial": true,
+   "custody": "none"
+  },
+  "delivery": {
+   "status": 200,
+   "delivery_status": "delivered",
+   "delivered_qty": 20
+  },
+  "trace": {
+   "count": 11,
+   "chain_valid": true,
+   "checked_events": 11,
+   "head_seq": 49,
+   "append_only": true
+  },
+  "auto_request": {
+   "ref": "BR-20261227-65F8",
+   "ppr_zone": "auto",
+   "approval": "auto_approved"
+  },
+  "requester_403": {
+   "member_status": 201,
+   "role": "requester",
+   "approve_status": 403,
+   "error": "forbidden_role",
+   "message": "요청자(requester)·조회자(viewer)는 승인·반려 권한이 없습니다 — 대표(owner)·관리자(admin)만 승인할 수 있습니다."
+  }
+ },
+ "cls_load": 0,
+ "ok": true
+}
