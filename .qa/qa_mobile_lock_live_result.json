@@ -1,0 +1,564 @@
+{
+ "base": "https://trade.aidodo.kr",
+ "checks": [
+  {
+   "name": "360 / 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "360 / 가로 넘침 0px (scrollWidth==innerWidth==body.scrollWidth)",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {'.site-header': {'sw': 360, 'cw': 360, 'r': 360, 'l': 0}, '.top-inner': {'sw': 360, 'cw': 360, 'r': 360, 'l': 0}, '."
+  },
+  {
+   "name": "360 / 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "360 / 헤더·스위치·원산지·LIVE 바 내부/외부 넘침 0px",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "360 / viewport 확대 잠금 meta",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "360 / html/body overflow-x clip",
+   "ok": true,
+   "detail": "('clip', 'clip')"
+  },
+  {
+   "name": "360 / html/body touch-action pan-y",
+   "ok": true,
+   "detail": "('pan-y', 'pan-y')"
+  },
+  {
+   "name": "360 / overscroll-behavior-x none",
+   "ok": true,
+   "detail": "('none', 'none')"
+  },
+  {
+   "name": "360 / 모바일 입력창 font-size 16px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "360 / 핀치 줌 차단 · 더블탭 확대 차단",
+   "ok": true,
+   "detail": "{'pinchPrevented': True, 'dblPrevented': True, 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'scrollX': 0, 'visualScale': 1}"
+  },
+  {
+   "name": "360 / 메인에 BUYDESK 영상 없음 (video 0·#buydesk-video 0·bdvid 0·mp4 0)",
+   "ok": true,
+   "detail": "{'videos': [], 'videoCount': 0, 'bdvSection': False, 'bdvidClass': 0, 'mp4Refs': 0, 'railVideoHref': '/buydesk/#video', 'railVideoText': '▶BUYDESK 소개 영상→', 'railBpoHref': '/buydesk/'}"
+  },
+  {
+   "name": "360 / ☰ 서랍 'BUYDESK 소개 영상' → /buydesk/#video",
+   "ok": true,
+   "detail": "{'videos': [], 'videoCount': 0, 'bdvSection': False, 'bdvidClass': 0, 'mp4Refs': 0, 'railVideoHref': '/buydesk/#video', 'railVideoText': '▶BUYDESK 소개 영상→', 'railBpoHref': '/buydesk/'}"
+  },
+  {
+   "name": "360 /?mode=domestic 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "360 /?mode=domestic 가로 넘침 0px (scrollWidth==innerWidth==body.scrollWidth)",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {'.site-header': {'sw': 360, 'cw': 360, 'r': 360, 'l': 0}, '.top-inner': {'sw': 360, 'cw': 360, 'r': 360, 'l': 0}, '."
+  },
+  {
+   "name": "360 /?mode=domestic 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "360 /?mode=domestic 헤더·스위치·원산지·LIVE 바 내부/외부 넘침 0px",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "360 /?mode=domestic viewport 확대 잠금 meta",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "360 /?mode=domestic html/body overflow-x clip",
+   "ok": true,
+   "detail": "('clip', 'clip')"
+  },
+  {
+   "name": "360 /?mode=domestic html/body touch-action pan-y",
+   "ok": true,
+   "detail": "('pan-y', 'pan-y')"
+  },
+  {
+   "name": "360 /?mode=domestic overscroll-behavior-x none",
+   "ok": true,
+   "detail": "('none', 'none')"
+  },
+  {
+   "name": "360 /?mode=domestic 모바일 입력창 font-size 16px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "360 /?mode=domestic 핀치 줌 차단 · 더블탭 확대 차단",
+   "ok": true,
+   "detail": "{'pinchPrevented': True, 'dblPrevented': True, 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'scrollX': 0, 'visualScale': 1}"
+  },
+  {
+   "name": "360 /buydesk/ 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "360 /buydesk/ 가로 넘침 0px (scrollWidth==innerWidth==body.scrollWidth)",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {'.bd-head': {'sw': 360, 'cw': 360, 'r': 360, 'l': 0}, '.bd-head-in': {'sw': 360, 'cw': 360, 'r': 360, 'l': 0}, '.bd-"
+  },
+  {
+   "name": "360 /buydesk/ 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "360 /buydesk/ 헤더·스위치·원산지·LIVE 바 내부/외부 넘침 0px",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "360 /buydesk/ viewport 확대 잠금 meta",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "360 /buydesk/ html/body overflow-x clip",
+   "ok": true,
+   "detail": "('clip', 'clip')"
+  },
+  {
+   "name": "360 /buydesk/ html/body touch-action pan-y",
+   "ok": true,
+   "detail": "('pan-y', 'pan-y')"
+  },
+  {
+   "name": "360 /buydesk/ overscroll-behavior-x none",
+   "ok": true,
+   "detail": "('none', 'none')"
+  },
+  {
+   "name": "360 /buydesk/ 모바일 입력창 font-size 16px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "360 /buydesk/ 핀치 줌 차단 · 더블탭 확대 차단",
+   "ok": true,
+   "detail": "{'pinchPrevented': True, 'dblPrevented': True, 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'scrollX': 0, 'visualScale': 1}"
+  },
+  {
+   "name": "360 /buydesk/ #video 에 영상 정상 표시 (video#bdVideo·source 2·poster·controls·화면 안)",
+   "ok": true,
+   "detail": "{'exists': True, 'secL': 0, 'secR': 360, 'secW': 360, 'vL': 17, 'vR': 343, 'vW': 326, 'vH': 183, 'srcs': ['https://api.aidodo.kr/media/buydesk-sales-20261228-720p.mp4', 'https://api.aidodo.kr/media/buydesk-sales-20261228.mp4'], 'poster': '/assets/buydesk-video-poster.jpg', 'preload': 'none', 'controls': True, 'navVideo': [{'t': '소개 영상', 'h': '#video'}], 'vw': 360, 'h2': 'BUYDESK 구매 BPO — 5분 52초 소개"
+  },
+  {
+   "name": "390 / 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "390 / 가로 넘침 0px (scrollWidth==innerWidth==body.scrollWidth)",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {'.site-header': {'sw': 390, 'cw': 390, 'r': 390, 'l': 0}, '.top-inner': {'sw': 390, 'cw': 390, 'r': 390, 'l': 0}, '."
+  },
+  {
+   "name": "390 / 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390 / 헤더·스위치·원산지·LIVE 바 내부/외부 넘침 0px",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "390 / viewport 확대 잠금 meta",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "390 / html/body overflow-x clip",
+   "ok": true,
+   "detail": "('clip', 'clip')"
+  },
+  {
+   "name": "390 / html/body touch-action pan-y",
+   "ok": true,
+   "detail": "('pan-y', 'pan-y')"
+  },
+  {
+   "name": "390 / overscroll-behavior-x none",
+   "ok": true,
+   "detail": "('none', 'none')"
+  },
+  {
+   "name": "390 / 모바일 입력창 font-size 16px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390 / 핀치 줌 차단 · 더블탭 확대 차단",
+   "ok": true,
+   "detail": "{'pinchPrevented': True, 'dblPrevented': True, 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'scrollX': 0, 'visualScale': 1}"
+  },
+  {
+   "name": "390 / 메인에 BUYDESK 영상 없음 (video 0·#buydesk-video 0·bdvid 0·mp4 0)",
+   "ok": true,
+   "detail": "{'videos': [], 'videoCount': 0, 'bdvSection': False, 'bdvidClass': 0, 'mp4Refs': 0, 'railVideoHref': '/buydesk/#video', 'railVideoText': '▶BUYDESK 소개 영상→', 'railBpoHref': '/buydesk/'}"
+  },
+  {
+   "name": "390 / ☰ 서랍 'BUYDESK 소개 영상' → /buydesk/#video",
+   "ok": true,
+   "detail": "{'videos': [], 'videoCount': 0, 'bdvSection': False, 'bdvidClass': 0, 'mp4Refs': 0, 'railVideoHref': '/buydesk/#video', 'railVideoText': '▶BUYDESK 소개 영상→', 'railBpoHref': '/buydesk/'}"
+  },
+  {
+   "name": "390 / ☰ 서랍 클릭 → /buydesk/#video 이동 + 영상 섹션 화면 안",
+   "ok": true,
+   "detail": "{'url': 'https://trade.aidodo.kr/buydesk/#video', 'hasVideo': True, 'top': 60, 'vw': 390, 'sw': 390}"
+  },
+  {
+   "name": "390 /?mode=domestic 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "390 /?mode=domestic 가로 넘침 0px (scrollWidth==innerWidth==body.scrollWidth)",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {'.site-header': {'sw': 390, 'cw': 390, 'r': 390, 'l': 0}, '.top-inner': {'sw': 390, 'cw': 390, 'r': 390, 'l': 0}, '."
+  },
+  {
+   "name": "390 /?mode=domestic 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390 /?mode=domestic 헤더·스위치·원산지·LIVE 바 내부/외부 넘침 0px",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "390 /?mode=domestic viewport 확대 잠금 meta",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "390 /?mode=domestic html/body overflow-x clip",
+   "ok": true,
+   "detail": "('clip', 'clip')"
+  },
+  {
+   "name": "390 /?mode=domestic html/body touch-action pan-y",
+   "ok": true,
+   "detail": "('pan-y', 'pan-y')"
+  },
+  {
+   "name": "390 /?mode=domestic overscroll-behavior-x none",
+   "ok": true,
+   "detail": "('none', 'none')"
+  },
+  {
+   "name": "390 /?mode=domestic 모바일 입력창 font-size 16px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390 /?mode=domestic 핀치 줌 차단 · 더블탭 확대 차단",
+   "ok": true,
+   "detail": "{'pinchPrevented': True, 'dblPrevented': True, 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'scrollX': 0, 'visualScale': 1}"
+  },
+  {
+   "name": "390 /buydesk/ 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "390 /buydesk/ 가로 넘침 0px (scrollWidth==innerWidth==body.scrollWidth)",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {'.bd-head': {'sw': 390, 'cw': 390, 'r': 390, 'l': 0}, '.bd-head-in': {'sw': 390, 'cw': 390, 'r': 390, 'l': 0}, '.bd-"
+  },
+  {
+   "name": "390 /buydesk/ 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390 /buydesk/ 헤더·스위치·원산지·LIVE 바 내부/외부 넘침 0px",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "390 /buydesk/ viewport 확대 잠금 meta",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "390 /buydesk/ html/body overflow-x clip",
+   "ok": true,
+   "detail": "('clip', 'clip')"
+  },
+  {
+   "name": "390 /buydesk/ html/body touch-action pan-y",
+   "ok": true,
+   "detail": "('pan-y', 'pan-y')"
+  },
+  {
+   "name": "390 /buydesk/ overscroll-behavior-x none",
+   "ok": true,
+   "detail": "('none', 'none')"
+  },
+  {
+   "name": "390 /buydesk/ 모바일 입력창 font-size 16px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "390 /buydesk/ 핀치 줌 차단 · 더블탭 확대 차단",
+   "ok": true,
+   "detail": "{'pinchPrevented': True, 'dblPrevented': True, 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'scrollX': 0, 'visualScale': 1}"
+  },
+  {
+   "name": "390 /buydesk/ #video 에 영상 정상 표시 (video#bdVideo·source 2·poster·controls·화면 안)",
+   "ok": true,
+   "detail": "{'exists': True, 'secL': 0, 'secR': 390, 'secW': 390, 'vL': 17, 'vR': 373, 'vW': 356, 'vH': 200, 'srcs': ['https://api.aidodo.kr/media/buydesk-sales-20261228-720p.mp4', 'https://api.aidodo.kr/media/buydesk-sales-20261228.mp4'], 'poster': '/assets/buydesk-video-poster.jpg', 'preload': 'none', 'controls': True, 'navVideo': [{'t': '소개 영상', 'h': '#video'}], 'vw': 390, 'h2': 'BUYDESK 구매 BPO — 5분 52초 소개"
+  },
+  {
+   "name": "412 / 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "412 / 가로 넘침 0px (scrollWidth==innerWidth==body.scrollWidth)",
+   "ok": true,
+   "detail": "{'vw': 412, 'sw': 412, 'bsw': 412, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {'.site-header': {'sw': 412, 'cw': 412, 'r': 412, 'l': 0}, '.top-inner': {'sw': 412, 'cw': 412, 'r': 412, 'l': 0}, '."
+  },
+  {
+   "name": "412 / 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "412 / 헤더·스위치·원산지·LIVE 바 내부/외부 넘침 0px",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "412 / viewport 확대 잠금 meta",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "412 / html/body overflow-x clip",
+   "ok": true,
+   "detail": "('clip', 'clip')"
+  },
+  {
+   "name": "412 / html/body touch-action pan-y",
+   "ok": true,
+   "detail": "('pan-y', 'pan-y')"
+  },
+  {
+   "name": "412 / overscroll-behavior-x none",
+   "ok": true,
+   "detail": "('none', 'none')"
+  },
+  {
+   "name": "412 / 모바일 입력창 font-size 16px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "412 / 핀치 줌 차단 · 더블탭 확대 차단",
+   "ok": true,
+   "detail": "{'pinchPrevented': True, 'dblPrevented': True, 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'scrollX': 0, 'visualScale': 1}"
+  },
+  {
+   "name": "412 / 메인에 BUYDESK 영상 없음 (video 0·#buydesk-video 0·bdvid 0·mp4 0)",
+   "ok": true,
+   "detail": "{'videos': [], 'videoCount': 0, 'bdvSection': False, 'bdvidClass': 0, 'mp4Refs': 0, 'railVideoHref': '/buydesk/#video', 'railVideoText': '▶BUYDESK 소개 영상→', 'railBpoHref': '/buydesk/'}"
+  },
+  {
+   "name": "412 / ☰ 서랍 'BUYDESK 소개 영상' → /buydesk/#video",
+   "ok": true,
+   "detail": "{'videos': [], 'videoCount': 0, 'bdvSection': False, 'bdvidClass': 0, 'mp4Refs': 0, 'railVideoHref': '/buydesk/#video', 'railVideoText': '▶BUYDESK 소개 영상→', 'railBpoHref': '/buydesk/'}"
+  },
+  {
+   "name": "412 /?mode=domestic 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "412 /?mode=domestic 가로 넘침 0px (scrollWidth==innerWidth==body.scrollWidth)",
+   "ok": true,
+   "detail": "{'vw': 412, 'sw': 412, 'bsw': 412, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {'.site-header': {'sw': 412, 'cw': 412, 'r': 412, 'l': 0}, '.top-inner': {'sw': 412, 'cw': 412, 'r': 412, 'l': 0}, '."
+  },
+  {
+   "name": "412 /?mode=domestic 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "412 /?mode=domestic 헤더·스위치·원산지·LIVE 바 내부/외부 넘침 0px",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "412 /?mode=domestic viewport 확대 잠금 meta",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "412 /?mode=domestic html/body overflow-x clip",
+   "ok": true,
+   "detail": "('clip', 'clip')"
+  },
+  {
+   "name": "412 /?mode=domestic html/body touch-action pan-y",
+   "ok": true,
+   "detail": "('pan-y', 'pan-y')"
+  },
+  {
+   "name": "412 /?mode=domestic overscroll-behavior-x none",
+   "ok": true,
+   "detail": "('none', 'none')"
+  },
+  {
+   "name": "412 /?mode=domestic 모바일 입력창 font-size 16px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "412 /?mode=domestic 핀치 줌 차단 · 더블탭 확대 차단",
+   "ok": true,
+   "detail": "{'pinchPrevented': True, 'dblPrevented': True, 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'scrollX': 0, 'visualScale': 1}"
+  },
+  {
+   "name": "412 /buydesk/ 첫 응답 200",
+   "ok": true,
+   "detail": "200"
+  },
+  {
+   "name": "412 /buydesk/ 가로 넘침 0px (scrollWidth==innerWidth==body.scrollWidth)",
+   "ok": true,
+   "detail": "{'vw': 412, 'sw': 412, 'bsw': 412, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {'.bd-head': {'sw': 412, 'cw': 412, 'r': 412, 'l': 0}, '.bd-head-in': {'sw': 412, 'cw': 412, 'r': 412, 'l': 0}, '.bd-"
+  },
+  {
+   "name": "412 /buydesk/ 잘린 요소 0건",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "412 /buydesk/ 헤더·스위치·원산지·LIVE 바 내부/외부 넘침 0px",
+   "ok": true,
+   "detail": "{}"
+  },
+  {
+   "name": "412 /buydesk/ viewport 확대 잠금 meta",
+   "ok": true,
+   "detail": "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+  },
+  {
+   "name": "412 /buydesk/ html/body overflow-x clip",
+   "ok": true,
+   "detail": "('clip', 'clip')"
+  },
+  {
+   "name": "412 /buydesk/ html/body touch-action pan-y",
+   "ok": true,
+   "detail": "('pan-y', 'pan-y')"
+  },
+  {
+   "name": "412 /buydesk/ overscroll-behavior-x none",
+   "ok": true,
+   "detail": "('none', 'none')"
+  },
+  {
+   "name": "412 /buydesk/ 모바일 입력창 font-size 16px",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "412 /buydesk/ 핀치 줌 차단 · 더블탭 확대 차단",
+   "ok": true,
+   "detail": "{'pinchPrevented': True, 'dblPrevented': True, 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'scrollX': 0, 'visualScale': 1}"
+  },
+  {
+   "name": "412 /buydesk/ #video 에 영상 정상 표시 (video#bdVideo·source 2·poster·controls·화면 안)",
+   "ok": true,
+   "detail": "{'exists': True, 'secL': 0, 'secR': 412, 'secW': 412, 'vL': 17, 'vR': 395, 'vW': 378, 'vH': 213, 'srcs': ['https://api.aidodo.kr/media/buydesk-sales-20261228-720p.mp4', 'https://api.aidodo.kr/media/buydesk-sales-20261228.mp4'], 'poster': '/assets/buydesk-video-poster.jpg', 'preload': 'none', 'controls': True, 'navVideo': [{'t': '소개 영상', 'h': '#video'}], 'vw': 412, 'h2': 'BUYDESK 구매 BPO — 5분 52초 소개"
+  },
+  {
+   "name": "360 /404.html 가로 넘침 0px · 잘림 0 · viewport 잠금",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {}, 'smallInputs': []}"
+  },
+  {
+   "name": "360 /privacy.html 가로 넘침 0px · 잘림 0 · viewport 잠금",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {}, 'smallInputs': []}"
+  },
+  {
+   "name": "360 /terms.html 가로 넘침 0px · 잘림 0 · viewport 잠금",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {}, 'smallInputs': []}"
+  },
+  {
+   "name": "360 /ai-trade-guide/ 가로 넘침 0px · 잘림 0 · viewport 잠금",
+   "ok": true,
+   "detail": "{'vw': 360, 'sw': 360, 'bsw': 360, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {}, 'smallInputs': []}"
+  },
+  {
+   "name": "390 /404.html 가로 넘침 0px · 잘림 0 · viewport 잠금",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {}, 'smallInputs': []}"
+  },
+  {
+   "name": "390 /privacy.html 가로 넘침 0px · 잘림 0 · viewport 잠금",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {}, 'smallInputs': []}"
+  },
+  {
+   "name": "390 /terms.html 가로 넘침 0px · 잘림 0 · viewport 잠금",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {}, 'smallInputs': []}"
+  },
+  {
+   "name": "390 /ai-trade-guide/ 가로 넘침 0px · 잘림 0 · viewport 잠금",
+   "ok": true,
+   "detail": "{'vw': 390, 'sw': 390, 'bsw': 390, 'bad': [], 'vp': 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover', 'htmlOX': 'clip', 'bodyOX': 'clip', 'htmlTA': 'pan-y', 'bodyTA': 'pan-y', 'htmlOSB': 'none', 'bodyOSB': 'none', 'bars': {}, 'smallInputs': []}"
+  },
+  {
+   "name": "콘솔 에러 0",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "페이지 에러 0",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "fail": [],
+ "shots": [
+  "/workspace/downloads/trade-mobile-lock-390-top-live.png",
+  "/workspace/downloads/trade-mobile-lock-390-domestic-live.png",
+  "/workspace/downloads/trade-mobile-lock-buydesk-video-390-live.png"
+ ],
+ "console_errors": [],
+ "page_errors": [],
+ "ok": true
+}

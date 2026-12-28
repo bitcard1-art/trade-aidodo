@@ -17,14 +17,14 @@
    "detail": "[]"
   },
   {
-   "name": "360 헤더 ☰ 왼쪽 잘림 없음 (left=16 ≥ 0)",
+   "name": "360 헤더 ☰ 왼쪽 잘림 없음 (left=13 ≥ 0)",
    "ok": true,
-   "detail": "{'toggleLeft': 16, 'toggleRight': 54, 'brandLeft': -299, 'headerRight': 360, 'vw': 360}"
+   "detail": "{'toggleLeft': 13, 'toggleRight': 51, 'brandLeft': -299, 'headerRight': 360, 'vw': 360}"
   },
   {
    "name": "360 헤더 오른쪽 경계 화면 안 (headerRight=360 ≤ 360)",
    "ok": true,
-   "detail": "{'toggleLeft': 16, 'toggleRight': 54, 'brandLeft': -299, 'headerRight': 360, 'vw': 360}"
+   "detail": "{'toggleLeft': 13, 'toggleRight': 51, 'brandLeft': -299, 'headerRight': 360, 'vw': 360}"
   },
   {
    "name": "360×780 KYB 스크롤 상태 가로 넘침 0px",
@@ -117,14 +117,14 @@
    "detail": "[]"
   },
   {
-   "name": "390 헤더 ☰ 왼쪽 잘림 없음 (left=16 ≥ 0)",
+   "name": "390 헤더 ☰ 왼쪽 잘림 없음 (left=13 ≥ 0)",
    "ok": true,
-   "detail": "{'toggleLeft': 16, 'toggleRight': 54, 'brandLeft': -299, 'headerRight': 390, 'vw': 390}"
+   "detail": "{'toggleLeft': 13, 'toggleRight': 51, 'brandLeft': -299, 'headerRight': 390, 'vw': 390}"
   },
   {
    "name": "390 헤더 오른쪽 경계 화면 안 (headerRight=390 ≤ 390)",
    "ok": true,
-   "detail": "{'toggleLeft': 16, 'toggleRight': 54, 'brandLeft': -299, 'headerRight': 390, 'vw': 390}"
+   "detail": "{'toggleLeft': 13, 'toggleRight': 51, 'brandLeft': -299, 'headerRight': 390, 'vw': 390}"
   },
   {
    "name": "390×844 KYB 스크롤 상태 가로 넘침 0px",

@@ -185,6 +185,19 @@ async def main():
                     await page.wait_for_timeout(2000)
                     await page.screenshot(path=f"{OUT}/trade-mobile-lock-390-domestic-{TAG}.png")
                     R["shots"].append(f"{OUT}/trade-mobile-lock-390-domestic-{TAG}.png")
+                if path == "/" and w == 390:
+                    # 실제 클릭: ☰ 서랍 → 'BUYDESK 소개 영상' → /buydesk/#video 이동·영상 섹션 화면 안
+                    await page.evaluate("window.scrollTo(0,0)")
+                    await page.click("#railOpen"); await page.wait_for_timeout(250)
+                    link = page.locator(".trade-rail a", has_text="소개 영상").first
+                    await link.click()
+                    try:
+                        await page.wait_for_url("**/buydesk/**", timeout=15000)
+                    except Exception:
+                        pass
+                    await page.wait_for_timeout(2200)
+                    nv = await page.evaluate("() => { const v = document.getElementById('video'); const r = v ? v.getBoundingClientRect() : null; return {url: location.href, hasVideo: !!document.getElementById('bdVideo'), top: r ? Math.round(r.top) : null, vw: innerWidth, sw: document.documentElement.scrollWidth}; }")
+                    check(f"{tag} ☰ 서랍 클릭 → /buydesk/#video 이동 + 영상 섹션 화면 안", "/buydesk/" in nv["url"] and "#video" in nv["url"] and nv["hasVideo"] and nv["top"] is not None and -50 <= nv["top"] <= 400 and nv["sw"] <= nv["vw"], nv)
                 if path == "/buydesk/" and w == 390:
                     await page.evaluate("document.documentElement.style.scrollBehavior='auto'; document.getElementById('video').scrollIntoView({block:'start'}); window.scrollBy(0,-70)")
                     await page.wait_for_timeout(700)

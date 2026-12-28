@@ -98,7 +98,7 @@ async def run():
             R["shots"].append(f"{OUT}/trade-live-mobile-{w}-top.png")
 
             # 헤더 ☰·브랜드 확인 (왼쪽 잘림 여부)
-            hdr = await page.evaluate("""() => { const t = document.querySelector('.rail-toggle').getBoundingClientRect(); const b = document.querySelector('.brand-mark').getBoundingClientRect(); const h = document.querySelector('.site-header').getBoundingClientRect(); return {toggleLeft: t.left, toggleRight: t.right, brandLeft: b.left, headerRight: h.right, vw: innerWidth}; }""")
+            hdr = await page.evaluate("""() => { const t = document.querySelector('.rail-toggle').getBoundingClientRect(); const b = (document.querySelector('.brand-mark') || document.querySelector('.aidodo-brand-img') || document.querySelector('.brand')).getBoundingClientRect(); const h = document.querySelector('.site-header').getBoundingClientRect(); return {toggleLeft: t.left, toggleRight: t.right, brandLeft: b.left, headerRight: h.right, vw: innerWidth}; }""")
             check(f"{w} 헤더 ☰ 왼쪽 잘림 없음 (left={hdr['toggleLeft']:.0f} ≥ 0)", hdr["toggleLeft"] >= 0, hdr)
             check(f"{w} 헤더 오른쪽 경계 화면 안 (headerRight={hdr['headerRight']:.0f} ≤ {w})", hdr["headerRight"] <= hdr["vw"] + 0.5, hdr)
 
@@ -126,7 +126,7 @@ async def run():
             await page.click("#railOpen"); await page.wait_for_timeout(200)
             rr = await scan(page)
             check(f"{w} 드로어 열림 상태 가로 넘침 0px", rr["sw"] <= rr["vw"] and not rr["bad"], rr)
-            await page.evaluate("document.querySelectorAll('[data-rail-close]').forEach(b => b.click())"); await page.wait_for_timeout(150)
+            await page.evaluate("document.querySelectorAll('.rail-x,#railVeil').forEach(b => b.click())"); await page.wait_for_timeout(150)
             await page.click('[data-open-listing="supply"]'); await page.wait_for_timeout(250)
             rr = await scan(page)
             check(f"{w} 등록 모달 가로 넘침 0px · 잘림 0건", rr["sw"] <= rr["vw"] and not rr["bad"], rr)
