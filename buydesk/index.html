@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <title>BUYDESK 구매 BPO — 기업 구매담당 대행 · 월 정액 | AIDODO Trade</title>
 <meta name="description" content="BUYDESK 구매 BPO — 기업의 구매담당 직원 1명 역할을 판크 명함 + AI 사전 조율로 대신하는 월 정액 구매 BPO. 소프트웨어가 아니라 구매담당 직원 0.15명 값(중위연봉 3,800만 원 기준 [추정]) · 직원 10~299인 반복 구매 기업·피부·성형·모발·동물 병의원 구매담당 대행 · 재고/여신 0원 · 베이직 49만 / 스탠다드 99만 / 프로 199만 원(VAT 별도 · 협의 예정) · 첫 달 파일럿 49만 원.">
@@ -213,6 +213,17 @@ section[id]{scroll-margin-top:60px}
 .bd-video-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .bd-video-note{color:var(--muted);font-size:11.5px;line-height:1.55;margin:8px 0 0;text-align:center;overflow-wrap:anywhere}
 @media(max-width:640px){.bd-video-card{border-radius:12px}.bd-video-actions .bd-btn{font-size:12.5px;padding:8px 11px}}
+
+/* ================= 2026-12-28 · 모바일 화면 고정 (확대·좌우 밀림 차단) ================= */
+html{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important;}
+html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y;}
+body{position:relative;min-width:0;}
+.bd-head,.bd-head-in,.bd-nav,.bd-wrap,.bd-sec,.bd-hero,.bd-card,.bd-tbl{min-width:0;max-width:100%;}
+td,th{overflow-wrap:anywhere;word-break:break-word;}
+@media(max-width:640px){
+  /* 모바일 입력창 16px — 포커스 시 브라우저 자동 확대(삼성 인터넷·iOS) 차단 */
+  input[type="text"],input[type="search"],input[type="email"],input[type="tel"],input[type="number"],input[type="date"],input:not([type]),select,textarea{font-size:16px !important;}
+}
 </style>
 </head>
 <body>
@@ -1714,6 +1725,34 @@ section[id]{scroll-margin-top:60px}
   renderPanel();
   applyMode();
   checkHealth();
+})();
+</script>
+<script>
+/* 2026-12-28 · trade.aidodo.kr/buydesk/ 화면 고정 — 핀치·더블탭·gesture 확대 차단 + 기억된 확대 배율 1로 복귀 + SW 갱신 */
+(function(){
+  try{
+    document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, {passive:false});
+    document.addEventListener('gesturechange', function(e){ e.preventDefault(); }, {passive:false});
+    document.addEventListener('touchmove', function(e){ if(e.touches && e.touches.length > 1 && e.cancelable){ e.preventDefault(); } }, {passive:false});
+    document.addEventListener('dblclick', function(e){ e.preventDefault(); }, {passive:false});
+    var VP = 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+    function lockViewport(){
+      var m = document.querySelector('meta[name=viewport]');
+      if(!m) return;
+      if(m.getAttribute('content') !== VP){ m.setAttribute('content', VP); }
+      try{ if(window.scrollX) window.scrollTo(0, window.scrollY); }catch(_e){}
+    }
+    lockViewport();
+    window.addEventListener('pageshow', lockViewport);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) lockViewport(); });
+  }catch(e){}
+  try{
+    if('serviceWorker' in navigator){
+      window.addEventListener('load', function(){
+        navigator.serviceWorker.register('/sw.js', {scope:'/', updateViaCache:'none'}).then(function(reg){ try{ reg.update(); }catch(_e){} }).catch(function(){});
+      });
+    }
+  }catch(e){}
 })();
 </script>
 </body>

@@ -3,7 +3,7 @@
 <head>
 <link rel="preload" as="image" href="/assets/aidodo-logo-mark.png" fetchpriority="high">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f1729">
@@ -729,19 +729,27 @@ footer .foot-top{display:flex;align-items:center;justify-content:space-between;g
   .foot-legal .biz{flex-basis:100%;font-size:10.5px;line-height:1.65}
   .foot-legal .foot-copy{white-space:normal;font-size:10.5px}
 }
-/* ── 🆕 2026-12-28 · BUYDESK 5분 52초 소개 영상 (bdvid) ── */
-.bdvid{background:linear-gradient(180deg,#0f1729 0,#111b31 100%);color:#eef3ff;padding:30px 0;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
-.bdvid-kicker{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;letter-spacing:.02em;color:#9ff0df;background:rgba(14,159,138,.16);border:1px solid rgba(94,220,196,.38);border-radius:999px;padding:4px 11px}
-.bdvid h2{margin:10px 0 6px;font-size:clamp(20px,3vw,26px);font-weight:900;line-height:1.3;color:#fff}
-.bdvid-lead{margin:0;font-size:13.5px;line-height:1.55;color:#c5d2ec;max-width:860px}
-.bdvid-card{max-width:960px;margin:14px auto 0;border:1px solid rgba(201,161,95,.5);border-radius:16px;overflow:hidden;background:#000;box-shadow:0 16px 36px rgba(0,0,0,.4)}
-.bdvid-card video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
-.bdvid-links{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}
-.bdvid .btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#fff}
-.bdvid .btn.ghost:hover{border-color:var(--gold-l)}
-.bdvid-note{margin:10px auto 0;text-align:center;font-size:11.5px;line-height:1.55;color:#8fa1c2;max-width:860px}
-@media(max-width:640px){.bdvid{padding:20px 0 24px}.bdvid-card{margin-top:10px;border-radius:12px}.bdvid-links .btn{font-size:12.5px;padding:8px 12px}}
-@media(max-width:760px){#buydesk-video{scroll-margin-top:142px}}
+
+/* ================= 2026-12-28 · 모바일 화면 고정 (확대·좌우 밀림 차단 · 삼성 인터넷 제보) =================
+   레이아웃은 360/390/412 에서 넘침 0 이므로, 문서 수준에서 확대(핀치·더블탭)와 가로 팬을 잠근다. */
+html{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important;}
+html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y;}
+body{position:relative;min-width:0;}
+.site-header,.top-inner,.top-controls,.mode-toggle,.domestic-notice,.dn-inner,.dn-copy,.dn-acts,.dn-foot,.mkt-ticker,.ticker-inner,.ticker-track,.gate2,.gate2-grid,.hero,.container{min-width:0;max-width:100%;}
+.top-inner .brand,.top-controls>*{min-width:0;}
+/* 안쪽 가로 스크롤 영역(코드·MY 탭·모달 본문)은 가로 팬 유지 */
+.code,.my-tabs,.pk-card,.origin-modal .om-body,.modal-box{touch-action:pan-x pan-y;overscroll-behavior-x:contain;}
+.ticker-track{touch-action:pan-x pan-y;}
+@media(max-width:760px){
+  /* LIVE 통계 바: 가로 스크롤 대신 줄바꿈으로 항목을 모두 화면 안에 (내부 넘침 0px) */
+  .ticker-inner{height:auto;min-height:36px;padding:6px 13px;align-items:flex-start;gap:8px;}
+  .ticker-live{margin-top:1px;}
+  .ticker-track{flex-wrap:wrap;overflow-x:visible;row-gap:2px;padding-right:0;scroll-padding-right:0;}
+  .tick{border-left:0;padding:0 8px 0 0;}
+  .tick:first-child{padding-left:0;}
+  /* 모바일 입력창 16px — 포커스 시 브라우저 자동 확대(삼성 인터넷·iOS) 차단 */
+  input[type="text"],input[type="search"],input[type="email"],input[type="tel"],input[type="number"],input[type="date"],input:not([type]),select,textarea{font-size:16px !important;}
+}
 </style>
 <style id="otStyles">
 .ot-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3px 10px;padding:8px 14px;background:#0B5A54;color:#fff;font-size:12.5px;line-height:1.5;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
@@ -874,7 +882,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important}
     <div class="rail-grp">
       <p class="rail-h" data-i18n="railMarketH">무역장터</p>
       <a class="rail-a" href="/buydesk/"><span data-i18n="gateBpoTitle">BUYDESK 구매 BPO</span><b aria-hidden="true">→</b></a>
-      <a class="rail-a" href="#buydesk-video" data-rail-close><span aria-hidden="true">▶</span><span data-i18n="railBdv">BUYDESK 소개 영상</span><b aria-hidden="true">→</b></a>
+      <a class="rail-a" href="/buydesk/#video" data-rail-close><span aria-hidden="true">▶</span><span data-i18n="railBdv">BUYDESK 소개 영상</span><b aria-hidden="true">→</b></a>
       <button class="rail-a rail-pickle" type="button" data-pickle-open aria-haspopup="dialog" aria-controls="pickleModal"><span aria-hidden="true">🥒</span><span data-i18n="pickleBtn">피클 연동</span><b aria-hidden="true">→</b></button>
       <button class="rail-a rail-go" type="button" data-go-open><span aria-hidden="true">🚀</span><span data-i18n="goHeroCta">🚀 로그인 한 번으로 내 회사 AI 무역 쇼룸 무료 오픈(Go!)</span><b aria-hidden="true">→</b></button>
       <a class="rail-a" href="#market" data-rail-close><span data-i18n="navMarket">장터 호가창</span></a>
@@ -1081,29 +1089,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important}
 
   
 
-  <!-- ── 🆕 2026-12-28 · BUYDESK 5분 52초 소개 영상 (api.aidodo.kr/media 스트리밍 · 720p 모바일 소스) ── -->
-  <section class="bdvid" id="buydesk-video" aria-label="BUYDESK 소개 영상" data-i18n-aria="bdvAria">
-    <div class="container">
-      <span class="bdvid-kicker" data-i18n="bdvKicker">▶ BUYDESK 소개 영상 · 5분 52초</span>
-      <h2 data-i18n="bdvTitle">BUYDESK 구매 BPO — 5분 52초 소개 영상</h2>
-      <p class="bdvid-lead" data-i18n="bdvLead">구매담당 직원 1명의 일을 판크 명함 + AI 사전 조율로 대신하는 월 정액 구매 BPO를 2026-12-28 라이브 화면 그대로 5분 52초로 보여 드립니다.</p>
-      <div class="bdvid-card">
-        <video id="bdvVideo" controls playsinline preload="none" poster="/assets/buydesk-video-poster.jpg" width="1280" height="720">
-          <source src="https://api.aidodo.kr/media/buydesk-sales-20261228-720p.mp4" type="video/mp4" media="(max-width: 700px)">
-          <source src="https://api.aidodo.kr/media/buydesk-sales-20261228.mp4" type="video/mp4">
-          <p data-i18n="bdvFallback">브라우저가 영상을 재생하지 못하면 아래 '영상 파일 내려받기' 링크를 눌러 보세요.</p>
-        </video>
-      </div>
-      <div class="bdvid-links">
-        <a class="btn primary" href="/buydesk/" data-i18n="bdvGo">BUYDESK 페이지로 →</a>
-        <a class="btn ghost" href="https://api.aidodo.kr/media/buydesk-sales-20261228.mp4" download data-i18n="bdvDl">영상 파일 내려받기 (1080p · 82MB)</a>
-        <a class="btn ghost" href="/buydesk/buydesk-sales-20261228.srt" download data-i18n="bdvSrt">자막 파일(SRT) 내려받기</a>
-      </div>
-      <p class="bdvid-note" data-i18n="bdvNote">영상 속 수치는 [추정]·[협의 예정] 표기 기준이며, 실제 도입 전에는 협의로 확정합니다. · 화면은 점검용 예시 회사로 진행한 실제 시연입니다.</p>
-    </div>
-  </section>
-
-  <!-- ── AI 무역 거래소: 호가창(ASK·BID) + 실시간 AI 협상·체결판 ── -->
+<!-- ── AI 무역 거래소: 호가창(ASK·BID) + 실시간 AI 협상·체결판 ── -->
   <section class="block" id="market">
     <div class="container">
       <div class="sec-head">
@@ -3236,7 +3222,15 @@ Content-Type: application/json
   var APK_URL = "https://aidodo.kr/apps/aidodo-trade-v1.0.0.apk"; /* AIDODO Trade v1.0.0 — aidodo.kr/apps/ 에서도 4종 앱과 함께 내려받기 */
   var deferredInstall = null;
   function initPwa(){
-    if ("serviceWorker" in navigator){ try { navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function(){}); } catch(e){} }
+    if ("serviceWorker" in navigator){ try {
+      var hadCtrl = !!navigator.serviceWorker.controller, swReloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", function(){
+        if (!hadCtrl || swReloaded) return; swReloaded = true;
+        try { if (sessionStorage.getItem("tr_sw_reload_lock1")) return; sessionStorage.setItem("tr_sw_reload_lock1", "1"); } catch(e){}
+        location.reload();
+      });
+      navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" }).then(function(reg){ try { reg.update(); } catch(e){} }).catch(function(){});
+    } catch(e){} }
     var apk = $("apkBtn"), soon = $("apkSoon");
     if (APK_URL && apk){ apk.href = APK_URL; apk.hidden = false; if (soon) soon.classList.add("hidden"); }
     var b = $("installPwaBtn");
@@ -3292,5 +3286,26 @@ Content-Type: application/json
 
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 <script src="/assets/agent-finder.js?v=20261222lang1" defer></script>
+<script>
+/* 2026-12-28 · trade.aidodo.kr 화면 고정 — 핀치·더블탭·gesture 확대 차단 + 기억된 확대 배율 1로 복귀 */
+(function(){
+  try{
+    document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, {passive:false});
+    document.addEventListener('gesturechange', function(e){ e.preventDefault(); }, {passive:false});
+    document.addEventListener('touchmove', function(e){ if(e.touches && e.touches.length > 1 && e.cancelable){ e.preventDefault(); } }, {passive:false});
+    document.addEventListener('dblclick', function(e){ e.preventDefault(); }, {passive:false});
+    var VP = 'width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+    function lockViewport(){
+      var m = document.querySelector('meta[name=viewport]');
+      if(!m) return;
+      if(m.getAttribute('content') !== VP){ m.setAttribute('content', VP); }
+      try{ if(window.scrollX) window.scrollTo(0, window.scrollY); }catch(_e){}
+    }
+    lockViewport();
+    window.addEventListener('pageshow', lockViewport);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) lockViewport(); });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

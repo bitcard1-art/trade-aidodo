@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>AI 무역 가이드 — 로그인 없이 무료 열람·수수료·AI 간 협상 5단계 | AIDODO 글로벌 AI 무역장터</title>
 <meta name="description" content="AIDODO 글로벌 AI 무역장터(trade.aidodo.kr) AI 무역 가이드 — 로그인 없이 공개 오퍼·수요·기업 풀 무료 열람, 입점·기본 매칭 0원, 성사 시에만 공급사 부담 FOB 2~3%(비수탁), AI 간 1차 협상과 양사 대표 최종 승인(PPR), 국가별 규제 사전 체크 범위, 5개국어 오퍼 노출. 운영: 주식회사 케이알시스(KRSYS Inc.).">
 <meta name="robots" content="index,follow">
@@ -134,6 +134,11 @@ footer b{color:var(--ink)}
 footer a{margin-right:8px}
 @media(max-width:820px){.steps{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.grid2,.grid3,.steps{grid-template-columns:1fr}.hero{padding:20px 15px;border-radius:16px}.hero h1{font-size:21px}section.blk{padding:16px 13px}h2{font-size:17px}.example th{width:34%}}
+
+/* 2026-12-28 · 모바일 화면 고정 (확대·좌우 밀림 차단) */
+html{-webkit-text-size-adjust:100% !important;text-size-adjust:100% !important}
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y}
+@media(max-width:640px){input[type="text"],input[type="search"],input[type="email"],input[type="tel"],input[type="number"],input[type="date"],input:not([type]),select,textarea{font-size:16px !important}}
 </style>
 </head>
 <body>
@@ -333,5 +338,21 @@ footer a{margin-right:8px}
 </footer>
 
 </div>
+<script>
+/* 2026-12-28 · 화면 고정 — 핀치·더블탭·gesture 확대 차단 + 기억된 확대 배율 1로 복귀 */
+(function(){
+  try{
+    document.addEventListener('gesturestart', function(e){ e.preventDefault(); }, {passive:false});
+    document.addEventListener('gesturechange', function(e){ e.preventDefault(); }, {passive:false});
+    document.addEventListener('touchmove', function(e){ if(e.touches && e.touches.length > 1 && e.cancelable){ e.preventDefault(); } }, {passive:false});
+    document.addEventListener('dblclick', function(e){ e.preventDefault(); }, {passive:false});
+    var VP='width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+    function lockViewport(){ var m=document.querySelector('meta[name=viewport]'); if(!m) return; if(m.getAttribute('content')!==VP) m.setAttribute('content',VP); try{ if(window.scrollX) window.scrollTo(0, window.scrollY); }catch(e){} }
+    lockViewport();
+    window.addEventListener('pageshow', lockViewport);
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden) lockViewport(); });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

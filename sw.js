@@ -5,7 +5,7 @@
  * - Bump VERSION whenever shell files change so old caches are dropped.
  * - Push: a future server can POST to a push service; this worker shows the notification and opens the deep link.
  */
-const VERSION = 'trade-v1-20261228buydesk5';
+const VERSION = 'trade-v1-20261228mobilelock1'; /* 2026-12-28: 모바일 화면 고정(확대·좌우 밀림 차단) + 메인 BUYDESK 영상 제거 → 캐시 갱신 유도 */
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
