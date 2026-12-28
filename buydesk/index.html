@@ -15,6 +15,7 @@
 <meta property="og:url" content="https://trade.aidodo.kr/buydesk/">
 <meta name="theme-color" content="#0f1729">
 <link rel="manifest" href="/manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"BUYDESK 구매 BPO — 5분 52초 소개 영상","description":"구매담당 직원 1명의 일을 판크 명함 + AI 사전 조율로 대신하는 월 정액 구매 BPO 소개 영상 (5분 52초).","thumbnailUrl":"https://trade.aidodo.kr/assets/buydesk-video-poster.jpg","uploadDate":"2026-12-28T01:40:00+09:00","duration":"PT5M52S","contentUrl":"https://api.aidodo.kr/media/buydesk-sales-20261228.mp4","inLanguage":"ko","isFamilyFriendly":"true"}</script>
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/aidodo-apple-touch-180.png">
@@ -206,6 +207,12 @@ section[id]{scroll-margin-top:60px}
   .bd-tbl{font-size:12px}
   .bd-tbl th,.bd-tbl td{padding:8px 6px}
 }
+/* ── 🆕 2026-12-28 · BUYDESK 5분 52초 소개 영상 ── */
+.bd-video-card{max-width:960px;margin:0 auto;border-radius:16px;overflow:hidden;background:#000;border:1px solid rgba(176,131,68,.45);box-shadow:0 14px 34px rgba(15,30,64,.2)}
+.bd-video-card video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.bd-video-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.bd-video-note{color:var(--muted);font-size:11.5px;line-height:1.55;margin:8px 0 0;text-align:center;overflow-wrap:anywhere}
+@media(max-width:640px){.bd-video-card{border-radius:12px}.bd-video-actions .bd-btn{font-size:12.5px;padding:8px 11px}}
 </style>
 </head>
 <body>
@@ -213,6 +220,7 @@ section[id]{scroll-margin-top:60px}
   <div class="bd-wrap bd-head-in">
     <a class="bd-brand" href="#top">AIDODO <small>BUYDESK</small></a>
     <nav class="bd-nav" aria-label="BUYDESK 메뉴">
+      <a href="#video">소개 영상</a>
       <a href="#how">이용 흐름</a>
       <a href="#pricing">가격</a>
       <a href="#ws">워크스페이스</a>
@@ -235,9 +243,31 @@ section[id]{scroll-margin-top:60px}
       </ul>
       <div class="bd-ctas">
         <a class="bd-btn primary lg" href="#ws" data-start>시작하기 →</a>
+        <a class="bd-btn ghost lg" href="#video">▶ 소개 영상 보기 (5분 52초)</a>
         <a class="bd-btn ghost lg" href="#pricing">가격 보기</a>
       </div>
       <p class="bd-mode" id="modeChip" title="서버 연결 상태">서버 상태 확인 중…</p>
+    </div>
+  </section>
+
+  <!-- ── 🆕 2026-12-28 · BUYDESK 5분 52초 소개 영상 (api.aidodo.kr/media 스트리밍 · 720p 모바일 소스) ── -->
+  <section class="bd-sec" id="video">
+    <div class="bd-wrap">
+      <p class="bd-eyebrow">INTRO VIDEO · 5분 52초</p>
+      <h2 class="bd-h2">BUYDESK 구매 BPO — 5분 52초 소개 영상</h2>
+      <p class="bd-sec-lead">구매담당 직원 1명의 일을 판크 명함 + AI 사전 조율로 대신하는 월 정액 구매 BPO를 2026-12-28 라이브 화면 그대로 5분 52초로 보여 드립니다.</p>
+      <div class="bd-video-card">
+        <video id="bdVideo" controls playsinline preload="none" poster="/assets/buydesk-video-poster.jpg" width="1280" height="720" aria-label="BUYDESK 구매 BPO 5분 52초 소개 영상">
+          <source src="https://api.aidodo.kr/media/buydesk-sales-20261228-720p.mp4" type="video/mp4" media="(max-width: 700px)">
+          <source src="https://api.aidodo.kr/media/buydesk-sales-20261228.mp4" type="video/mp4">
+          브라우저가 영상을 재생하지 못하면 아래 '영상 파일 내려받기' 링크를 눌러 보세요.
+        </video>
+      </div>
+      <div class="bd-video-actions">
+        <a class="bd-btn" href="https://api.aidodo.kr/media/buydesk-sales-20261228.mp4" download>영상 파일 내려받기 (1080p · 82MB)</a>
+        <a class="bd-btn" href="/buydesk/buydesk-sales-20261228.srt" download>자막 파일(SRT) 내려받기</a>
+      </div>
+      <p class="bd-video-note">영상 속 수치는 [추정]·[협의 예정] 표기 기준이며, 실제 도입 전에는 협의로 확정합니다. · 화면은 점검용 예시 회사로 진행한 실제 시연입니다.</p>
     </div>
   </section>
 
