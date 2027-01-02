@@ -303,11 +303,11 @@
         } else if (r.status === 401 || r.status === 403) {
           state.sessState = "guest";
           state.sess = null;
-          state.err = fmt(L5("로그인이 풀렸습니다 (HTTP {v}). 통합 로그인 후 다시 발급해 주세요.",
-            "Your session ended (HTTP {v}). Sign in again, then issue the key.",
-            "Phiên đăng nhập đã hết (HTTP {v}). Hãy đăng nhập lại rồi tạo khóa.",
-            "ログインが切れました (HTTP {v})。統合ログインのあと再発行してください。",
-            "登录已失效 (HTTP {v})。请重新登录后再签发。"), r.status);
+          state.err = fmt(L5("로그인이 풀렸습니다 (HTTP {v}). Trade 로그인 후 다시 발급해 주세요.",
+            "Your session ended (HTTP {v}). Sign in to Trade again, then issue the key.",
+            "Phiên đăng nhập đã hết (HTTP {v}). Hãy đăng nhập Trade rồi tạo khóa.",
+            "ログインが切れました (HTTP {v})。Tradeログインのあと再発行してください。",
+            "登录已失效 (HTTP {v})。请登录 Trade 后再签发。"), r.status);
         } else {
           var tail = String((d && (d.message || d.error)) || "").slice(0, 90);
           state.err = fmt(L5("발급에 실패했습니다 (HTTP {v})", "Issue failed (HTTP {v})",
